@@ -84,6 +84,13 @@ export const userQuery = createApi({
             }),
             invalidatesTags: ['UserAbout']
         }),
+        getUserInvitations: builder.query({
+            query: (params) => ({
+                url: '/users/invitations',
+                method: 'GET',
+                params
+            }),
+        }),
     }),
 });
 
@@ -95,5 +102,6 @@ export const {
     useUserResetPasswordMutation,
     useUserEmailVerificationMutation,
     useUserUpdatePhoneMutation,
-    useUserPhoneVerificationMutation
+    useUserPhoneVerificationMutation,
+    useGetUserInvitationsQuery
 } = userQuery;

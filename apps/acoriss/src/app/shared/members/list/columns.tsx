@@ -1,11 +1,9 @@
 "use client";
 
 import { routes } from "@/config/routes.ts";
-import { toCurrency } from "@/utils/to-currency";
 import DeletePopover from "@core/components/delete-popover.tsx";
 import EyeIcon from "@core/components/icons/eye.tsx";
 import PencilIcon from "@core/components/icons/pencil.tsx";
-import { getBooleanBadge } from "@core/components/table-utils/get-boolean-badge.tsx";
 import AvatarCard from "@core/ui/avatar-card.tsx";
 import { createColumnHelper } from "@tanstack/react-table";
 import Link from "next/link";
@@ -32,6 +30,7 @@ export const columns = [
                 aria-label="Select row"
                 checked={row.getIsSelected()}
                 onChange={() => row.toggleSelected()}
+                disabled={!row.getCanSelect()}
             />
         ),
     }),
@@ -40,10 +39,10 @@ export const columns = [
         id: "name",
         size: 200,
         header: 'Nom complet',
-        enableSorting: false,
+        enableSorting: true,
         cell: ({ row }) => (
             <AvatarCard
-                src={row.original?.thumbnail?.name}
+                src={row.original?.photo?.contentUrl}
                 name={row.original.user.fullName}
                 description={row.original.user.email}
                 avatarProps={{
@@ -58,21 +57,28 @@ export const columns = [
         id: "profile.label",
         size: 200,
         header: 'Profile',
-        enableSorting: false,
-        cell: ({row}) => <span>{row.original.profile.label}</span>,
+        enableSorting: true,
+        cell: ({row}) => (
+            row.original.profile ? (
+                <Text>{row.original.profile.label}</Text>
+            ) : (
+                <Text className="text-gray-500">Pas de profile</Text>
+            )
+        ),
     }),
     columnHelper.accessor('status', {
         id: "status",
         size: 100,
         header: 'Statut',
-        enableSorting: false,
+        enableSorting: true,
         cell: ({row}) => {
             const status = row.original.status;
             return (
                 <Badge
-                    color={status === 'A' ? 'success' : 'danger'}
+                    color={status === 'A' ? 'success' : status === 'S' ? 'warning' : 'danger'}
+                    className="capitalize"
                 >
-                    {status === 'A' ? 'Actif' : 'Inactif'}
+                    {status === 'A' ? 'Actif' : status === 'S' ? 'Suspendu' : 'Inactif'}
                 </Badge>
             );
         },
@@ -81,9 +87,16 @@ export const columns = [
         id: "createdAt",
         size: 200,
         header: 'Date création',
-        enableSorting: false,
+        enableSorting: true,
         cell: ({row}) => (
-            <Text>{dayjs(row.original.createdAt).format('DD/MM/YYYY')}</Text>
+            <div>
+                <Text className="mb-1 text-sm text-gray-700">
+                    {dayjs(row.original.createdAt).format('DD/MM/YYYY')}
+                </Text>
+                <Text className="text-xs text-gray-500">
+                    {dayjs(row.original.createdAt).format('HH:mm')}
+                </Text>
+            </div>
         ),
     }),
     columnHelper.display({
@@ -106,7 +119,7 @@ export const columns = [
                     </Link>
                 </Tooltip>
                 <DeletePopover
-                    title="Supprimer le membre"
+                    title={`Supprimer ${row.original.user.fullName}`}
                     description={`Êtes-vous sûr de vouloir supprimer le membre ${row.original.user.fullName} ?`}
                     onDelete={() => meta?.handleDeleteRow && meta?.handleDeleteRow(row.original)}
                 />

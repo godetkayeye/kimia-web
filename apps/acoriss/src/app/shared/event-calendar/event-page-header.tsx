@@ -32,7 +32,7 @@ function EventPageHeader() {
                     header="ID,Title,Description,Location,Start,end"
                 />
                 <ModalButton
-                    label="Create Event"
+                    label="CreateMemberForm Event"
                     view={<EventForm/>}
                     customSize="900px"
                     className="mt-0 w-full @lg:w-auto"

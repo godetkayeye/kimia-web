@@ -4,13 +4,17 @@ import SimpleBar from '@core/ui/simplebar';
 
 export const FormParts = {
     GeneralInfo: 'GeneralInfo',
+    QuantityAndUnit: "Quantité et unité",
+    Price: "Prix",
+    WarrantyAndLocation: "Garantie et localisation",
+
 };
 
 export const menuItems = [
     {
         label: 'Informations générales',
         value: FormParts.GeneralInfo,
-    },    
+    },
 ];
 
 

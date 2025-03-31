@@ -1,22 +1,23 @@
 import {routes} from '@/config/routes';
 import {metaObject} from '@/config/site.config';
 import PageHeader from '@/app/shared/page-header';
-import TeamMemberTable from "@shared//members/list/table";
-import HeaderAction from '../header-action';
+import HeaderActions from '../header-actions';
+import MemberTable from "@shared//members/list/table";
 
 export const metadata = {
-    ...metaObject('Équipes'),
+    ...metaObject('Membres'),
 };
 
 const pageHeader = {
-    title: 'Équipes',
+    title: 'Liste de membres',
     breadcrumb: [
         {
             href: routes.project.dashboard,
             name: 'Tableau de bord',
         },
         {
-            name: 'Équipes',
+            href: routes.members.list,
+            name: 'Gestion de membres',
         },
         {
             name: 'Liste',
@@ -24,13 +25,13 @@ const pageHeader = {
     ],
 };
 
-export default function TeamListPage() {
+export default function MemberListPage() {
     return (
         <>
             <PageHeader title={pageHeader.title} breadcrumb={pageHeader.breadcrumb}>
-                <HeaderAction/>
+                <HeaderActions create invite/>
             </PageHeader>
-            <TeamMemberTable/>
+            <MemberTable/>
         </>
     );
 }

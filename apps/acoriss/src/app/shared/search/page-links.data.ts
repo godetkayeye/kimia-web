@@ -21,7 +21,7 @@ export const pageLinks = [
             },
             {
                 name: "Rôles et permissions",
-                href: routes.members.roles,
+                href: routes.members.profiles.permissions,
             },
         ],
     },
@@ -63,7 +63,7 @@ export const pageLinks = [
             },
             {
                 name: "Factures",
-                href: routes.financial.invoice.list,
+                href: routes.financial.invoices.list,
             },
         ],
     },

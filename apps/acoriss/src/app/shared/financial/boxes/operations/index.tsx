@@ -54,7 +54,7 @@ export default function FinancialOperationDashboard() {
               Type: op.type,
               Montant: `${op.amount} ${op.currency.code}`,
               Date: new Date(op.createdAt).toLocaleDateString(),
-              "Créé par": op.createdBy.user.fullName,
+              "Créé par": op.createdBy.user?.fullName,
               Description: op.description || '-'
             })) || []}
             fileName="operations_caisse"

@@ -1,9 +1,12 @@
+'use client';
+
 import { useState } from "react";
 import { Input, InputProps } from "rizzui";
 import cn from "../utils/class-names";
 import { PiCalendarBlank, PiCaretDownBold } from "react-icons/pi";
 import ReactDatePicker, { type DatePickerProps as ReactDatePickerProps } from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
+import 'dayjs/locale/fr'; // Import de la localisation française de dayjs
 
 const calendarContainerClasses = {
   base: "[&.react-datepicker]:shadow-lg [&.react-datepicker]:border-gray-100 [&.react-datepicker]:rounded-md",
@@ -33,64 +36,86 @@ const popperClasses = {
   base: "[&>svg]:!fill-white dark:[&>svg]:!fill-gray-100 [&>svg]:!stroke-gray-300 dark:[&>svg]:!stroke-muted dark:[&>svg]:!text-muted",
 };
 
-export type DatePickerProps = ReactDatePickerProps & {
+export type DatePickerProps = Omit<ReactDatePickerProps, 'onChange'> & {
+  label?: string;
+  error?: string;
   inputProps?: InputProps;
+  onChange?: (date: Date | null) => void;
 };
 
-export const DatePicker = ({
+export function DatePicker({
+  label,
+  error,
   inputProps,
+  onChange,
   customInput,
   onCalendarOpen,
   onCalendarClose,
   popperClassName,
   calendarClassName,
-  dateFormat = "d MMMM yyyy",
+  dateFormat = "dd/MM/yyyy",
   showPopperArrow = false,
+  //locale = fr,
   ...props
-}: DatePickerProps) => {
+}: DatePickerProps) {
   const [isCalenderOpen, setIsCalenderOpen] = useState(false);
+  
   const handleCalenderOpen = () => setIsCalenderOpen(true);
   const handleCalenderClose = () => setIsCalenderOpen(false);
+  
+  const handleChange = (date: Date | null) => {
+    onChange?.(date);
+  };
+
   return (
-    <div
-      className={cn(
-        "flex [&_.react-datepicker-wrapper]:flex [&_.react-datepicker-wrapper]:w-full",
-        props?.className
+    <div className="w-full">
+      {label && (
+        <label className="block mb-1.5 text-sm font-medium text-gray-900">
+          {label}
+        </label>
       )}
-    >
-      <ReactDatePicker
-        customInput={
-          customInput || (
-            <Input
-              prefix={<PiCalendarBlank className="w-5 h-5 text-gray-500" />}
-              suffix={
-                <PiCaretDownBold
-                  className={cn("h-4 w-4 text-gray-500 transition", isCalenderOpen && "rotate-180")}
-                />
-              }
-              {...inputProps}
-            />
-          )
-        }
-        onCalendarOpen={onCalendarOpen || handleCalenderOpen}
-        onCalendarClose={onCalendarClose || handleCalenderClose}
-        calendarClassName={cn(
-          calendarContainerClasses.base,
-          calendarContainerClasses.monthContainer.padding,
-          prevNextButtonClasses.base,
-          prevNextButtonClasses.border,
-          prevNextButtonClasses.size,
-          prevNextButtonClasses.children.position,
-          prevNextButtonClasses.children.border,
-          prevNextButtonClasses.children.size,
-          timeOnlyClasses.base,
-          calendarClassName
+      <div
+        className={cn(
+          "flex [&_.react-datepicker-wrapper]:flex [&_.react-datepicker-wrapper]:w-full",
+          props?.className
         )}
-        popperClassName={cn(popperClasses.base, popperClassName)}
-        dateFormat={dateFormat}
-        showPopperArrow={showPopperArrow}
-        {...props}
-      />
+      >
+        <ReactDatePicker
+          //locale={locale}
+          onChange={handleChange}
+          customInput={
+            customInput || (
+              <Input
+                prefix={<PiCalendarBlank className="h-5 w-5 text-gray-500" />}
+                suffix={
+                  <PiCaretDownBold
+                    className={cn("h-4 w-4 text-gray-500 transition", 
+                      isCalenderOpen && "rotate-180"
+                    )}
+                  />
+                }
+                error={error}
+                {...inputProps}
+              />
+            )
+          }
+          onCalendarOpen={onCalendarOpen || handleCalenderOpen}
+          onCalendarClose={onCalendarClose || handleCalenderClose}
+          calendarClassName={cn(
+            "border-gray-100 bg-gray-0 dark:bg-gray-100 [&_.react-datepicker__header]:bg-gray-50 dark:[&_.react-datepicker__header]:bg-gray-200",
+            "[&_.react-datepicker__day--selected]:bg-primary [&_.react-datepicker__day--selected]:hover:bg-primary",
+            "[&_.react-datepicker__day--keyboard-selected]:bg-primary-lighter [&_.react-datepicker__day--keyboard-selected]:hover:bg-primary-lighter",
+            "[&_.react-datepicker__day]:hover:bg-gray-100 dark:[&_.react-datepicker__day]:hover:bg-gray-200",
+            "[&_.react-datepicker__day--disabled]:text-gray-400 [&_.react-datepicker__day--disabled]:hover:bg-transparent",
+            calendarClassName
+          )}
+          popperClassName={cn("!z-[1000]", popperClassName)}
+          dateFormat={dateFormat}
+          showPopperArrow={showPopperArrow}
+          {...props}
+        />
+      </div>
+      {error && <p className="mt-1 text-sm text-red-500">{error}</p>}
     </div>
   );
-};
+}

@@ -1,5 +1,6 @@
 import {BoxOperationType, CostType, CouponType, PaymentGateway} from '@/config/enums';
 import { BoxType } from '@/config/enums';
+import {Member} from "@/types/member.ts";
 
 export interface Coupon {
     id: string;
@@ -269,10 +270,14 @@ export type TProduct = {
 }
 
 export interface Department {
-    id: number
-    name: string
-    level: number
-    isBookable: boolean
+    id: number;
+    name: string;
+    description?: string;
+    parent?: Department;
+    isActive: boolean;
+    createdAt: string;
+    updatedAt?: string;
+    departments?: Department[]; // sous-départements
 }
 
 export interface Currency {
@@ -280,25 +285,6 @@ export interface Currency {
     name?: string;
     min: string;
     symbol?: string;
-}
-
-export interface TeamMember {
-    id: number;
-    team: string;
-    user: {
-        email: string;
-        fullName: string;
-    };
-    status: string;
-    permissions: string[];
-    joinedAt?: string | null;
-    createdAt: string;
-    lastConnectedAt?: string | null;
-    performance?: number;
-    role: {
-        id: number;
-        name: string;
-    };
 }
 
 export const TaskPriorityColors = {
@@ -363,7 +349,7 @@ export interface User {
     avatar: string;
     locale: string;
     fullName: string;
-    role: string;
+    roles: string;
     permissions: string[];
     createdAt: string;
     lastConnectedAt: string;
@@ -496,23 +482,6 @@ export interface FlightingCardProps {
     quickest?: boolean;
 }
 
-export type TOrganization = {
-    id: number
-    name: string
-    slogan: string
-    thumbnail?: Thumbnail
-    thumbnailSmall?: Thumbnail
-    thumbnailBlackSmall?: Thumbnail
-    currency: Currency
-}
-
-export interface Department {
-    id: number
-    name: string
-    level: number
-    isBookable: boolean
-}
-
 type CollectionConditon = {
     id: number
 }
@@ -550,8 +519,8 @@ export interface Order {
     status: number;
     isDeliverable: boolean;
     method: PaymentGateway;
-    createdAt: string;
-    updatedAt: string;
+    createdAt: Date | string;
+    updatedAt: Date | string;
     orderItems: OrderItem[]
 }
 
@@ -610,29 +579,6 @@ export interface BoxOperation {
 export interface Attachment {
     id: number;
     name: string;
-}
-
-
-export interface Member {
-    id: number;
-    name: string;
-    email: string;
-    user: User;
-    phone: string;
-    avatar: string;
-    locale: string;
-    permissions: string[];
-    createdAt: string;
-    updatedAt: string;
-    profile: Profile;
-    status: string;
-}
-
-export interface Profile{
-    id: string;
-    label: string;
-    permissions: string[];
-    isActive: boolean;
 }
 
 export interface Currency {
@@ -702,14 +648,6 @@ export interface FlightingCardProps {
     quickest?: boolean;
 }
 
-
-export interface Department {
-    id: number
-    name: string
-    level: number
-    isBookable: boolean
-}
-
 export type LayoverAirPortOptionType = unknown
 
 export type TanTableProductsDataType = unknown
@@ -735,8 +673,8 @@ export interface Order {
     status: number;
     isDeliverable: boolean;
     method: PaymentGateway;
-    createdAt: string;
-    updatedAt: string;
+    createdAt: Date | string;
+    updatedAt: Date | string;
     orderItems: OrderItem[]
 }
 

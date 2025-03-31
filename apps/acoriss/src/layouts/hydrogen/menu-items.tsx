@@ -121,15 +121,15 @@ export const menuItems: MenuItem[] = [
             },
             {
                 name: 'Invitations',
-                href: routes.members.invitation,
+                href: routes.members.invitations,
                 badge: '',
                 requiresProject: false,
                 permissions: ["ROLE_MEMBER_INVITE"],
                 icon: <PiChatsDuotone/>,
             },
             {
-                name: 'Rôles et permissions',
-                href: routes.members.roles,
+                name: 'Profiles et permissions',
+                href: routes.members.profiles.list,
                 badge: '',
                 requiresProject: false,
                 permissions: ["ROLE_PROFILE_LIST"],
@@ -139,7 +139,7 @@ export const menuItems: MenuItem[] = [
     },
     {
         name: 'Planning',
-        href: routes.planning.dashboard,
+        href: routes.planning.calendar.all,
         icon: <PiCalendarDots/>,
         requiresProject: true,
         permissions: [
@@ -187,7 +187,7 @@ export const menuItems: MenuItem[] = [
             },
             {
                 name: 'Factures',
-                href: routes.financial.invoice.list,
+                href: routes.financial.invoices.list,
                 badge: '',
                 requiresProject: true,
                 permissions: [

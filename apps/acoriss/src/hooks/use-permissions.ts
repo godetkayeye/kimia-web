@@ -12,7 +12,7 @@ export function usePermissions() {
     const hasPermission = (permissions: string[]) => {
         if (!permissions.length) return true;
         return permissions.some(permission => 
-            session?.user.roles.includes(permission) || 
+            session?.user?.roles?.includes(permission) ||
             member?.profile?.permissions?.includes(permission) || 
             member?.permissions?.includes(permission)
         );

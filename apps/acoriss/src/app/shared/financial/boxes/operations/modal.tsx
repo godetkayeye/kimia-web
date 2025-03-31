@@ -10,7 +10,7 @@ import { useEffect, useState } from "react";
 import { useGetClientsQuery } from "@/services/clientsQuery";
 import { IoChevronDownCircle, IoChevronUpCircleOutline } from "react-icons/io5";
 import { motion, AnimatePresence } from "framer-motion";
-import { useDebounce } from "@/hooks/useDebounce";
+import { useDebounce } from "@/hooks/use-debounce";
 
 interface OperationModalProps {
     isOpen: boolean;

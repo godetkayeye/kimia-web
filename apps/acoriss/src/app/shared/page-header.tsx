@@ -1,6 +1,10 @@
-import {Title} from 'rizzui';
+'use client';
+
+import {Button, Title} from 'rizzui';
 import cn from '@core/utils/class-names';
 import Breadcrumb from '@core/ui/breadcrumb';
+import {PiArrowLeft} from "react-icons/pi";
+import {useRouter} from "next/navigation";
 
 export type PageHeaderTypes = {
     title: string;
@@ -8,42 +12,51 @@ export type PageHeaderTypes = {
     className?: string;
 };
 
-export default function PageHeader({
-   title,
-   breadcrumb,
-   children,
-   className,
-}: React.PropsWithChildren<PageHeaderTypes>) {
+export default function PageHeader(
+    {
+        title,
+        breadcrumb,
+        children,
+        className,
+    }: React.PropsWithChildren<PageHeaderTypes>) {
+    const router = useRouter();
+
     return (
         <header className={cn('mb-6 @container xs:-mt-2 lg:mb-7', className)}>
             <div className="flex flex-col @lg:flex-row @lg:items-center @lg:justify-between">
-                <div>
+                <div className={"flex gap-4"}>
+                    <Button
+                        variant="outline"
+                        onClick={() => router.back()}
+                    >
+                        <PiArrowLeft className="h-4 w-4"/>
+                    </Button>
                     <Title
                         as="h2"
-                        className="mb-2 text-[22px] lg:text-2xl 4xl:text-[26px]"
+                        className="mt-1 text-[22px] lg:text-2xl 4xl:text-[26px]"
                     >
                         {title}
                     </Title>
-
-                    {breadcrumb &&
-                        <Breadcrumb
-                            separator=""
-                            separatorVariant="circle"
-                            className="flex-wrap"
-                        >
-                            {breadcrumb.map((item) => (
-                                <Breadcrumb.Item
-                                    key={item.name}
-                                    {...(item?.href && {href: item?.href})}
-                                >
-                                    {item.name}
-                                </Breadcrumb.Item>
-                            ))}
-                        </Breadcrumb>
-                    }
                 </div>
+
                 {children}
             </div>
+            {breadcrumb &&
+                <Breadcrumb
+                    separator=""
+                    separatorVariant="circle"
+                    className="flex-wrap mt-2"
+                >
+                    {breadcrumb.map((item) => (
+                        <Breadcrumb.Item
+                            key={item.name}
+                            {...(item?.href && {href: item?.href})}
+                        >
+                            {item.name}
+                        </Breadcrumb.Item>
+                    ))}
+                </Breadcrumb>
+            }
         </header>
     );
 }

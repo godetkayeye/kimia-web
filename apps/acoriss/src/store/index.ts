@@ -8,8 +8,7 @@ import { projectQuery } from "@/services/projectQuery.ts";
 import { costQuery } from "@/services/costQuery.ts";
 import { taskQuery } from "@/services/taskQuery.ts";
 import { otpQuery } from "@/services/otpQuery.ts";
-import { roleQuery } from "@/services/roleQuery.ts";
-import { teamQuery } from "@/services/teamQuery.ts";
+import { profileQuery } from "@/services/profileQuery.ts";
 import { materialQuery } from "@/services/materialQuery.ts";
 import { quotationQuery } from "@/services/quotationQuery.ts";
 import { organizationQuery } from "@/services/organizationQuery.ts";
@@ -25,6 +24,8 @@ import { boxesQuery } from "@/services/boxesQuery.ts";
 import { boxOperationsQuery } from "@/services/boxOperationsQuery.ts";
 import { membersQuery } from '@/services/membersQuery';
 import { clientsQuery } from '@/services/clientsQuery';
+import { invitationsQuery } from '@/services/invitationsQuery';
+import {invoicesQuery} from "@/services/invoicesQuery.ts";
 
 const middlewares: any[] = [
     userQuery.middleware,
@@ -32,8 +33,7 @@ const middlewares: any[] = [
     costQuery.middleware,
     taskQuery.middleware,
     otpQuery.middleware,
-    roleQuery.middleware,
-    teamQuery.middleware,
+    profileQuery.middleware,
     materialQuery.middleware,
     quotationQuery.middleware,
     organizationQuery.middleware,
@@ -50,6 +50,8 @@ const middlewares: any[] = [
     boxOperationsQuery.middleware,
     membersQuery.middleware,
     clientsQuery.middleware,
+    invitationsQuery.middleware,
+    invoicesQuery.middleware,
 ];
 
 const persistConfig: PersistConfig<any> = {
@@ -66,8 +68,7 @@ const store = configureStore({
         [costQuery.reducerPath]: costQuery.reducer,
         [taskQuery.reducerPath]: taskQuery.reducer,
         [otpQuery.reducerPath]: otpQuery.reducer,
-        [roleQuery.reducerPath]: roleQuery.reducer,
-        [teamQuery.reducerPath]: teamQuery.reducer,
+        [profileQuery.reducerPath]: profileQuery.reducer,
         [materialQuery.reducerPath]: materialQuery.reducer,
         [quotationQuery.reducerPath]: quotationQuery.reducer,
         [organizationQuery.reducerPath]: organizationQuery.reducer,
@@ -82,6 +83,8 @@ const store = configureStore({
         [boxOperationsQuery.reducerPath]: boxOperationsQuery.reducer,
         [membersQuery.reducerPath]: membersQuery.reducer,
         [clientsQuery.reducerPath]: clientsQuery.reducer,
+        [invitationsQuery.reducerPath]: invitationsQuery.reducer,
+        [invoicesQuery.reducerPath]: invoicesQuery.reducer,
     })),
     middleware: (getDefaultMiddleware) =>
         getDefaultMiddleware({
