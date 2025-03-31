@@ -1,6 +1,6 @@
 import {createApi} from '@reduxjs/toolkit/query/react';
 import {baseQuery} from "@/services/baseQuery";
-import {createOrder, setOrders} from '@/store/order/ordersSlice';
+// import {createOrder, setOrders} from '@/store/order/ordersSlice';
 
 export const orderQuery = createApi({
     reducerPath: 'orderQuery',
@@ -13,7 +13,7 @@ export const orderQuery = createApi({
             async onQueryStarted(arg, {dispatch, queryFulfilled}) {
                 try {
                     const {data} = await queryFulfilled
-                    dispatch(setOrders(data))
+                    // dispatch(setOrders(data))
                 } catch (e) {
                     console.log(e)
                 }
@@ -32,7 +32,7 @@ export const orderQuery = createApi({
             invalidatesTags: ['Orders'],
             async onQueryStarted(arg, {dispatch, queryFulfilled}) {
                 const {data} = await queryFulfilled;
-                dispatch(createOrder(data));
+                // dispatch(createOrder(data));
             },
         }),
     }),
