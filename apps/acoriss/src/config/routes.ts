@@ -39,7 +39,7 @@ export const routes = {
         report: "/app/financial/report",
         invoices: {
             list: "/app/financial/invoices",
-            builder: "/app/financial/invoice/builder",
+            builder: "/app/financial/invoices/builder",
             create: "/app/financial/invoices/create",
             details: (id: string) => `/app/financial/invoices/${id}`,
             edit: (id: string) => `/app/financial/invoices/${id}/edit`,

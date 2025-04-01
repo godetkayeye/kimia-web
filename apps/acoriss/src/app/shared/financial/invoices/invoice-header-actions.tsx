@@ -28,7 +28,7 @@ export default function InvoiceHeaderActions({className, create = false, invite 
             {create && (
                 <Button
                     className="w-full text-xs @lg:w-auto sm:text-sm"
-                    onClick={() => router.push(routes.financial.invoices.create)}
+                    onClick={() => router.push(routes.financial.invoices.builder)}
                 >
                     <PiPlusBold className="me-1.5 h-[17px] w-[17px]"/>
                     Créer une facture rapide
