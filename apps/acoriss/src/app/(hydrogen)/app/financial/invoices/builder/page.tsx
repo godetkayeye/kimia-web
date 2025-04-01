@@ -21,7 +21,7 @@ const pageHeader = {
             name: 'Finance',
         },
         {
-            href: routes.financial.invoice.list,
+            href: routes.financial.invoices.list,
             name: 'Factures',
         },
         {
