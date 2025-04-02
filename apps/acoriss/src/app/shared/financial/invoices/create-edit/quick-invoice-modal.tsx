@@ -30,19 +30,20 @@ interface QuickInvoiceModalProps {
 }
 
 const initialValues: Partial<InvoiceFormInput> = {
+  reference:"",
   fromName: "",
   //   fromAddress: "",
   //   fromPhone: "",
   toName: "",
   //   toAddress: "",
   toPhone: "",
-  invoiceNumber: `INV-${Date.now()}`,
+  // invoiceNumber: `INV-${Date.now()}`,
   createDate: new Date(),
   dueDate: new Date(),
   status: "paid",
   //   shipping: 0,
-  discount: 1,
-  taxes: 0,
+  // discount: 1,
+  // taxes: 0,
   items: [
     {
       item: "",
@@ -81,7 +82,7 @@ export default function QuickInvoiceModal({
         // paymentMethod:"CASH",
         isProforma: false,
         // status:data.status,
-        paymentReference: data.invoiceNumber,
+        paymentReference: data.reference,
         note: data.items[0].description,
         reason: data.items[0].item,
         client: data.fromName,
@@ -133,42 +134,7 @@ export default function QuickInvoiceModal({
           <>
             <div className="grid grid-cols-2 gap-4">
               <Input
-                label="De (Nom)"
-                placeholder="Votre nom ou société"
-                {...register("fromName")}
-                error={errors.fromName?.message}
-              />
-              <Input
-                label="À (Nom)"
-                placeholder="Nom du client"
-                {...register("toName")}
-                error={errors.toName?.message}
-              />
-            </div>
-            <div className="grid grid-cols-2 gap-4">
-              <Input
-                label="Motif"
-                placeholder="motif"
-                {...register("items.0.item")}
-                error={errors.items?.[0]?.item?.message}
-              />
-              <Input
-                label="Tél"
-                {...register("toPhone")}
-                placeholder="0800000000"
-                error={errors.toPhone?.message}
-              />
-            </div>
-            <Textarea
-              rows={3}
-              label="Description"
-              placeholder=""
-              {...register("items.0.description")}
-              error={errors.items?.[0]?.description?.message}
-            />
-            <div className="grid grid-cols-2 gap-4">
-              <Input
-                label="Numéro de facture"
+                label="Référence facture"
                 {...register("invoiceNumber")}
                 error={errors.invoiceNumber?.message}
               />
@@ -213,25 +179,48 @@ export default function QuickInvoiceModal({
                 )}
               />
             </div>
+            <div className="grid grid-cols-2 gap-4">
+              <Input
+                label="De (Nom)"
+                placeholder="Votre nom ou société"
+                {...register("fromName")}
+                error={errors.fromName?.message}
+              />
+              <Input
+                label="À (Nom)"
+                placeholder="Nom du client"
+                {...register("toName")}
+                error={errors.toName?.message}
+              />
+            </div>
+            <div className="grid grid-cols-2 gap-4">
+              <Input
+                label="Motif"
+                placeholder="motif"
+                {...register("items.0.item")}
+                error={errors.items?.[0]?.item?.message}
+              />
+              <Input
+                label="Tél"
+                {...register("toPhone")}
+                placeholder="0800000000"
+                error={errors.toPhone?.message}
+              />
+            </div>
+            <Textarea
+              rows={3}
+              label="Description"
+              placeholder=""
+              {...register("items.0.description")}
+              error={errors.items?.[0]?.description?.message}
+            />
 
-            <div className="grid grid-cols-3 gap-4">
+            <div className="grid grid-cols-2 gap-4">
               <Input
                 type="number"
-                label="Montant HT"
+                label="Montant"
                 {...register("items.0.price")}
                 error={errors.items?.[0]?.price?.message}
-              />
-              <Input
-                type="number"
-                label="TVA"
-                {...register("taxes")}
-                error={errors.taxes?.message}
-              />
-              <Input
-                type="number"
-                label="Remise"
-                {...register("discount")}
-                error={errors.discount?.message}
               />
             </div>
 

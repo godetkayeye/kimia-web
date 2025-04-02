@@ -2,14 +2,17 @@ import { z } from 'zod';
 import { messages } from '@/config/messages';
 
 export const quickInvoiceFormSchema = z.object({
+  reference: z.string({
+    required_error: 'This field is required',
+  }),
   fromName: z.string().min(1, { message: messages.nameIsRequired }),
   toName: z.string().min(1, { message: messages.nameIsRequired }),
   // toPhone: z.string().optional(),
   toPhone: z.string().regex(/^\d{10}$/, { message: messages.invalidPhoneFormat }).optional(),
 
-  invoiceNumber: z.string({
-    required_error: 'This field is required',
-  }),
+  // invoiceNumber: z.string({
+  //   required_error: 'This field is required',
+  // }),
   createDate: z.date({
     required_error: messages.createDateIsRequired,
   }),
@@ -22,8 +25,8 @@ export const quickInvoiceFormSchema = z.object({
   // shipping: z.coerce
   //   .number()
   //   .min(1, { message: messages.shippingPriceIsRequired }),
-  discount: z.coerce.number().min(1, { message: messages.discountIsRequired }),
-  taxes: z.coerce.number().min(1, { message: messages.taxIsRequired }),
+  // discount: z.coerce.number().min(1, { message: messages.discountIsRequired }),
+  // taxes: z.coerce.number().min(1, { message: messages.taxIsRequired }),
   items: z.array(
     z.object({
       item: z.string().min(1, { message: messages.itemNameIsRequired }),
