@@ -9,7 +9,7 @@ export const metadata = {
 }
 
 const pageHeader = {
-    title: 'Factures',
+    title: 'Reçus',
     breadcrumb: [
         {
             href: routes.project.dashboard,
@@ -20,7 +20,7 @@ const pageHeader = {
             name: 'Gestion de finance',
         },
         {
-            name: 'Factures',
+            name: 'Reçus',
         }
     ],
 }

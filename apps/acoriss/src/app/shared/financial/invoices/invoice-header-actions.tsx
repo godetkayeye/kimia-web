@@ -7,6 +7,9 @@ import cn from '@core/utils/class-names';
 import { useModal } from '@/app/shared/modal-views/use-modal';
 import dynamic from 'next/dynamic';
 import {routes} from "@/config/routes.ts";
+import { useState } from 'react';
+import QuickInvoiceModal from '@shared//financial/invoices/create-edit/quick-invoice-modal.tsx';
+import { useGetBoxesQuery } from '@/services/boxesQuery';
 
 const QuickInvoiceForm = dynamic(
     () => import('@shared//financial/invoices/create-edit/quick-invoice-modal.tsx'),
@@ -21,33 +24,33 @@ interface HeaderActionsProps {
 
 export default function InvoiceHeaderActions({className, create = false, invite = false}: HeaderActionsProps) {
     const router = useRouter();
-    const { openModal } = useModal();
+      const [openModal, setOpenModal] = useState(false);
+      const { data: boxes, isLoading: isBoxesLoading } = useGetBoxesQuery({});
+    
+    // const { openModal } = useModal();
 
     return (
         <div className={cn(className, 'mt-4 flex flex-wrap items-center gap-4')}>
             {create && (
                 <Button
                     className="w-full text-xs @lg:w-auto sm:text-sm"
-                    onClick={() => router.push(routes.financial.invoices.builder)}
+                    onClick={() => setOpenModal(true)}
                 >
                     <PiPlusBold className="me-1.5 h-[17px] w-[17px]"/>
-                    Créer une facture rapide
+                    Créer un reçu rapide
                 </Button>
             )}
             {invite && (
                 <Button
                     className="w-full text-xs @lg:w-auto sm:text-sm"
-                    onClick={() =>
-                        openModal({
-                            view: <QuickInvoiceForm />,
-                            customSize: '600px',
-                        })
-                    }
+                    onClick={() => router.push(routes.financial.invoices.builder)}
                 >
                     <PiPlusBold className="me-1.5 h-[17px] w-[17px]"/>
-                    Créer une facture
+                    Créer un reçu
                 </Button>
             )}
+                  <QuickInvoiceModal isOpen={openModal} onClose={() => setOpenModal(false)} boxes={boxes || []} modalSize="lg"/>
+            
         </div>
-    );
+            );
 }

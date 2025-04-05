@@ -56,7 +56,7 @@ export const invoiceListColumns = [
     size: 150,
     header: 'Montant total',
     cell: ({ row }) => (
-      <Text className="text-right font-medium">
+      <Text className="text-left font-medium">
         {toCurrency(row.original.amount, row.original.currency.code)}
       </Text>
     ),
@@ -73,12 +73,14 @@ export const invoiceListColumns = [
             status === 'validated' ? 'success' :
             status === 'cancelled' ? 'danger' :
             status === 'draft' ? 'secondary' :
+            status === 'paid' ? 'success' :
             'warning'
           }
         >
           {status === 'validated' ? 'Validée' :
            status === 'cancelled' ? 'Annulée' :
            status === 'draft' ? 'Brouillon' :
+           status === 'paid' ? 'Payé' :
            'En attente'}
         </Badge>
       );
@@ -114,8 +116,8 @@ export const invoiceListColumns = [
     cell: ({ row, table }) => (
       <TableRowActionGroup
         table={table}
-        editUrl={routes.financial.invoices.edit(row.original.id)}
-        viewUrl={routes.financial.invoices.details(row.original.id)}
+        onEdit={routes.financial.invoices.edit(row.original.id)}
+        viewUrl={routes.financial.invoices.details(row.original.id)} // Pass a valid URL string
         deleteModalTitle="Supprimer la facture"
         deleteModalDescription="Êtes-vous sûr de vouloir supprimer cette facture ?"
       />
