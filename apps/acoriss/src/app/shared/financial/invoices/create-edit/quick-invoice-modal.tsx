@@ -18,6 +18,8 @@ interface QuickInvoice {
   onClose: () => void;
   boxes: BoxType[];
   modalSize?: ModalSize;
+  initialData?: any; // Add initialData for pre-filling the form
+  onSubmitData?: (data: any) => Promise<void>; // Add onSubmitData for handling submission
 }
 
 export default function QuickInvoiceModal({
@@ -25,9 +27,13 @@ export default function QuickInvoiceModal({
   onClose = () => {}, // Provide a default no-op function
   boxes,
   modalSize = null,
+  initialData = {}, // Default to an empty object
+  onSubmitData,
 }: QuickInvoice) {
   const [isClientInfoOpen, setIsClientInfoOpen] = useState(false);
-  const { control, handleSubmit, reset, setValue, watch } = useForm(); // Add `watch` to monitor field values
+  const { control, handleSubmit, reset, setValue, watch } = useForm({
+    defaultValues: initialData, // Use initialData as default values
+  }); // Add `watch` to monitor field values
   const [createInvoice] = useCreateInvoiceMutation();
   const [searchTerm, setSearchTerm] = useState("");
   const debouncedSearch = useDebounce(searchTerm, 500);
@@ -55,6 +61,7 @@ export default function QuickInvoiceModal({
       onClientSelect(clients[0]);
     }
   }, [clients]);
+    const [isLoading, setLoading] = useState(false);
 
   const onClientSelect = (client: Client) => {
     setValue("clientName", client.name);
@@ -65,29 +72,35 @@ export default function QuickInvoiceModal({
   };
 
   const onSubmit = async (data: any) => {
-    try {
-      await createInvoice({
-        items: [data.reason],
-        amount: parseFloat(data.amount),
-        payout: parseFloat(data.amount),
-        currency: "/api/currencies/CYVDDW0320113257",
-        paymentMethod: data.paymentMethod.value as PaymentMethodsEnum,
-        isProforma: false,
-        status: data.status.value as InvoiceStatusEnum,
-        paymentReference: data.reference,
-        box: "/api/boxes/" + data.box.value,
-        clientName: data.clientName,
-        clientPhone: data.clientPhone,
-        clientEmail: data.clientEmail,
-        clientAddress: "22 Salongo, Kinshasa - RDC",
-        withOperation: true,
-      }).unwrap();
-
-      toast.success("Reçu créée avec succès");
+    if (onSubmitData) {
+      await onSubmitData(data); // Call the provided onSubmitData handler
       reset();
       onClose();
-    } catch (error) {
-      toast.error("Erreur lors de la création du reçu");
+    } else {
+      try {
+        await createInvoice({
+          items: [data.reason],
+          amount: parseFloat(data.amount),
+          payout: parseFloat(data.amount),
+          currency: "/api/currencies/CYVDDW0320113257",
+          paymentMethod: data.paymentMethod.value as PaymentMethodsEnum,
+          isProforma: false,
+          status: data.status.value as InvoiceStatusEnum,
+          paymentReference: data.reference,
+          box: "/api/boxes/" + data.box.value,
+          clientName: data.clientName,
+          clientPhone: data.clientPhone,
+          clientEmail: data.clientEmail,
+          clientAddress: "22 Salongo, Kinshasa - RDC",
+          withOperation: true,
+        }).unwrap();
+  
+        toast.success("Reçu créée avec succès");
+        reset();
+        onClose();
+      } catch (error) {
+        toast.error("Erreur lors de la création du reçu");
+      }
     }
   };
 
@@ -96,8 +109,10 @@ export default function QuickInvoiceModal({
   return (
     <Modal isOpen={isOpen} onClose={onClose} size={modalSize}>
       <div className="m-auto px-5 py-4">
-        <h3 className="mb-4 text-lg font-medium text-gray-900">Nouveau reçu</h3>
-        <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
+        <h3 className="mb-4 text-lg font-medium text-gray-900">
+          {onSubmitData ? "Modifier le reçu" : "Nouveau reçu"}
+        </h3>
+        <form isLoading={isLoading} onSubmit={handleSubmit(onSubmit)} className="space-y-4">
           <Controller
             name="box"
             control={control}

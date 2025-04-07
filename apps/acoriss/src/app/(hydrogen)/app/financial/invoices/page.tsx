@@ -3,6 +3,7 @@ import PageHeader from "@shared//page-header.tsx";
 import {routes} from "@/config/routes.ts";
 import InvoiceHeaderActions from "@shared//financial/invoices/invoice-header-actions.tsx";
 import InvoicesTable from "@shared//financial/invoices/list/table.tsx";
+import RecieptsTable from '@shared//financial/invoices/list/table.tsx';
 
 export const metadata = {
     ...metaObject('Factures'),
@@ -31,7 +32,8 @@ export default function InvoicesPage() {
             <PageHeader title={pageHeader.title} breadcrumb={pageHeader.breadcrumb}>
                 <InvoiceHeaderActions create invite/>
             </PageHeader>
-            <InvoicesTable/>
+            <RecieptsTable/>
+            {/* <InvoicesTable/> */}
         </>
     );
 }

@@ -9,12 +9,8 @@ export const FormParts = {
 
 export const menuItems = [
     {
-        label: 'Informations générales',
+        label: 'Renseignement sur le reçu',
         value: FormParts.GeneralInfo,
-    },
-    {
-        label: 'Balance initiale',
-        value: FormParts.Balance,
     },
 ];
 

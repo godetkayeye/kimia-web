@@ -13,7 +13,7 @@ import { toast } from 'react-hot-toast';
 import { Text } from 'rizzui';
 import { Invoice } from '@/types/invoice';
 
-export default function InvoicesTable() {
+export default function RecieptsTable() {
   const { data, isLoading, error } = useGetInvoicesQuery({});
   const [deleteInvoice] = useDeleteInvoiceMutation();
 

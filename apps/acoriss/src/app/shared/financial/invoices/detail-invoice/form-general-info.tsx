@@ -40,7 +40,7 @@ export default function FormGeneralInfo({ className, invoice, isReadOnly = true 
   return (
     <FormGroup
       title="Informations générales"
-      description="Coordonnées du reçu"
+      description={"Numéro du reçu : " + invoice?.reference }
       className={cn(className)}
     > 
       <Controller
@@ -51,7 +51,7 @@ export default function FormGeneralInfo({ className, invoice, isReadOnly = true 
             label="Référence"
             {...field}
             value={invoice?.paymentReference || ""}
-            readOnly={isReadOnly} // Lock the field
+            readOnly={isReadOnly} 
             error={errors.reference?.message as string}
           />
         )}
@@ -64,7 +64,7 @@ export default function FormGeneralInfo({ className, invoice, isReadOnly = true 
             label="Nom du client"
             {...field}
             value={field.value || invoice?.clientName || ""}
-            readOnly={isReadOnly} // Lock the field
+            readOnly={isReadOnly} 
             error={errors.clientName?.message as string}
           />
         )}
@@ -76,8 +76,8 @@ export default function FormGeneralInfo({ className, invoice, isReadOnly = true 
           <Input
             label="Email du client"
             {...field}
-            value={field.value || invoice?.clientEmail || ""}
-            readOnly={isReadOnly} // Lock the field
+            value={field.value || invoice?.clientEmail || "Non disponible"} // Ensure fallback value
+            readOnly={isReadOnly} 
             error={errors.clientEmail?.message as string}
           />
         )}
@@ -89,8 +89,8 @@ export default function FormGeneralInfo({ className, invoice, isReadOnly = true 
           <Input
             label="Téléphone du client"
             {...field}
-            value={field.value || invoice?.clientPhone || ""}
-            readOnly={isReadOnly} // Lock the field
+            value={field.value || invoice?.clientPhone || "Non disponible"} // Ensure fallback value
+            readOnly={isReadOnly} 
             error={errors.clientPhone?.message as string}
           />
         )}
@@ -104,7 +104,8 @@ export default function FormGeneralInfo({ className, invoice, isReadOnly = true 
             type="number"
             {...field}
             value={field.value || invoice?.amount || ""}
-            readOnly={isReadOnly} // Lock the field
+            suffix={invoice?.currency?.code || "USD"} // Display the currency from invoice
+            readOnly={isReadOnly} 
             error={errors.amount?.message as string}
           />
         )}
@@ -117,7 +118,7 @@ export default function FormGeneralInfo({ className, invoice, isReadOnly = true 
             label="Raison"
             {...field}
             value={field.value || invoice?.items?.[0] || ""}
-            readOnly={isReadOnly} // Lock the field
+            readOnly={isReadOnly} 
             error={errors.reason?.message as string}
           />
         )}
@@ -136,7 +137,7 @@ export default function FormGeneralInfo({ className, invoice, isReadOnly = true 
             ]}
             {...field}
             value={field.value || invoice?.status || ""}
-            isDisabled={isReadOnly} // Lock the field
+            disabled={isReadOnly} 
             error={errors.status?.message as string}
           />
         )}
@@ -153,7 +154,7 @@ export default function FormGeneralInfo({ className, invoice, isReadOnly = true 
             ]}
             {...field}
             value={field.value || invoice?.paymentMethod || ""}
-            isDisabled={isReadOnly} // Lock the field
+            disabled={isReadOnly} 
             error={errors.paymentMethod?.message as string}
           />
         )}

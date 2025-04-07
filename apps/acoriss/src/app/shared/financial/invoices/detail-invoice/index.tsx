@@ -15,6 +15,8 @@ import { useUpdateInvoiceMutation } from "@/services/invoicesQuery";
 import { invoiceFormSchema, type CreateInvoiceInput } from "@/validators/create-invoice.schema";
 import { routes } from '@/config/routes.ts';
 import { useRouter } from 'next/navigation';
+import QuickInvoiceModal from '../create-edit/quick-invoice-modal.tsx';
+import { useGetBoxesQuery } from '@/services/boxesQuery';
 
 interface DetailInvoiceProps {
   id: string;
@@ -27,6 +29,8 @@ export default function DetailInvoice({ id, invoice, className }: DetailInvoiceP
   const { layout } = useLayout();
   const [isLoading, setLoading] = useState(false);
   const router = useRouter();
+  const [isModalOpen, setModalOpen] = useState(false);
+  const { data: boxes, isLoading: isBoxesLoading } = useGetBoxesQuery({});
 
   const methods = useForm({
     defaultValues: {
@@ -60,6 +64,10 @@ export default function DetailInvoice({ id, invoice, className }: DetailInvoiceP
   }, [invoice, methods]);
 
   const onSubmit: SubmitHandler<CreateInvoiceInput> = async (data) => {
+    setModalOpen(true); // Open the modal instead of directly submitting
+  };
+
+  const handleModalSubmit = async (data: CreateInvoiceInput) => {
     setLoading(true);
     try {
       await updateInvoice({ id, data }).unwrap();
@@ -70,6 +78,7 @@ export default function DetailInvoice({ id, invoice, className }: DetailInvoiceP
       console.error(error);
     } finally {
       setLoading(false);
+      setModalOpen(false);
     }
   };
 
@@ -91,10 +100,10 @@ export default function DetailInvoice({ id, invoice, className }: DetailInvoiceP
               />
             </Element>
           </div>
-          <FormFooter
+          {/* <FormFooter
             isLoading={isLoading}
             submitBtnText="Modifier"
-          />
+          /> */}
         </form>
       </FormProvider>
     </div>
