@@ -6,17 +6,17 @@ import toast from 'react-hot-toast';
 import { Element } from 'react-scroll';
 import { zodResolver } from '@hookform/resolvers/zod';
 import FormFooter from '@core/components/form-footer.tsx';
-import FormGeneralInfo from './form-general-info.tsx';
 import cn from '@core/utils/class-names.ts';
 import { useLayout } from '@/layouts/use-layout.ts';
 import { LAYOUT_OPTIONS } from '@/config/enums.ts';
-import FormNav, { FormParts } from './form-nav.tsx';
 import { useUpdateInvoiceMutation } from "@/services/invoicesQuery";
 import { invoiceFormSchema, type CreateInvoiceInput } from "@/validators/create-invoice.schema";
 import { routes } from '@/config/routes.ts';
 import { useRouter } from 'next/navigation';
-import QuickInvoiceModal from '../create-edit/quick-invoice-modal.tsx';
+import QuickInvoiceModal from '../create/quick-invoice-modal.tsx';
 import { useGetBoxesQuery } from '@/services/boxesQuery';
+import FormGeneralInfo from './form-general-info.tsx';
+import FormNav, { FormParts } from './form-nav.tsx';
 
 interface DetailInvoiceProps {
   id: string;
@@ -24,7 +24,7 @@ interface DetailInvoiceProps {
   className?: string;
 }
 
-export default function DetailInvoice({ id, invoice, className }: DetailInvoiceProps) {
+export default function EditInvoice({ id, invoice, className }: DetailInvoiceProps) {
   const [updateInvoice] = useUpdateInvoiceMutation();
   const { layout } = useLayout();
   const [isLoading, setLoading] = useState(false);
@@ -57,7 +57,7 @@ export default function DetailInvoice({ id, invoice, className }: DetailInvoiceP
         amount: invoice.amount,
         status: invoice.status,
         paymentMethod: invoice.paymentMethod,
-        reason: invoice.items[0],
+        reason: invoice.reason,
         box: invoice.box ? `/api/boxes/${invoice.box.id}` : "",
       });
     }
@@ -100,10 +100,10 @@ export default function DetailInvoice({ id, invoice, className }: DetailInvoiceP
               />
             </Element>
           </div>
-          {/* <FormFooter
+          <FormFooter
             isLoading={isLoading}
             submitBtnText="Modifier"
-          /> */}
+          />
         </form>
       </FormProvider>
     </div>

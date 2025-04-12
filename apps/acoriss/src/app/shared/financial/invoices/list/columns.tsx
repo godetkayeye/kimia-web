@@ -116,8 +116,8 @@ export const invoiceListColumns = [
     cell: ({ row, table }) => (
       <TableRowActionGroup
         table={table}
-        onEdit={routes.financial.invoices.edit(row.original.id)}
-        viewUrl={routes.financial.invoices.details(row.original.id)} // Pass a valid URL string
+        editUrl={routes.financial.invoices.edit(row.original.id)}
+        viewUrl={routes.financial.invoices.builder(row.original.id)} 
         deleteModalTitle="Supprimer la facture"
         deleteModalDescription="Êtes-vous sûr de vouloir supprimer cette facture ?"
       />

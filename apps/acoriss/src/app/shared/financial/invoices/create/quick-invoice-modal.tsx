@@ -12,6 +12,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { useDebounce } from "@/hooks/use-debounce";
 import { useCreateInvoiceMutation } from "@/services/invoicesQuery";
 import { InvoiceStatusEnum, PaymentMethodsEnum } from "@/types/invoice";
+import { routes } from "@/config/routes"; // Ensure routes is imported
 
 interface QuickInvoice {
   isOpen: boolean;
@@ -32,8 +33,8 @@ export default function QuickInvoiceModal({
 }: QuickInvoice) {
   const [isClientInfoOpen, setIsClientInfoOpen] = useState(false);
   const { control, handleSubmit, reset, setValue, watch } = useForm({
-    defaultValues: initialData, // Use initialData as default values
-  }); // Add `watch` to monitor field values
+    defaultValues: initialData, 
+  }); 
   const [createInvoice] = useCreateInvoiceMutation();
   const [searchTerm, setSearchTerm] = useState("");
   const debouncedSearch = useDebounce(searchTerm, 500);
@@ -42,17 +43,16 @@ export default function QuickInvoiceModal({
     { skip: debouncedSearch.length < 3 }
   );
 
-  const currentYear = new Date().getFullYear(); // Dynamically get the current year
+  const currentYear = new Date().getFullYear(); 
 
-  // Watch the prefix field to update the reference field dynamically
   const selectedPrefix = watch("prefix");
 
-  const referenceInputRef = useRef<HTMLInputElement | null>(null); // Create a ref for the reference input
+  const referenceInputRef = useRef<HTMLInputElement | null>(null); 
 
   useEffect(() => {
     if (selectedPrefix) {
-      setValue("reference", selectedPrefix); // Pre-fill the reference field with the selected prefix
-      referenceInputRef.current?.focus(); // Focus the reference input
+      setValue("reference", selectedPrefix);
+      referenceInputRef.current?.focus(); 
     }
   }, [selectedPrefix, setValue]);
 
@@ -72,34 +72,39 @@ export default function QuickInvoiceModal({
   };
 
   const onSubmit = async (data: any) => {
+    setLoading(true); 
     if (onSubmitData) {
-      await onSubmitData(data); // Call the provided onSubmitData handler
+      await onSubmitData(data); 
       reset();
       onClose();
     } else {
       try {
-        await createInvoice({
+        const response = await createInvoice({
           items: [data.reason],
           amount: parseFloat(data.amount),
           payout: parseFloat(data.amount),
           currency: "/api/currencies/CYVDDW0320113257",
           paymentMethod: data.paymentMethod.value as PaymentMethodsEnum,
           isProforma: false,
-          status: data.status.value as InvoiceStatusEnum,
+          status: InvoiceStatusEnum.PAID,
+          reason: data.reason,
           paymentReference: data.reference,
           box: "/api/boxes/" + data.box.value,
           clientName: data.clientName,
           clientPhone: data.clientPhone,
           clientEmail: data.clientEmail,
-          clientAddress: "22 Salongo, Kinshasa - RDC",
+          clientAddress: "Kinshasa - RDC",
           withOperation: true,
         }).unwrap();
   
-        toast.success("Reçu créée avec succès");
+        toast.success("Reçu créé avec succès");
         reset();
+        window.location.href = `${routes.financial.invoices.builder(String(response.id))}`; // Convert response.id to string
         onClose();
       } catch (error) {
         toast.error("Erreur lors de la création du reçu");
+      } finally {
+        setLoading(false); // Stop loading animation
       }
     }
   };
@@ -205,34 +210,16 @@ export default function QuickInvoiceModal({
                   label="Référence"
                   {...field}
                   ref={(el) => {
-                    field.ref(el); // Attach react-hook-form's ref
-                    referenceInputRef.current = el; // Attach the custom ref
+                    field.ref(el); 
+                    referenceInputRef.current = el; 
                   }}
-                  value={field.value || ""} // Ensure the value is a string
-                  onChange={(e) => field.onChange(e.target.value)} // Update the value correctly
+                  value={field.value || ""} 
+                  onChange={(e) => field.onChange(e.target.value)} 
                 />
               )}
             />
           </div>
           <div className="grid grid-cols-2 gap-4">
-            <Controller
-              name="status"
-              control={control}
-              rules={{ required: true }}
-              render={({ field }) => (
-                <Select
-                  label="Statut de l'opération"
-                  options={[
-                    { value: InvoiceStatusEnum.DRAFT, label: "Brouillon" },
-                    { value: InvoiceStatusEnum.PENDING, label: "En attente" },
-                    { value: InvoiceStatusEnum.PAID, label: "Payé" },
-                    { value: InvoiceStatusEnum.CANCELLED, label: "Annulé" },
-                    { value: InvoiceStatusEnum.REFUNDED, label: "Remboursé" },
-                  ]}
-                  {...field}
-                />
-              )}
-            />
             <Controller
               name="paymentMethod"
               control={control}
@@ -251,9 +238,7 @@ export default function QuickInvoiceModal({
                 />
               )}
             />
-          </div>
-
-          <Controller
+            <Controller
             name="amount"
             control={control}
             rules={{ required: true }}
@@ -266,6 +251,7 @@ export default function QuickInvoiceModal({
               />
             )}
           />
+          </div>
 
           <Controller
             name="reason"
@@ -331,7 +317,7 @@ export default function QuickInvoiceModal({
                       name="clientName"
                       control={control}
                       render={({ field }) => (
-                        <Input label="Nom du client" {...field} />
+                        <Input label="Nom du client/ Intitulé" {...field} />
                       )}
                     />
                     <Controller
@@ -358,7 +344,9 @@ export default function QuickInvoiceModal({
             <Button variant="outline" onClick={onClose}>
               Annuler
             </Button>
-            <Button type="submit">Enregistrer</Button>
+            <Button type="submit" isLoading={isLoading}>
+              Enregistrer
+            </Button>
           </div>
         </form>
       </div>

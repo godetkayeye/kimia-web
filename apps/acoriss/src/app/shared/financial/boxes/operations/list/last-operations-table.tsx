@@ -7,8 +7,8 @@ import Table from '@core/components/table';
 import TableFooter from '@core/components/table/footer.tsx';
 import TablePagination from '@core/components/table/pagination.tsx';
 import { useTanStackTable } from '@core/components/table/custom/use-TanStack-Table.ts';
-import { exportToCSV } from '@core/utils/export-to-csv.ts';
 import { Box } from 'rizzui';
+import * as XLSX from 'xlsx';
 
 export default function LastOperationsTable() {
   const { data: operations, isLoading } = useGetBoxOperationsQuery({});
@@ -16,11 +16,11 @@ export default function LastOperationsTable() {
 
   useEffect(() => {
     if (operations) {
-      // Filter operations for boxes containing "Silikin"
-      const silikinOperations = operations.filter((operation) =>
-        operation.box.name.toLowerCase().includes('silikin')
+      // Sort operations by date in ascending order and display the first 5
+      const sortedOperations = [...operations].sort(
+        (a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
       );
-      setFilteredOperations(silikinOperations.slice(0, 5)); // Limit to the last 5 operations
+      setFilteredOperations(sortedOperations.slice(0, 5));
     }
   }, [operations]);
 
@@ -50,20 +50,28 @@ export default function LastOperationsTable() {
 
   function handleExportData() {
     const currentDate = new Date().toLocaleDateString('fr-CA'); // Format: YYYY-MM-DD
-    exportToCSV(
-      selectedData,
-      'ID,Caisse,Type,Montant,Date,Créé par,Description',
-      `Rapport_caisse_silikin_${currentDate}`,
-      (item) => ({
-        ID: item.id,
-        Caisse: item.box.name,
-        Type: item.type,
-        Montant: `${item.amount} ${item.currency.code}`,
-        Date: new Date(item.createdAt).toLocaleDateString(),
-        'Créé par': item.createdBy.user?.fullName,
-        Description: item.description || '-',
-      })
-    );
+    const fileName = `Rapport_caisse_${currentDate}`;
+    const headers = [
+      'ID',
+      'Caisse',
+      'Type',
+      'Montant',
+      'Date',
+      'Opérateur',
+      'Description',
+    ];
+
+    const data = selectedData.map((item) => ({
+      ID: item.id,
+      Caisse: item.box.name,
+      Type: item.type,
+      Montant: `${item.amount} ${item.currency.code}`,
+      Date: new Date(item.createdAt).toLocaleDateString(),
+      Opérateur: item.createdBy.user?.fullName,
+      Description: item.description || '-',
+    }));
+
+    exportToExcel(data, headers, fileName); // Use the Excel export utility
   }
 
   return (
@@ -81,3 +89,20 @@ export default function LastOperationsTable() {
     </Box>
   );
 }
+function exportToExcel(
+  data: { ID: any; Caisse: any; Type: any; Montant: string; Date: string; Opérateur: any; Description: any; }[],
+  headers: string[],
+  fileName: string
+) {
+  // Create a worksheet from the data
+  const worksheetData = [headers, ...data.map(item => Object.values(item))];
+  const worksheet = XLSX.utils.aoa_to_sheet(worksheetData);
+
+  // Create a workbook and append the worksheet
+  const workbook = XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(workbook, worksheet, 'Sheet1');
+
+  // Write the workbook to a file
+  XLSX.writeFile(workbook, `${fileName}.xlsx`);
+}
+

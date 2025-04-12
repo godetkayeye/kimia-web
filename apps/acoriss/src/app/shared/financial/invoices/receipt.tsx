@@ -1,7 +1,7 @@
 import jsPDF from 'jspdf';
 
 interface ReceiptProps {
-  invoice: {
+  receipt: {
     id: string;
     clientName: string;
     clientEmail: string;
@@ -9,13 +9,13 @@ interface ReceiptProps {
     amount: number;
     currency: string;
     paymentMethod: string;
-    status: string;
     createdAt: string;
     boxName: string;
+    reason: string;
   };
 }
 
-export default function generateReceipt({ invoice }: ReceiptProps) {
+export default function generateReceipt({ receipt }: ReceiptProps) {
   const doc = new jsPDF({
     orientation: 'portrait',
     unit: 'mm',
@@ -35,26 +35,26 @@ export default function generateReceipt({ invoice }: ReceiptProps) {
   // Add box details
   doc.setFontSize(10);
   doc.setFont('helvetica', 'normal');
-  doc.text(`Caisse: ${invoice.boxName}`, 5, 20);
+  doc.text(`Caisse: ${receipt.boxName}`, 5, 20);
 
   // Add client details
-  doc.text(`Client: ${invoice.clientName}`, 5, 30);
-  doc.text(`Email: ${invoice.clientEmail}`, 5, 35);
-  doc.text(`Téléphone: ${invoice.clientPhone}`, 5, 40);
+  doc.text(`Client: ${receipt.clientName}`, 5, 30);
+  doc.text(`Email: ${receipt.clientEmail || 'Non disponible'}`, 5, 35);
+  doc.text(`Téléphone: ${receipt.clientPhone || 'Non disponible'}`, 5, 40);
 
   // Add payment details
-  doc.text(`Montant: ${invoice.amount.toFixed(2)} ${invoice.currency}`, 5, 50);
-  doc.text(`Méthode: ${invoice.paymentMethod}`, 5, 55);
-  doc.text(`Statut: ${invoice.status}`, 5, 60);
+  doc.text(`Montant: ${receipt.amount.toFixed(2)} ${receipt.currency}`, 5, 50);
+  doc.text(`Méthode: ${receipt.paymentMethod}`, 5, 55);
+  doc.text(`Raison: ${receipt.reason}`, 5, 60);
 
   // Add separator line
   doc.line(5, 65, 69, 65);
 
   // Add footer
   doc.setFontSize(8);
-  doc.text(`Date: ${new Date(invoice.createdAt).toLocaleDateString()}`, 5, 70);
+  doc.text(`Date: ${new Date(receipt.createdAt).toLocaleDateString()}`, 5, 70);
   doc.text('Merci pour votre confiance!', 37, 80, { align: 'center' });
 
   // Save the PDF
-  doc.save(`reçu_${invoice.id}.pdf`);
+  doc.save(`reçu_${receipt.id}.pdf`);
 }

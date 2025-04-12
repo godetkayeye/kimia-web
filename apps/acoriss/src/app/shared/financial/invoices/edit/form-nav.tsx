@@ -4,12 +4,11 @@ import SimpleBar from '@core/ui/simplebar.tsx';
 
 export const FormParts = {
     GeneralInfo: 'GeneralInfo',
-    Balance: 'Balance',
 };
 
 export const menuItems = [
     {
-        label: 'Renseignement sur le reçu',
+        label: 'Coordonnées du reçu',
         value: FormParts.GeneralInfo,
     },
 ];

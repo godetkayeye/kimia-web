@@ -1,12 +1,10 @@
 import { useFormContext, Controller } from "react-hook-form";
-import { Input, Select, Textarea, Switch } from "rizzui";
+import { Input, Select, Textarea } from "rizzui";
 import FormGroup from '@shared//form-group.tsx';
-import { useGetCurrenciesQuery } from "@/services/currenciesQuery";
 import { BoxType } from "@/config/enums";
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import cn from "@/utils/class-names";
 import { Invoice } from "@/types/invoice";
-import { useGetInvoiceQuery, useGetInvoicesQuery } from "@/services/invoicesQuery";
 
 export const boxTypeOptions = [
   { label: "Mobile Money", value: BoxType.MOBILE },
@@ -22,14 +20,9 @@ interface FormGeneralInfoProps {
 
 export default function FormGeneralInfo({ className, invoice, isReadOnly = true }: FormGeneralInfoProps) {
   const {
-    register,
     control,
     formState: { errors },
   } = useFormContext();
-  
-
-  const { data: invoices = [], isLoading: invoicesIsLoading } = useGetInvoiceQuery({});
-  const [currencyOptions, setCurrencyOptions] = useState<any>([]);
 
   useEffect(() => {
     if (invoice) {
@@ -40,9 +33,15 @@ export default function FormGeneralInfo({ className, invoice, isReadOnly = true 
   return (
     <FormGroup
       title="Informations générales"
-      description={"Numéro du reçu : " + invoice?.reference }
+      description={
+        <>
+          <span style={{ fontWeight: "600" }}>Numéro du reçu :</span> {invoice?.reference}
+          <br />
+          <span style={{ fontWeight: "600" }}>Date de création :</span> {invoice?.createdAt || "Non disponible"}
+        </>
+      }
       className={cn(className)}
-    > 
+    >
       <Controller
         name="reference"
         control={control}
@@ -51,7 +50,6 @@ export default function FormGeneralInfo({ className, invoice, isReadOnly = true 
             label="Référence"
             {...field}
             value={invoice?.paymentReference || ""}
-            readOnly={isReadOnly} 
             error={errors.reference?.message as string}
           />
         )}
@@ -64,7 +62,6 @@ export default function FormGeneralInfo({ className, invoice, isReadOnly = true 
             label="Nom du client"
             {...field}
             value={field.value || invoice?.clientName || ""}
-            readOnly={isReadOnly} 
             error={errors.clientName?.message as string}
           />
         )}
@@ -76,8 +73,7 @@ export default function FormGeneralInfo({ className, invoice, isReadOnly = true 
           <Input
             label="Email du client"
             {...field}
-            value={field.value || invoice?.clientEmail || "Non disponible"} // Ensure fallback value
-            readOnly={isReadOnly} 
+            value={field.value || invoice?.clientEmail || "Non disponible"}
             error={errors.clientEmail?.message as string}
           />
         )}
@@ -89,8 +85,7 @@ export default function FormGeneralInfo({ className, invoice, isReadOnly = true 
           <Input
             label="Téléphone du client"
             {...field}
-            value={field.value || invoice?.clientPhone || "Non disponible"} // Ensure fallback value
-            readOnly={isReadOnly} 
+            value={field.value || invoice?.clientPhone || "Non disponible"}
             error={errors.clientPhone?.message as string}
           />
         )}
@@ -104,8 +99,7 @@ export default function FormGeneralInfo({ className, invoice, isReadOnly = true 
             type="number"
             {...field}
             value={field.value || invoice?.amount || ""}
-            suffix={invoice?.currency?.code || "USD"} // Display the currency from invoice
-            readOnly={isReadOnly} 
+            suffix={invoice?.currency?.code || "USD"}
             error={errors.amount?.message as string}
           />
         )}
@@ -118,7 +112,6 @@ export default function FormGeneralInfo({ className, invoice, isReadOnly = true 
             label="Raison"
             {...field}
             value={field.value || invoice?.items?.[0] || ""}
-            readOnly={isReadOnly} 
             error={errors.reason?.message as string}
           />
         )}
@@ -130,14 +123,11 @@ export default function FormGeneralInfo({ className, invoice, isReadOnly = true 
           <Select
             label="Statut"
             options={[
-              { value: "draft", label: "Brouillon" },
-              { value: "pending", label: "En attente" },
               { value: "paid", label: "Payé" },
               { value: "cancelled", label: "Annulé" },
             ]}
             {...field}
             value={field.value || invoice?.status || ""}
-            disabled={isReadOnly} 
             error={errors.status?.message as string}
           />
         )}
@@ -154,7 +144,6 @@ export default function FormGeneralInfo({ className, invoice, isReadOnly = true 
             ]}
             {...field}
             value={field.value || invoice?.paymentMethod || ""}
-            disabled={isReadOnly} 
             error={errors.paymentMethod?.message as string}
           />
         )}

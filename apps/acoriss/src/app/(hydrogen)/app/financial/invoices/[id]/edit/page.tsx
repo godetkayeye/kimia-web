@@ -1,64 +1,59 @@
-'use client';
+"use client";
 
-import { useRouter } from 'next/navigation';
-import { useState, useEffect } from 'react';
+import { useRouter } from "next/navigation";
+import { useEffect } from "react";
 import PageHeader from "@/app/shared/page-header";
 import { routes } from "@/config/routes";
-import QuickInvoiceModal from "@/app/shared/financial/invoices/create-edit/quick-invoice-modal";
-import { useGetInvoiceQuery } from "@/services/invoicesQuery";
-import { useGetBoxesQuery } from "@/services/boxesQuery";
+import { useGetInvoicesQuery } from "@/services/invoicesQuery";
+import EditInvoice from "@/app/shared/financial/invoices/edit";
 
 const pageHeader = {
-  title: 'Modifier le reçu',
+  title: "Modifier le reçu",
   breadcrumb: [
     {
       href: routes.project.dashboard,
-      name: 'Tableau de bord',
+      name: "Tableau de bord",
     },
     {
       href: routes.financial.dashboard,
-      name: 'Gestion de finance',
+      name: "Finance",
     },
     {
       href: routes.financial.invoices.list,
-      name: 'Reçus',
+      name: "Reçus",
     },
     {
-      name: 'Modifier le reçu',
+      name: "Modifier le reçu",
     },
   ],
 };
 
-export default function Page({ params }: { params: { invoice: string } }) {
+export default function Page({ params }: { params: { id: string } }) {
   const router = useRouter();
-  const [openModal, setOpenModal] = useState(true); // Modal is open by default for editing
-  const { data: invoice, isLoading: isInvoiceLoading } = useGetInvoiceQuery(params.invoice); // Fetch the invoice
-  const { data: boxes, isLoading: isBoxesLoading } = useGetBoxesQuery({}); // Fetch the boxes
+  const { id } = params; // Retrieve the ID from params
+  const { data: invoices, isLoading } = useGetInvoicesQuery({}); // Fetch all invoices
+
+  const invoice = invoices?.find((invoice) => invoice.id === Number(id)); // Find the invoice by ID
 
   useEffect(() => {
-    if (!isInvoiceLoading && !invoice) {
-      // Redirect if the invoice is not found
-      router.push(routes.financial.invoices.list);
+    if (!isLoading && !invoice) {
+      console.warn("Invoice not found, redirecting...");
+      router.push(routes.financial.invoices.list); // Redirect if invoice is not found
     }
-  }, [isInvoiceLoading, invoice, router]);
+  }, [isLoading, invoice, router]);
 
-  if (isInvoiceLoading || isBoxesLoading) {
+  if (isLoading) {
     return <div>Chargement...</div>; // Loading state
+  }
+
+  if (!invoice) {
+    return <div>Aucun reçu trouvé.</div>; // Handle missing invoice
   }
 
   return (
     <>
       <PageHeader title={pageHeader.title} breadcrumb={pageHeader.breadcrumb} />
-      <QuickInvoiceModal
-        isOpen={openModal}
-        onClose={() => {
-          setOpenModal(false);
-          router.push(routes.financial.invoices.list); // Redirect on close
-        }}
-        boxes={boxes || []}
-        invoice={invoice} // Pass the fetched invoice for editing
-        modalSize="lg"
-      />
+      <EditInvoice id={id} invoice={invoice} />
     </>
   );
 }
