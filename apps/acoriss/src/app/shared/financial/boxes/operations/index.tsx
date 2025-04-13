@@ -54,7 +54,7 @@ export default function FinancialOperationDashboard() {
               Type: op.type,
               Montant: `${op.amount} ${op.currency.code}`,
               Date: new Date(op.createdAt).toLocaleDateString(),
-              "Créé par": op.createdBy.user?.fullName,
+              "Opérateur": op.createdBy.user?.fullName,
               Description: op.description || '-'
             })) || []}
             fileName="operations_caisse"
@@ -67,9 +67,9 @@ export default function FinancialOperationDashboard() {
         </div>
       </PageHeader>
       <div className="flex flex-col gap-4">
-        {hasPermission(["ROLE_BOX_LIST"]) &&
+        {/* {hasPermission(["ROLE_BOX_LIST"]) &&
           <BoxesOperation boxes={boxes} />
-        }
+        } */}
         <OperationsListTable
           data={[...(operations || [])].sort((a, b) =>
             new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()

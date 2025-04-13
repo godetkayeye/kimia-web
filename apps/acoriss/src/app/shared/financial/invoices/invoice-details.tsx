@@ -1,224 +1,193 @@
 'use client';
 
-import Image from 'next/image';
-import { QRCodeSVG } from 'qrcode.react';
 import { Badge, Title, Text } from 'rizzui';
-import Table from '@core/components/legacy-table';
-import { siteConfig } from '@/config/site.config';
+import { QRCodeSVG } from 'qrcode.react';
+import { forwardRef } from 'react';
 
-const invoiceItems = [
-  {
-    id: '1',
-    product: {
-      title: 'ChawkBazar Laravel Flutter Mobile App',
-      description:
-        'Along With Wordpress Themes & Plugins, We always try to use latest trending techs like React, Next Js, Gatsby Js, GraphQl, Shopify etc to make our products special.',
-    },
-    quantity: 2,
-    unitPrice: 100,
-    total: 200,
-  },
-  {
-    id: '2',
-    product: {
-      title: 'Borobazar React Next Grocery Template',
-      description:
-        'Our rich tech choice will help you to build high performance applications. We are also known to provide great customer supports to our customers.',
-    },
-    quantity: 2,
-    unitPrice: 100,
-    total: 200,
-  },
-  {
-    id: '3',
-    product: {
-      title: 'Superprops React Modern Landing Page Template',
-      description:
-        'Our rich tech choice will help you to build high performance applications. We are also known to provide great customer supports to our customers.',
-    },
-    quantity: 3,
-    unitPrice: 100,
-    total: 300,
-  },
-];
-
-const columns = [
-  {
-    title: '#',
-    dataIndex: 'id',
-    key: 'id',
-    width: 50,
-  },
-  {
-    title: 'Item',
-    dataIndex: 'product',
-    key: 'product',
-    width: 250,
-    render: (product: any) => (
-      <>
-        <Title as="h6" className="mb-0.5 text-sm font-medium">
-          {product.title}
-        </Title>
-        <Text
-          as="p"
-          className="max-w-[250px] overflow-hidden truncate text-sm text-gray-500"
-        >
-          {product.description}
-        </Text>
-      </>
-    ),
-  },
-
-  {
-    title: 'Quantity',
-    dataIndex: 'quantity',
-    key: 'quantity',
-    width: 200,
-  },
-  {
-    title: 'Unit Price',
-    dataIndex: 'unitPrice',
-    key: 'unitPrice',
-    width: 200,
-    render: (value: string) => <Text className="font-medium">${value}</Text>,
-  },
-  {
-    title: 'Total',
-    dataIndex: 'total',
-    key: 'total',
-    width: 200,
-    render: (value: string) => <Text className="font-medium">${value}</Text>,
-  },
-];
-
-function InvoiceDetailsListTable() {
-  return (
-    <Table
-      data={invoiceItems}
-      columns={columns}
-      variant="minimal"
-      rowKey={(record: any) => record.id}
-      scroll={{ x: 660 }}
-      className="mb-11"
-    />
-  );
+interface ReceiptDetailsProps {
+  receipt?: {
+    id: string;
+    clientName: string;
+    clientEmail: string;
+    clientPhone: string;
+    amount: number;
+    currency?: {
+      symbol: string;
+    };
+    paymentMethod: string;
+    createdAt: string;
+    boxName: string;
+    reason: string;
+    status: string;
+    reference: string;
+    paymentReference: string;
+    createdBy?: {
+      user?: {
+        fullName: string;
+      };
+    };
+  };
+  printRef?: React.Ref<HTMLDivElement>; 
 }
 
-export default function InvoiceDetails() {
-  return (
-    <div className="w-full rounded-xl border border-muted p-5 text-sm sm:p-6 lg:p-8 2xl:p-10">
-      <div className="mb-12 flex flex-col-reverse items-start justify-between md:mb-16 md:flex-row">
-        <Image
-          src={siteConfig.logo}
-          alt={siteConfig.title}
-          className="dark:invert"
-          priority
-        />
-        <div className="mb-4 md:mb-0">
-          <Badge
-            variant="flat"
-            color="success"
-            rounded="md"
-            className="mb-3 md:mb-2"
+const ReceiptDetails = forwardRef<HTMLDivElement, ReceiptDetailsProps>(
+  ({ receipt }, ref) => {
+    if (!receipt) {
+      return (
+        <div className="text-center text-red-500">
+          <Text as="b">Aucun reçu trouvé.</Text>
+        </div>
+      );
+    }
+const receiptQr = {
+  clientName: receipt.clientName,
+  clientEmail: receipt.clientEmail,
+  clientPhone: receipt.clientPhone,
+  amount: receipt.amount,
+  paymentMethod: receipt.paymentMethod,
+  createdAt: receipt.createdAt,
+  reason: receipt.reason,
+  status: receipt.status,
+  reference: receipt.reference,
+  paymentReference: receipt.paymentReference,
+};
+    return (
+      <div
+        ref={ref} 
+        className="receipt-details relative w-full rounded-xl border border-green-700 p-5 text-lg sm:p-6 lg:p-8 2xl:p-10"
+      >
+        {receipt.status.toLowerCase() === 'paid' && (
+          <div
+            className="absolute inset-0 flex items-center justify-center pointer-events-none"
+            style={{ top: '20%', opacity: 0.2 }} 
           >
-            Paid
-          </Badge>
-          <Title as="h6">INV - #246098</Title>
-          <Text className="mt-0.5 text-gray-500">Invoice Number</Text>
-        </div>
-      </div>
-
-      <div className="mb-12 grid gap-4 xs:grid-cols-2 sm:grid-cols-3 sm:grid-rows-1">
-        <div className="">
-          <Title as="h6" className="mb-3.5 font-semibold">
-            From
-          </Title>
-          <Text className="mb-1.5 text-sm font-semibold uppercase">
-            REDQ, INC
-          </Text>
-          <Text className="mb-1.5">Jerome Bell</Text>
-          <Text className="mb-1.5">
-            4140 Parker Rd. Allentown, <br /> New Mexico 31134
-          </Text>
-          <Text className="mb-4 sm:mb-6 md:mb-8">(302) 555-0107</Text>
-          <div>
-            <Text className="mb-2 text-sm font-semibold">Creation Date</Text>
-            <Text>Mar 22, 2013</Text>
+            <div
+              className="flex items-center justify-center rounded-full border-4 border-green-500"
+              style={{ width: '200px', height: '200px' }} 
+            >
+              <img
+                src="/paid-img.png"
+                alt="Payé"
+                className="mx-auto aspect-[360/326] max-w-[200px]" 
+              />
+            </div>
           </div>
-        </div>
-
-        <div className="mt-4 xs:mt-0">
-          <Title as="h6" className="mb-3.5 font-semibold">
-            Bill To
-          </Title>
-          <Text className="mb-1.5 text-sm font-semibold uppercase">
-            TRANSPORT LLC
-          </Text>
-          <Text className="mb-1.5">Albert Flores</Text>
-          <Text className="mb-1.5">
-            2715 Ash Dr. San Jose, <br />
-            South Dakota 83475
-          </Text>
-          <Text className="mb-4 sm:mb-6 md:mb-8">(671) 555-0110</Text>
-          <div>
-            <Text className="mb-2 text-sm font-semibold">Due Date</Text>
-            <Text>Mar 22, 2013</Text>
+        )}
+        <div className="mb-12 flex items-start justify-between md:mb-16 md:flex-row">
+          {/* <div className="flex flex-col">
+            <Title as="h6" className="mb-3 font-semibold text-xl text-gray-700">
+              Reçu :
+            </Title>
+            <Title as="h6" className="text-2xl font-bold whitespace-nowrap">
+              {receipt.paymentReference}
+            </Title>
+          </div> */}
+          <div className="w-full text-center mb-6">
+            <img
+              src="/logo.png"
+              alt="Logo Acoriss"
+              className="mx-auto max-w-[200px] xs:max-w-[300px] lg:max-w-[350px]"
+            />
           </div>
-        </div>
-
-        <div className="mt-4 flex sm:mt-6 md:mt-0 md:justify-end">
           <QRCodeSVG
-            value="https://reactjs.org/"
-            className="h-28 w-28 lg:h-32 lg:w-32"
+            value={JSON.stringify(receiptQr)}
+            className="h-36 w-36 lg:h-40 lg:w-40"
           />
         </div>
-      </div>
-
-      <InvoiceDetailsListTable />
-
-      <div className="flex flex-col-reverse items-start justify-between border-t border-muted pb-4 pt-8 xs:flex-row">
-        <div className="mt-6 max-w-md pe-4 xs:mt-0">
-          <Title
-            as="h6"
-            className="mb-1 text-xs font-semibold uppercase xs:mb-2 xs:text-sm"
-          >
-            Notes
-          </Title>
-          <Text className="leading-[1.7]">
-            We appreciate your business. Should you need us to add VAT or extra
-            notes let us know!
+        <div className="mb-12 grid gap-6 xs:grid-cols-2 sm:grid-cols-3 sm:grid-rows-1">
+          <div>
+            <Title as="h6" className="mb-3 font-semibold text-xl text-gray-700">
+              Informations Client
+            </Title>
+            <Text className="mb-1.5 text-lg">
+              <strong>Intitulé:</strong> {receipt.clientName || 'Non disponible'}
+            </Text>
+            <Text className="mb-1.5 text-lg">
+              <strong>Email:</strong>{' '}
+              <a
+                href={`mailto:${receipt.clientEmail}`}
+                className="text-blue-500 underline"
+              >
+                {receipt.clientEmail || 'Non disponible'}
+              </a>
+            </Text>
+            <Text className="mb-1.5 text-lg">
+              <strong>Téléphone:</strong>{' '}
+              <a
+                href={`tel:${receipt.clientPhone}`}
+                className="text-blue-500 underline"
+              >
+                {receipt.clientPhone || 'Non disponible'}
+              </a>
+            </Text>
+          </div>
+          <div>
+            <Title as="h6" className="mb-3 font-semibold text-xl text-gray-700">
+              Détails du Paiement
+            </Title>
+            <Text className="mb-1.5 text-lg">
+              <strong>Montant:</strong> {receipt.amount.toFixed(2)}{' '}
+              {receipt.currency?.symbol || ''}
+            </Text>
+            <Text className="mb-1.5 text-lg">
+              <strong>Reférence:</strong> {' '}
+              {receipt.paymentReference || ''}
+            </Text>
+            <Text className="mb-1.5 text-lg">
+              <strong>Mode de paiement:</strong>{' '}
+              {receipt.paymentMethod || 'Non disponible'}
+            </Text>
+            <Text className="mb-1.5 text-lg">
+              <strong>Motif:</strong> {receipt.reason || 'Non disponible'}
+            </Text>
+          </div>
+          <div>
+            <Title as="h6" className="mb-3 font-semibold text-xl text-gray-700">
+              Informations Caisse
+            </Title>
+            <Text className="mb-1.5 text-lg">
+              <strong>Opérateur:</strong>{' '}
+              {receipt.createdBy?.user?.fullName || 'Silikin'}
+            </Text>
+            <Text className="mb-1.5 text-lg">
+              <strong>Compte:</strong> {receipt.reference || 'Non disponible'}
+            </Text>
+            <Text className="mb-1.5 text-lg">
+              <strong>Date:</strong>{' '}
+              {new Date(receipt.createdAt).toLocaleString()}
+            </Text>
+          </div>
+        </div>
+        <div className="mt-10 border-t pt-4 text-center text-lg text-gray-500">
+          <Text>
+            62, Colonel Mondjiba - Commune de la Gombe, Kinshasa/RDC <br />
+            Tél :{' '}
+            <a href="tel:+243820580000" className="text-blue-500 underline">
+              +243 820 580 000
+            </a>
+            , Email :{' '}
+            <a
+              href="mailto:info@acoriss.com"
+              className="text-blue-500 underline"
+            >
+              info@acoriss.com
+            </a>
+            , Web :{' '}
+            <a
+              href="https://www.acoriss.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-blue-500 underline"
+            >
+              www.acoriss.com
+            </a>
           </Text>
         </div>
-        <div className="w-full max-w-sm">
-          <Text className="flex items-center justify-between border-b border-muted pb-3.5 lg:pb-5">
-            Subtotal:{' '}
-            <Text as="span" className="font-semibold">
-              $700
-            </Text>
-          </Text>
-          <Text className="flex items-center justify-between border-b border-muted py-3.5 lg:py-5">
-            Shipping:{' '}
-            <Text as="span" className="font-semibold">
-              $142
-            </Text>
-          </Text>
-          <Text className="flex items-center justify-between border-b border-muted py-3.5 lg:py-5">
-            Discount:{' '}
-            <Text as="span" className="font-semibold">
-              $250
-            </Text>
-          </Text>
-          <Text className="flex items-center justify-between border-b border-muted py-3.5 lg:py-5">
-            Taxes:
-            <Text as="span" className="font-semibold">
-              15%
-            </Text>
-          </Text>
-          <Text className="flex items-center justify-between pt-4 text-base font-semibold text-gray-900 lg:pt-5">
-            Total: <Text as="span">$659.5</Text>
-          </Text>
-        </div>
       </div>
-    </div>
-  );
-}
+    );
+  }
+);
+
+ReceiptDetails.displayName = 'ReceiptDetails'; // Add displayName for debugging
+
+export default ReceiptDetails;

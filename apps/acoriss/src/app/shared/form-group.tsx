@@ -3,7 +3,7 @@ import cn from '@core/utils/class-names';
 interface FormGroupProps {
   title: React.ReactNode;
   className?: string;
-  description?: string;
+  description?: React.ReactNode;
   children?: React.ReactNode;
 }
 

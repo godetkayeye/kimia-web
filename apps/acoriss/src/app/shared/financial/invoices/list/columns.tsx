@@ -35,7 +35,7 @@ export const invoiceListColumns = [
   }),
   columnHelper.accessor('box', {
     id: 'box',
-    size: 250,
+    size: 200,
     header: 'Facture',
     enableSorting: false,
     cell: ({ row }) => (
@@ -54,9 +54,9 @@ export const invoiceListColumns = [
   columnHelper.accessor('amount', {
     id: 'amount',
     size: 150,
-    header: 'Montant total',
+    header: 'Montant',
     cell: ({ row }) => (
-      <Text className="text-right font-medium">
+      <Text className="text-left font-medium">
         {toCurrency(row.original.amount, row.original.currency.code)}
       </Text>
     ),
@@ -73,12 +73,14 @@ export const invoiceListColumns = [
             status === 'validated' ? 'success' :
             status === 'cancelled' ? 'danger' :
             status === 'draft' ? 'secondary' :
+            status === 'paid' ? 'success' :
             'warning'
           }
         >
           {status === 'validated' ? 'Validée' :
            status === 'cancelled' ? 'Annulée' :
            status === 'draft' ? 'Brouillon' :
+           status === 'paid' ? 'Payé' :
            'En attente'}
         </Badge>
       );
@@ -86,7 +88,7 @@ export const invoiceListColumns = [
   }),
   columnHelper.accessor('client', {
     id: 'client',
-    size: 250,
+    size: 200,
     header: 'Client',
     enableSorting: false,
     cell: ({ row }) => (
@@ -104,7 +106,7 @@ export const invoiceListColumns = [
   }),
   columnHelper.accessor('createdAt', {
     id: 'createdAt',
-    size: 150,
+    size: 50,
     header: 'Date création',
     cell: ({ row }) => <DateCell date={new Date(row.original.createdAt)} />,
   }),
@@ -115,7 +117,7 @@ export const invoiceListColumns = [
       <TableRowActionGroup
         table={table}
         editUrl={routes.financial.invoices.edit(row.original.id)}
-        viewUrl={routes.financial.invoices.details(row.original.id)}
+        viewUrl={routes.financial.invoices.builder(row.original.id)} 
         deleteModalTitle="Supprimer la facture"
         deleteModalDescription="Êtes-vous sûr de vouloir supprimer cette facture ?"
       />

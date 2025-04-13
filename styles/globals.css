@@ -1,0 +1,31 @@
+/* ...existing styles... */
+
+/* Print-specific styles */
+@media print {
+  .receipt-details {
+    border: none;
+    padding: 0;
+    margin: 0;
+    width: 100%;
+  }
+
+  .receipt-details img {
+    max-width: 100%;
+    height: auto;
+  }
+
+  .receipt-details .text-blue-500 {
+    color: black !important; /* Ensure links are readable in print */
+    text-decoration: none;
+  }
+
+  .receipt-details .pointer-events-none {
+    display: none; /* Hide elements like watermarks */
+  }
+
+  /* Hide unnecessary elements */
+  .receipt-details button,
+  .receipt-details .mt-4 {
+    display: none;
+  }
+}

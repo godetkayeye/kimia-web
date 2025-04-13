@@ -100,7 +100,7 @@ export const columns = [
     columnHelper.accessor("createdBy", {
         id: "createdBy",
         size: 150,
-        header: "Créé par",
+        header: "Opérateur/*  */",
         cell: ({row}) => (
             <Text className="font-medium text-gray-700">
                 {row.original.createdBy.user?.fullName}
