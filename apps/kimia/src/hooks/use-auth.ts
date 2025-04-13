@@ -1,15 +1,16 @@
-import {useSelector, useDispatch} from 'react-redux'
+import { useDispatch} from 'react-redux'
 import {jwtDecode} from "jwt-decode"
 import {useRouter} from "next/navigation";
 import {siteConfig} from "@/config/site.config";
 import {onSignInSuccess, onSignOutSuccess} from "@/store/auth/sessionSlice";
 import {setUser, userLoggedOut} from "@/store/auth/userSlice";
 import {establishmentLoggedOut} from "@/store/establishment/establishmentSlice";
-import {User} from "@/types";
-import { RootState } from '@/store';
+import {useSession} from "next-auth/react";
 
 function useAuth() {
   const dispatch = useDispatch()
+  const { data: session } = useSession()
+  const user = session?.user
 
   const router = useRouter()
 
@@ -19,8 +20,6 @@ function useAuth() {
     dispatch(establishmentLoggedOut())
     router.push(siteConfig.unAuthenticatedEntryPath)
   }
-
-  let user: User = useSelector((state: RootState) => state.auth.user)
 
   const signIn = (token: string) => {
     dispatch(setUser(jwtDecode(token)));

@@ -12,8 +12,8 @@ import {useSearchParams} from "next/navigation";
 import {signIn} from "next-auth/react";
 
 const initialValues: LoginSchema = {
-  username: "",
-  password: "",
+  username: "ineph@kimia.pro",
+  password: "azerty",
   rememberMe: false,
 };
 
@@ -22,7 +22,7 @@ export default function LoginForm() {
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState<boolean>(false);
   const searchParams = useSearchParams()
-  const callbackUrl: string = searchParams.get('callbackUrl') ?? routes.self;
+  const callbackUrl: string = searchParams.get('callbackUrl') ?? routes.self.index;
 
   const onSubmit: SubmitHandler<LoginSchema> = async (data) => {
     try {

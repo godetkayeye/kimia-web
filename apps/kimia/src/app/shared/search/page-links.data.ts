@@ -123,19 +123,19 @@ export const pageLinks = [
   },
   {
     name: "Invoice List",
-    href: routes.invoice.home,
+    href: routes.financial.invoices.list,
   },
   {
     name: "Invoice Details",
-    href: routes.invoice.details(DUMMY_ID),
+    href: routes.financial.invoices.details(DUMMY_ID),
   },
   {
     name: "Create Invoice",
-    href: routes.invoice.create,
+    href: routes.financial.invoices.create,
   },
   {
     name: "Edit Invoice",
-    href: routes.invoice.edit(DUMMY_ID),
+    href: routes.financial.invoices.edit(DUMMY_ID),
   },
   {
     name: "Shipment List",
@@ -165,7 +165,7 @@ export const pageLinks = [
   // label end
   {
     name: "Profile",
-    href: routes.profile,
+    href: routes.self.profile,
   },
   {
     name: "Welcome",

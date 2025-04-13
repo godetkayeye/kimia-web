@@ -1,104 +1,354 @@
-export const appPath = '/app';
+import { routing } from "@/i18n/routing";
+
+// Utility function to add locale to path
+export function withLocale(path: string, locale: string = routing.defaultLocale) {
+  // Don't add locale to API routes
+  if (path.startsWith('/api')) return path;
+  // Don't add locale if it's already there
+  if (path.startsWith(`/${locale}/`)) return path;
+  return `/${locale}${path}`;
+}
+
+// Routes configuration
 export const routes = {
-  dashboard: `${appPath}/dashboard`,
+  auth: {
+    login: "/login",
+    register: "/register",
+    otp: "/auth/otp",
+    forgotPassword: "/auth/forgot-password",
+    resetPassword: "/auth/reset-password",
+    verifyEmail: "/auth/verify-email",
+    verifyEmailSuccess: "/auth/verify-email-success",
+    verifyEmailFailed: "/auth/verify-email-failed",
+    verifyEmailResend: "/auth/verify-email-resend",
+    verifyEmailResendSuccess: "/auth/verify-email-resend-success",
+    verifyEmailResendFailed: "/auth/verify-email-resend-failed",
+    verifyPhone: "/auth/verify-phone",
+    verifyPhoneSuccess: "/auth/verify-phone-success",
+    verifyPhoneFailed: "/auth/verify-phone-failed",
+    verifyPhoneResend: "/auth/verify-phone-resend",
+    verifyPhoneResendSuccess: "/auth/verify-phone-resend-success",
+    verifyPhoneResendFailed: "/auth/verify-phone-resend-failed",
+  },
+  self: {
+    index: "/self",
+    profile: "/self/profile",
+    settings: "/self/settings",
+  },
+  project: {
+    dashboard: "/app",
+    list: "/app/projects",
+    create: "/app/project/create",
+  },
+  organization: {
+    list: "/app/projects",
+    create: "/app/project/create",
+  },
+  tasks: {
+    overview: "/app/tasks",
+    list: "/app/tasks/list",
+    board: "/app/tasks/board",
+    timeline: "/app/tasks/timeline",
+    create: "/app/tasks/create",
+    view: (id: string) => `/app/tasks/${id}`,
+  },
+  orders: {
+    list: "/app/orders",
+    employee: "/app/orders/employee",
+    cancelled: "/app/orders/cancelled",
+    create: "/app/orders/create",
+    view: (id: string) => `/app/orders/${id}`,
+    edit: (id: string) => `/app/orders/${id}/edit`,
+  },
+  quotation: {
+    list: "/app/quotations/list",
+    create: "/app/quotations/create",
+    view: (id: string) => `/quotations/${id}`,
+  },
+  financial: {
+    dashboard: "/app/financial",
+    costs: "/app/financial/costs",
+    report: "/app/financial/report",
+    invoices: {
+      list: "/app/financial/invoices",
+      builder: "/app/financial/invoice/builder",
+      create: "/app/financial/invoices/create",
+      details: (id: string) => `/app/financial/invoices/${id}`,
+      edit: (id: string) => `/app/financial/invoices/${id}/edit`,
+    },
+    boxes: {
+      list: "/app/financial/boxes",
+      create: "/app/financial/boxes/create",
+      operation: {
+        list: "/app/financial/boxes/operations",
+        create: "/app/financial/boxes/operations/create",
+        view: (id: string | number) => `/app/financial/boxes/operations${id}`,
+        edit: (id: string | number) => `/app/financial/boxes/operations${id}/edit`,
+      },
+      view: (id: string | number) => `/app/financial/boxes/${id}`,
+      edit: (id: string | number) => `/app/financial/boxes/${id}/edit`,
+    },
+  },
+  articles: {
+    list: "/app/articles",
+    create: "/app/articles/create",
+    view: (id: string | number) => `/app/articles/${id}`,
+    edit: (id: string | number) => `/app/articles/${id}/edit`,
+  },
+  categories: {
+    list: "/app/categories",
+    create: "/app/categories/create",
+    view: (id: string | number) => `/app/categories/${id}`,
+    edit: (id: string | number) => `/app/categories/${id}/edit`,
+  },
+  materials: {
+    dashboard: "/app/materials",
+    list: "/app/materials/list",
+    supply: "/app/materials/supply",
+    create: "/app/materials/create",
+    view: (id: string | number, locale?: string) => withLocale(`/app/materials/${id}`, locale),
+    edit: (id: string | number, locale?: string) => withLocale(`/app/materials/${id}/edit`, locale),
+  },
+  equipment: {
+    list: "/app/equipments",
+    maintenance: "/app/equipments/maintenance",
+  },
+  planning: {
+    dashboard: "/api/planning/dashboard",
+    create: `/api/planning/create`,
+    calendar: {
+      all: `/api/planning`,
+      meeting: `/api/planning/meeting`,
+      mission: `/api/planning/mission`,
+      appointment: `/api/planning/appointment`,
+      event: `/api/planning/event`,
+    },
+  },
+  devis: {
+    dashboard: "/app/devis",
+    create: "/app/devis/create",
+    view: (id: string | number, locale?: string) => withLocale(`/app/devis/${id}`, locale),
+    edit: (id: string | number, locale?: string) => withLocale(`/app/devis/${id}/edit`, locale),
+  },
+  members: {
+    list: "/app/members/list",
+    addMember: "/app/members/inbox",
+    invitations: "/app/members/invitations",
+    chat: "/app/members/chat",
+    view: (id: string, locale?: string) => withLocale(`/app/members/${id}`, locale),
+    edit: (id: string | number, locale?: string) => withLocale(`/app/members/${id}/edit`, locale),
+    profiles: {
+      list: "/app/members/roles/list",
+      create: "/app/members/profiles/create",
+      view: (id: string | number, locale?: string) => withLocale(`/app/members/profiles/${id}`, locale),
+      edit: (id: string | number, locale?: string) => withLocale(`/app/members/profiles/${id}/edit`, locale),
+      permissions: "/app/members/profiles/permissions"
+    }
+  },
   eCommerce: {
-    dashboard: `${appPath}/ecommerce`,
-    products: `${appPath}/ecommerce/products`,
-    createProduct: `${appPath}/ecommerce/products/create`,
-    productDetails: (slug: string) => `${appPath}/ecommerce/products/${slug}`,
-    ediProduct: (slug: string) => `${appPath}/ecommerce/products/${slug}/edit`,
-    categories: `${appPath}/ecommerce/categories`,
-    createCategory: `${appPath}/ecommerce/categories/create`,
-    editCategory: (id: string) => `${appPath}/ecommerce/categories/${id}/edit`,
-    orders: `${appPath}/ecommerce/orders`,
-    createOrder: `${appPath}/ecommerce/orders/create`,
-    orderDetails: (id: string) => `${appPath}/ecommerce/orders/${id}`,
-    editOrder: (id: string) => `${appPath}/ecommerce/orders/${id}/edit`,
-    reviews: `${appPath}/ecommerce/reviews`,
-    shop: `${appPath}/ecommerce/shop`,
-    cart: `${appPath}/ecommerce/cart`,
-    checkout: `${appPath}/ecommerce/checkout`,
+    dashboard: "/ecommerce",
+    products: "/ecommerce/products",
+    createProduct: "/ecommerce/products/create",
+    productDetails: (slug: string) => `/ecommerce/products/${slug}`,
+    ediProduct: (slug: string) => `/ecommerce/products/${slug}/edit`,
+    categories: "/ecommerce/categories",
+    createCategory: "/ecommerce/categories/create",
+    editCategory: (id: string) => `/ecommerce/categories/${id}/edit`,
+    orders: "/ecommerce/orders",
+    createOrder: "/ecommerce/orders/create",
+    orderDetails: (id: string) => `/ecommerce/orders/${id}`,
+    editOrder: (id: string) => `/ecommerce/orders/${id}/edit`,
+    reviews: "/ecommerce/reviews",
+    shop: "/ecommerce/shop",
+    cart: "/ecommerce/cart",
+    checkout: "/ecommerce/checkout",
     trackingId: (id: string) => `/ecommerce/tracking/${id}`,
   },
   searchAndFilter: {
-    realEstate: `${appPath}/search/real-estate`,
-    nft: `${appPath}/search/nft`,
-    flight: `${appPath}/search/flight`,
+    realEstate: "/search/real-estate",
+    nft: "/search/nft",
+    flight: "/search/flight",
   },
   support: {
-    dashboard: `${appPath}/support`,
-    inbox: `${appPath}/support/inbox`,
-    supportCategory: (category: string) => `${appPath}/support/inbox/${category}`,
-    messageDetails: (id: string) => `${appPath}/support/inbox/${id}`,
-    snippets: `${appPath}/support/snippets`,
-    createSnippet: `${appPath}/support/snippets/create`,
-    viewSnippet: (id: string) => `${appPath}/support/snippets/${id}`,
-    editSnippet: (id: string) => `${appPath}/support/snippets/${id}/edit`,
-    templates: `${appPath}/support/templates`,
-    createTemplate: `${appPath}/support/templates/create`,
-    viewTemplate: (id: string) => `${appPath}/support/templates/${id}`,
-    editTemplate: (id: string) => `${appPath}/support/templates/${id}/edit`,
+    dashboard: "/support",
+    inbox: "/support/inbox",
+    supportCategory: (category: string) => `/support/inbox/${category}`,
+    messageDetails: (id: string) => `/support/inbox/${id}`,
+    snippets: "/support/snippets",
+    createSnippet: "/support/snippets/create",
+    viewSnippet: (id: string) => `/support/snippets/${id}`,
+    editSnippet: (id: string) => `/support/snippets/${id}/edit`,
+    templates: "/support/templates",
+    createTemplate: "/support/templates/create",
+    viewTemplate: (id: string) => `/support/templates/${id}`,
+    editTemplate: (id: string) => `/support/templates/${id}/edit`,
   },
   logistics: {
-    dashboard: `${appPath}/logistics`,
-    shipmentList: `${appPath}/logistics/shipments`,
-    customerProfile: `${appPath}/logistics/customer-profile`,
-    createShipment: `${appPath}/logistics/shipments/create`,
-    editShipment: (id: string) => `${appPath}/logistics/shipments/${id}/edit`,
-    shipmentDetails: (id: string) => `${appPath}/logistics/shipments/${id}`,
-    tracking: (id: string) => `${appPath}/logistics/tracking/${id}`,
+    dashboard: "/logistics",
+    shipmentList: "/logistics/shipments",
+    customerProfile: "/logistics/customer-profile",
+    createShipment: "/logistics/shipments/create",
+    editShipment: (id: string) => `/logistics/shipments/${id}/edit`,
+    shipmentDetails: (id: string) => `/logistics/shipments/${id}`,
+    tracking: (id: string) => `/logistics/tracking/${id}`,
   },
   appointment: {
-    dashboard: `${appPath}/appointment`,
-    appointmentList: `${appPath}/appointment/list`,
+    dashboard: "/app/appointment",
+    appointmentList: "/app/appointment/list",
   },
   executive: {
-    dashboard: `${appPath}/executive`,
+    dashboard: "/executive",
   },
   jobBoard: {
-    dashboard: `${appPath}/job-board`,
-    jobFeed: `${appPath}/job-board/feed`,
+    dashboard: "/job-board",
+    jobFeed: "/job-board/feed",
   },
-  analytics: `${appPath}/analytics`,
-  financial: {
-    dashboard: `${appPath}/financial`,
-  },
+  analytics: "/analytics",
   file: {
-    dashboard: `${appPath}/file`,
-    manager: `${appPath}/file-manager`,
-    upload: `${appPath}/file-manager/upload`,
-    create: `${appPath}/file-manager/create`,
+    dashboard: "/file",
+    manager: "/file-manager",
+    upload: "/file-manager/upload",
+    create: "/file-manager/create",
   },
   pos: {
-    index: `${appPath}/point-of-sale`,
+    index: "/app/point-of-sale",
   },
-  eventCalendar: `${appPath}/event-calendar`,
-  rolesPermissions: `${appPath}/roles-permissions`,
-  invoice: {
-    home: `${appPath}/invoice`,
-    create: `${appPath}/invoice/create`,
-    details: (id: string) => `${appPath}/invoice/${id}`,
-    edit: (id: string) => `${appPath}/invoice/${id}/edit`,
-    builder: `${appPath}/invoice/builder`,
+  eventCalendar: "/event-calendar",
+  rolesPermissions: "/roles-permissions",
+  widgets: {
+    cards: "/widgets/cards",
+    icons: "/widgets/icons",
+    charts: "/widgets/charts",
+    maps: "/widgets/maps",
+    banners: "/widgets/banners",
   },
-  emailTemplates: `${appPath}/email-templates`,
-  profile: {
-    index: `/profile`,
-    settings: `/profile/settings`
+  tables: {
+    basic: "/tables/basic",
+    collapsible: "/tables/collapsible",
+    enhanced: "/tables/enhanced",
+    pagination: "/tables/pagination",
+    search: "/tables/search",
+    stickyHeader: "/tables/sticky-header",
+    tanTable: "/tables/tan-table",
+    tanTableResizable: "/tables/tan-table-resizable",
+    tanTableDnD: "/tables/tan-table-dnd",
+    tanTablePinning: "/tables/tan-table-pinning",
+    tanTableEnhanced: "/tables/tan-table-enhanced",
+    tanTableCollapsible: "/tables/tan-table-collapsible",
   },
-  welcome: `${appPath}/welcome`,
-  comingSoon: `${appPath}/coming-soon`,
-  accessDenied: `${appPath}/access-denied`,
-  notFound: `${appPath}/not-found`,
-  maintenance: `${appPath}/maintenance`,
-  auth: {
-    login: `/auth/login`,
-    register: `/auth/register`,
-    forgotPassword: `/auth/forgot-password`,
-    otp: `/auth/otp`,
+  multiStep: "/multi-step",
+  crm: {
+    dashboard: "/crm",
   },
-  login: `/auth/login`,
-  self: `/self`
+  socialMedia: {
+    dashboard: "/social-media",
+  },
+  imageViewer: "/image-viewer",
+  emailTemplates: "/email-templates",
+  welcome: "/welcome",
+  comingSoon: "/coming-soon",
+  accessDenied: "/access-denied",
+  notFound: "/not-found",
+  maintenance: "/maintenance",
+  otp: "/otp",
+  forgotPassword: "/forgot-password",
+  profileSettings: "/app/profile-settings",
+  notificationPreference: "/app/profile-settings/notification",
+  personalInformation: "/app/profile-settings/profile",
+  newsletter: "/newsletter",
 };
 
-export const protectedRoutes: any[] = [];
+// Helper to add locale to all static routes
+function addLocaleToRoutes(routes: Record<string, any>): Record<string, any> {
+  const result: Record<string, any> = {};
+
+  for (const [key, value] of Object.entries(routes)) {
+    if (typeof value === 'string') {
+      // Skip API routes
+      if (value.startsWith('/api')) {
+        result[key] = value;
+      } else {
+        result[key] = (locale?: string) => withLocale(value, locale);
+      }
+    } else if (typeof value === 'object' && value !== null) {
+      result[key] = addLocaleToRoutes(value);
+    } else {
+      result[key] = value;
+    }
+  }
+
+  return result;
+}
+
+// Export the routes with locale support
+export const localizedRoutes = addLocaleToRoutes(routes);
+
+export const selfRoutes = [
+  {
+    path: (locale?: string) => withLocale("/app/self", locale),
+    permissions: [],
+  },
+  {
+    path: (locale?: string) => withLocale("/app/projects", locale),
+    permissions: [],
+  },
+  {
+    path: (locale?: string) => withLocale("/app/project/create", locale),
+    permissions: [],
+  },
+];
+
+export const protectedRoutes = [
+  {
+    path: (locale?: string) => withLocale("/app", locale),
+    permissions: [],
+  },
+  {
+    path: (locale?: string) => withLocale("/app/executive", locale),
+    permissions: [],
+  },
+  {
+    path: (locale?: string) => withLocale("/app/financial", locale),
+    permissions: [],
+  },
+  {
+    path: (locale?: string) => withLocale("/app/analytics", locale),
+    permissions: [],
+  },
+  {
+    path: (locale?: string) => withLocale("/app/logistics/:path*", locale),
+    permissions: [],
+  },
+  {
+    path: (locale?: string) => withLocale("/app/tasks/:path*", locale),
+    permissions: [],
+  },
+  {
+    path: (locale?: string) => withLocale("/app/financial/:path*", locale),
+    permissions: [],
+  },
+  {
+    path: (locale?: string) => withLocale("/app/planning", locale),
+    permissions: [],
+  },
+  {
+    path: (locale?: string) => withLocale("/app/members/profiles/list", locale),
+    permissions: ["ROLE_PROFILE_LIST"],
+  },
+  {
+    path: (locale?: string) => withLocale("/app/members/profiles/create", locale),
+    permissions: ["ROLE_PROFILE_CREATE"],
+  },
+  {
+    path: (locale?: string) => withLocale("/app/members/profiles/:id", locale),
+    permissions: ["ROLE_PROFILE_DETAILS"],
+  },
+  {
+    path: (locale?: string) => withLocale("/app/members/profiles/:id/edit", locale),
+    permissions: ["ROLE_PROFILE_EDIT"],
+  },
+  {
+    path: (locale?: string) => withLocale("/app/members/profiles/permissions", locale),
+    permissions: ["ROLE_PROFILE_PERMISSIONS"],
+  },
+];

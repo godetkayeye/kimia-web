@@ -1,7 +1,8 @@
-import { CartItem, Product, ProductColor } from '@/types';
-import { generateSlug } from '@/utils/generate-slug';
+import { generateSlug } from "@core/utils/generate-slug";
+import {CartItem} from "@core/types";
+import {ProductColor, TProduct} from "@/types";
 
-interface CartProduct extends Omit<Product, 'colors' | 'sizes'> {
+interface CartProduct extends Omit<TProduct, 'colors' | 'sizes'> {
   color: ProductColor;
   size: number;
 }
@@ -9,11 +10,10 @@ interface CartProduct extends Omit<Product, 'colors' | 'sizes'> {
 export function generateCartProduct(product: CartProduct): CartItem {
   return {
     id: product?.id,
-    name: product?.title,
-    slug: generateSlug(product?.title),
-    description: product?.description,
-    image: product?.thumbnail,
-    price: product?.price,
+    name: product?.name,
+    slug: generateSlug(product?.name),
+    image: '',
+    price: product?.amount,
     quantity: 1,
     size: product.size,
     color: product.color,

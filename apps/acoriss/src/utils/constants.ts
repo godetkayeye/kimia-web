@@ -4,7 +4,28 @@ export const DUMMY_ID = 'FC6723757651DB74';
 export const CHECKOUT = 'kimia-checkout';
 export const CURRENCY_CODE = 'USD';
 export const LOCALE_DEFAULT = 'fr';
-export const LOCALES = ["fr", "en", "de", "es", "ar", "zh"];
+export const LOCALES = ["fr", "en", "de", "es", "ar", "zh"] as const;
+
+export type Locale = typeof LOCALES[number];
+
+export const LOCALE_LABELS: Record<Locale, string> = {
+    fr: 'Français',
+    en: 'English',
+    de: 'Deutsch',
+    es: 'Español',
+    ar: 'العربية',
+    zh: '中文',
+} as const;
+
+export const LOCALE_FLAGS: Record<Locale, string> = {
+    fr: '🇫🇷',
+    en: '🇬🇧',
+    de: '🇩🇪',
+    es: '🇪🇸',
+    ar: '🇸🇦',
+    zh: '🇨🇳',
+} as const;
+
 export const CURRENCY_OPTIONS = {
   formation: 'en-US',
   fractions: 2,

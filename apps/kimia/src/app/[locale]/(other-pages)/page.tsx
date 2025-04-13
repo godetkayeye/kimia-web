@@ -6,9 +6,10 @@ import LaptopImg from '@public/welcome-laptop.png';
 import MobileImg from '@public/welcome-mobile.png';
 import {routes} from "@/config/routes.ts";
 import Link from "next/link";
+import {useLocalePath} from "@/hooks/use-locale-path.ts";
 
 export default function WelcomePage() {
-
+    const getLocalePath = useLocalePath();
     return (
         <div className="flex grow items-center px-6 xl:px-10">
             <div
@@ -29,7 +30,7 @@ export default function WelcomePage() {
                         livraison.
                     </Text>
                     <div className="mt-8 flex flex-col justify-center gap-4 lg:flex-row lg:justify-start xl:gap-6">
-                        <Link href={routes.self.index}>
+                        <Link href={getLocalePath(routes.self.index)}>
                             <Button
                                 color="primary"
                                 size="lg"

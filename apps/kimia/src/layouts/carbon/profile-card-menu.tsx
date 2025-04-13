@@ -22,7 +22,7 @@ type ProfileCardMenuProps = {
 const menuItems = [
   {
     name: "My Profile",
-    href: routes.profile.index,
+    href: routes.self.profile,
   },
   {
     name: "Activity Log",

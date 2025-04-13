@@ -6,13 +6,13 @@ import { useLocale } from "next-intl";
 import { IconType } from "react-icons/lib";
 import { useState, useTransition } from "react";
 import { Locale, usePathname, useRouter } from "@/i18n/routing";
-import CDFlagIcon from "@/components/icons/language/CDFlag.tsx";
-import USFlagIcon from "@/components/icons/language/USFlag.tsx";
-import FRFlagIcon from "@/components/icons/language/FRFlag.tsx";
+import CDFlagIcon from "@/components/icons/language/CDFlag";
+import USFlagIcon from "@/components/icons/language/USFlag";
+import FRFlagIcon from "@/components/icons/language/FRFlag";
 
 type LocaleOptionsType = {
   label: string;
-  value: Locale;
+  value: Locale|string;
   icon: IconType;
 };
 
@@ -20,7 +20,7 @@ const localeOptions: LocaleOptionsType[] = [
   {
     label: "Français",
     value: "fr",
-    icon: USFlagIcon,
+    icon: FRFlagIcon,
   },
   {
     label: "English",
@@ -30,37 +30,45 @@ const localeOptions: LocaleOptionsType[] = [
   {
     label: "Lingala",
     value: "li",
-    icon: CDFlagIcon,
+    icon: FRFlagIcon,
   },
 ];
+
+interface LanguageSwitcherProps {
+  className?: string;
+  iconClassName?: string;
+  selectClassName?: string;
+}
 
 export default function LanguageSwitcher({
   className,
   iconClassName,
   selectClassName,
-}: {
-  className?: string;
-  iconClassName?: string;
-  selectClassName?: string;
-}) {
+}: LanguageSwitcherProps) {
   const router = useRouter();
   const locale = useLocale();
   const pathname = usePathname();
   const [_, startTransition] = useTransition();
-  const selectedLocale = localeOptions.filter(
+  
+  const selectedLocale = localeOptions.find(
     (item) => item.value.toLowerCase() === locale.toLowerCase()
   );
-  const [selected, setSelected] = useState(selectedLocale[0]);
+  
+  if (!selectedLocale) {
+    throw new Error(`Unsupported locale: ${locale}`);
+  }
 
-  function handleChange(op: LocaleOptionsType) {
-    setSelected(op);
+  const [selected, setSelected] = useState(selectedLocale);
+
+  function handleChange(option: LocaleOptionsType) {
+    setSelected(option);
     startTransition(() => {
-      router.replace(`${pathname}`, { locale: op.value });
+      router.replace(pathname, { locale: option.value });
     });
   }
 
   return (
-    <Select
+    <Select<LocaleOptionsType>
       size="sm"
       value={selected}
       className={cn("w-auto", className)}
@@ -73,23 +81,23 @@ export default function LanguageSwitcher({
         "w-auto h-[34px] md:h-9 ring-0 border-none shadow backdrop-blur-md dark:bg-gray-100",
         selectClassName
       )}
-      displayValue={(op: LocaleOptionsType) => renderDisplayValue(op)}
-      getOptionDisplayValue={(op: LocaleOptionsType) => renderOptionDisplayValue(op)}
+      displayValue={(option: LocaleOptionsType) => renderDisplayValue(option)}
+      getOptionDisplayValue={(option: LocaleOptionsType) => renderOptionDisplayValue(option)}
     />
   );
 }
 
-function renderDisplayValue(op: LocaleOptionsType) {
-  const Icon = op.icon;
-  return <>{Icon && <Icon className="size-5" />}</>;
+function renderDisplayValue(option: LocaleOptionsType) {
+  const Icon = option.icon;
+  return <Icon className="size-5" />;
 }
 
-function renderOptionDisplayValue(op: LocaleOptionsType) {
-  const Icon = op.icon;
+function renderOptionDisplayValue(option: LocaleOptionsType) {
+  const Icon = option.icon;
   return (
-    <div className="flex items-center gap-3">
-      {Icon && <Icon className="size-5" />}
-      <span>{op.label}</span>
+    <div className="flex items-center gap-2">
+      <Icon className="size-5" />
+      <span>{option.label}</span>
     </div>
   );
 }

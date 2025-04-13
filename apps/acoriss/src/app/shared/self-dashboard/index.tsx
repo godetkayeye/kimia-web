@@ -76,7 +76,7 @@ const Organizations = () => {
             const response = await connectOrganization({organizationId: `${organization.id}`}).unwrap();
             const {token} = response
             setCookie(organizationCookiesKey, JSON.stringify({...organization, token: token}));
-            window.location.replace(routes.organization.dashboard);
+            window.location.replace(routes.project.dashboard);
         } catch (e) {
             console.error("An error occurred while connecting to the project:", e);
         }

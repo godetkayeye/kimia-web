@@ -3,8 +3,8 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { Button } from 'rizzui';
-import cn from '@core/utils/class-names';
-import SocialItems from '@core/ui/social-shares';
+import cn from '@/utils/class-names';
+import SocialItems from '@/ui/social-shares';
 import { usePathname, useRouter } from 'next/navigation';
 import { siteConfig } from '@/config/site.config';
 import { routes } from '@/config/routes';

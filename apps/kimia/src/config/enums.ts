@@ -7,6 +7,13 @@ export enum LAYOUT_OPTIONS {
   CARBON = 'carbon',
 }
 
+// Locale Configuration
+export enum Locale {
+  FRENCH = 'fr',
+  ENGLISH = 'en',
+  LINGALA = 'li',
+}
+
 export enum BoxType {
   MOBILE = 'MOBILE',
   BANK = 'BANK',
@@ -54,4 +61,16 @@ export enum CostType {
   TRANSPORT = 'transport',
   MISCELLANEOUS = 'miscellaneous',
   TASK = 'task',
+}
+
+// Role Configuration
+export enum Role {
+  ADMINISTRATOR = 'Administrator',
+  MANAGER = 'Manager',
+  SALES = 'Sales',
+  SUPPORT = 'Support',
+  DEVELOPER = 'Developer',
+  HR_DEPARTMENT = 'HR Department',
+  RESTRICTED_USER = 'Restricted User',
+  CUSTOMER = 'Customer',
 }

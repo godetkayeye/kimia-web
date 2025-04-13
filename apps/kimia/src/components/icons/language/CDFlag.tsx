@@ -1,17 +1,11 @@
-export default function CDFlag({ ...props }: React.SVGProps<SVGSVGElement>) {
-  return (
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      id="flag-icon-css-cd"
-      viewBox="0 0 640 480"
-      width="640"
-      height="480"
-    >
-      <rect width="640" height="480" fill="#0072B8"/>
-      <polygon points="0,0 640,240 0,480" fill="#FCD300"/>
-      <polygon points="0,0 640,240 0,480" transform="scale(0.5) translate(320, 0)" fill="#C8102E"/>
-      <rect x="270" y="200" width="100" height="80" fill="#FCD300"/>
-      <rect x="280" y="210" width="80" height="60" fill="#C8102E"/>
-    </svg>
-  )
+export default function CDFlag({...props}: React.SVGProps<SVGSVGElement>) {
+    return (
+        <svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="800" height="600">
+            <rect width="800" height="600" x="0" y="0" style="fill:#007fff"/>
+            <path
+                d="m 36,120 84,0 26,-84 26,84 84,0 -68,52 26,84 -68,-52 -68,52 26,-84 -68,-52 z M 750,0 0,450 0,600 0,600 50,600 800,150 800,0 750,0"
+                style="fill:#f7d618"/>
+            <path d="M 800,0 0,480 0,600 0,600 0,600 800,120 800,0" style="fill:#ce1021"/>
+        </svg>
+    )
 }

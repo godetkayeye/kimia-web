@@ -280,12 +280,6 @@ export interface Department {
     departments?: Department[]; // sous-départements
 }
 
-export interface Currency {
-    id: number;
-    name?: string;
-    min: string;
-    symbol?: string;
-}
 
 export const TaskPriorityColors = {
     L: 'info',
@@ -344,9 +338,10 @@ export interface User {
     name: string;
     firstname: string;
     lastname?: string;
+    surname?: string;
     email: string;
     phone: string;
-    avatar: string;
+    image?: string;
     locale: string;
     fullName: string;
     roles: string;
@@ -427,12 +422,6 @@ export interface CartItem {
     discount?: number;
 }
 
-export interface Currency {
-    id: number;
-    name?: string;
-    min: string;
-    symbol?: string;
-}
 export interface CalendarEvent {
     id?: string;
     start: Date;

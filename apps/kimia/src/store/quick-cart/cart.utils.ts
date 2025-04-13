@@ -1,127 +1,129 @@
-import { TProduct as Product } from '@/types';
+import {TProduct as ArticleDepartment} from '@/types';
 
-export interface UpdateItemInput extends Partial<Omit<Product, 'id'>> { }
+export type UpdateItemInput = Partial<Omit<ArticleDepartment, 'id'>>
 
 export function addItemWithQuantity(
-  items: Product[],
-  item: Product,
-  quantity: number
+    items: ArticleDepartment[],
+    item: ArticleDepartment,
+    quantity: number
 ) {
-  if (quantity <= 0)
-    throw new Error("cartQuantity can't be zero or less than zero");
-  const existingItemIndex = items.findIndex(
-    (existingItem) => existingItem.id === item.id
-  );
+    if (quantity <= 0)
+        throw new Error("cartQuantity can't be zero or less than zero");
+    const existingItemIndex = items.findIndex(
+        (existingItem) => existingItem.id === item.id
+    );
 
-  if (existingItemIndex > -1) {
-    const newItems = [...items];
-    if (newItems[existingItemIndex].quantity) {
-      newItems[existingItemIndex].quantity += quantity;
-    } else {
-      newItems[existingItemIndex].quantity = 1
+    if (existingItemIndex > -1) {
+        const newItems = [...items];
+        if (newItems[existingItemIndex].quantity) {
+            newItems[existingItemIndex].quantity += quantity;
+        } else {
+            newItems[existingItemIndex].quantity = 1
+        }
+        return newItems;
     }
-    return newItems;
-  }
-  return [...items, { ...item, quantity }];
+    return [...items, {...item, quantity}];
 }
 
 export function addItemByScan(
-  articles: Product[],
-  items: Product[],
-  shortcode: string | undefined,
+    articles: ArticleDepartment[],
+    items: ArticleDepartment[],
+    shortcode: string | undefined,
 ) {
 
-  const existingItemIndex = items.findIndex(
-    (existingItem) => String(existingItem.article?.shortcode) === String(shortcode?.trim())
-  );
+    const existingItemIndex = items.findIndex(
+        (existingItem) => String(existingItem.article?.shortcode) === String(shortcode?.trim())
+    );
 
-  if (existingItemIndex > -1) {
-    const newItems = [...items];
-    if (newItems[existingItemIndex].quantity) {
-      newItems[existingItemIndex].quantity += 1;
-    } else {
-      newItems[existingItemIndex].quantity = 1
+    if (existingItemIndex > -1) {
+        const newItems = [...items];
+        if (newItems[existingItemIndex].quantity) {
+            newItems[existingItemIndex].quantity += 1;
+        } else {
+            newItems[existingItemIndex].quantity = 1
+        }
+        return newItems;
     }
-    return newItems;
-  }
 
-  const item = articles.find(product => String(product.article?.shortcode) === String(shortcode?.trim()));
+    const item = articles.find(product => String(product.article?.shortcode) === String(shortcode?.trim()));
 
-  if (item) {
-    return [...items, { ...item, quantity: 1 }]
-  }
+    if (item) {
+        return [...items, {...item, quantity: 1}]
+    }
 
-  return items;
+    return items;
 }
 
 export function removeItemOrQuantity(
-  items: Product[],
-  id: Product['id'],
-  quantity: number
+    items: ArticleDepartment[],
+    id: ArticleDepartment['id'],
+    quantity: number
 ) {
-  return items.reduce((acc: Product[], item) => {
-    if (item.id === id) {
-      const newQuantity = item.quantity! - quantity;
+    return items.reduce((acc: ArticleDepartment[], item) => {
+        if (item.id === id) {
+            const newQuantity = item.quantity! - quantity;
 
-      return newQuantity > 0
-        ? [...acc, { ...item, quantity: newQuantity }]
-        : [...acc];
-    }
-    return [...acc, item];
-  }, []);
+            return newQuantity > 0
+                ? [...acc, {...item, quantity: newQuantity}]
+                : [...acc];
+        }
+        return [...acc, item];
+    }, []);
 }
+
 // Simple CRUD for Item
-export function addItem(items: Product[], item: Product) {
-  return [...items, item];
+export function addItem(items: ArticleDepartment[], item: ArticleDepartment) {
+    return [...items, item];
 }
 
-export function getItem(items: Product[], id: Product['id']) {
-  return items?.find((item) => item.id === id);
+export function getItem(items: ArticleDepartment[], id: ArticleDepartment['id']) {
+    return items?.find((item) => item.id === id);
 }
 
 export function updateItem(
-  items: Product[],
-  id: Product['id'],
-  item: UpdateItemInput
+    items: ArticleDepartment[],
+    id: ArticleDepartment['id'],
+    item: UpdateItemInput
 ) {
-  return items.map((existingItem) =>
-    existingItem.id === id ? { ...existingItem, ...item } : existingItem
-  );
+    return items.map((existingItem) =>
+        existingItem.id === id ? {...existingItem, ...item} : existingItem
+    );
 }
 
-export function removeItem(items: Product[], id: Product['id']) {
-  return items.filter((existingItem) => existingItem.id !== id);
+export function removeItem(items: ArticleDepartment[], id: ArticleDepartment['id']) {
+    return items.filter((existingItem) => existingItem.id !== id);
 }
-export function inStock(items: Product[], id: Product['id']) {
-  const item = getItem(items, id);
-  return item?.article.isActive
+
+export function inStock(items: ArticleDepartment[], id: ArticleDepartment['id']) {
+    const item = getItem(items, id);
+    return item?.article.isActive
 }
-export const calculateItemTotals = (items: Product[]) =>
-  items.map((item) => ({
-    ...item,
-    itemTotal: item.amount * item.quantity!,
-  }));
 
-export const calculateTotal = (items: Product[]) =>
-  items.reduce((total, item) => total + item.quantity! * item.amount, 0);
+export const calculateItemTotals = (items: ArticleDepartment[]) =>
+    items.map((item) => ({
+        ...item,
+        itemTotal: item.amount * item.quantity!,
+    }));
 
-export const calculateTotalItems = (items: Product[]) =>
-  items.reduce((sum, item) => sum + item.quantity!, 0);
+export const calculateTotal = (items: ArticleDepartment[]) =>
+    items.reduce((total, item) => total + item.quantity! * item.amount, 0);
 
-export const calculateUniqueItems = (items: Product[]) => items.length;
+export const calculateTotalItems = (items: ArticleDepartment[]) =>
+    items.reduce((sum, item) => sum + item.quantity!, 0);
+
+export const calculateUniqueItems = (items: ArticleDepartment[]) => items.length;
 
 interface PriceValues {
-  totalAmount: number;
-  tax: number;
-  shipping_charge: number;
+    totalAmount: number;
+    tax: number;
+    shipping_charge: number;
 }
+
 export const calculatePaidTotal = (
-  { totalAmount, tax, shipping_charge }: PriceValues,
-  discount?: number
+    {totalAmount, tax, shipping_charge}: PriceValues,
+    discount?: number
 ) => {
-  let paidTotal = totalAmount + tax + shipping_charge;
-  if (discount) {
-    paidTotal = paidTotal - discount;
-  }
-  return paidTotal;
+    let paidTotal = totalAmount + tax + shipping_charge;
+    if (discount) paidTotal = paidTotal - discount;
+    return paidTotal;
 };

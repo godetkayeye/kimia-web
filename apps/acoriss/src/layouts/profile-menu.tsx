@@ -67,7 +67,7 @@ const menuItems = [
     },
     {
         name: 'Mon espace',
-        href: routes.self,
+        href: routes.self.index,
     },
     {
         name: 'Paramètres du compte',
@@ -81,7 +81,7 @@ function truncateText(text, maxLength) {
 }
 
 function DropdownMenu() {
-    const {data: session, status} = useSession();
+    const {data: session} = useSession();
 
     const onSignOut = async () => {
         deleteCookie(tokenCookiesKey)

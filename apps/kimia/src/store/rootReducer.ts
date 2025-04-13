@@ -1,22 +1,30 @@
-import { combineReducers } from 'redux'
-import auth from './auth'
-import establishment from './establishment'
-import currenciesReducer from "./currencies"
-import departmentsReducer from "./departments"
-import { barcodeScannerReducer } from "react-usb-barcode-scanner";
+import {combineReducers} from 'redux'
+import base from './base'
+import project from "./project";
 import cartReducer from "./quick-cart";
+import currencies from "@/store/currencies.ts";
+import departments from "@/store/departments.ts";
+import categories from "@/store/categories.ts";
+import rates from "@/store/rates.ts";
+import invoices from "@/store/invoices.ts";
+import ordersSlice from "@/store/order/ordersSlice.ts";
+import {barcodeScannerReducer} from "react-usb-barcode-scanner"
 
 const rootReducer = (asyncReducers: any) => (state: any, action: any) => {
-  const combinedReducer = combineReducers({
-    auth,
-    establishment,
-    ...asyncReducers,
-    currenciesReducer,
-    departmentsReducer,
-    barcodeScanner: barcodeScannerReducer,
-    cartReducer,
-  })
-  return combinedReducer(state, action)
+    const combinedReducer = combineReducers({
+        base,
+        project,
+        currencies,
+        departments,
+        cartReducer,
+        ordersSlice,
+        categories,
+        rates,
+        invoices,
+        barcodeScanner: barcodeScannerReducer,
+        ...asyncReducers,
+    })
+    return combinedReducer(state, action)
 }
 
 export default rootReducer

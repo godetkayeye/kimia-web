@@ -3,15 +3,14 @@
 import { Title, Text, Avatar, Button, Popover } from "rizzui";
 import cn from "@/utils/class-names";
 import { routes } from "@/config/routes";
-//import { signOut } from "next-auth/react";
 import { Link } from "@/i18n/routing";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
-import { signOut, useSession } from "next-auth/react";
+import { signOut } from "next-auth/react";
 import { deleteCookie } from "cookies-next";
-import { establishmentCookiesKey, tokenCookiesKey } from "@/config/constants";
-import useAuth from "@/hooks/useAuth.ts";
+import {organizationCookiesKey, tokenCookiesKey} from "@/config/constants";
+import useAuth from "@/hooks/use-auth";
 
 export default function ProfileMenu({
   buttonClassName,
@@ -20,8 +19,9 @@ export default function ProfileMenu({
   buttonClassName?: string;
   avatarClassName?: string;
 }) {
-  const { data: session } = useSession()
-  const user = session?.user
+  const {user} = useAuth()
+  const photoDefault = "https://isomorphic-furyroad.s3.amazonaws.com/public/avatars/avatar-01.webp"
+
 
   return (
     <ProfileMenuPopover>
@@ -33,15 +33,15 @@ export default function ProfileMenu({
           )}
         >
           <Avatar
-            src={user?.image ?? undefined}
-            name={user?.name ?? ''}
+            src={user?.image ?? photoDefault}
+            name={user?.fullName ?? ''}
             className={cn("!h-9 w-9 sm:!h-10 sm:!w-10", avatarClassName)}
           />
         </button>
       </Popover.Trigger>
 
       <Popover.Content className="z-[9999] p-0 dark:bg-gray-100 [&>svg]:dark:fill-gray-100">
-        <DropdownMenu />
+        <DropdownMenu user={user} photoDefault={photoDefault} />
       </Popover.Content>
     </ProfileMenuPopover>
   );
@@ -67,32 +67,30 @@ function ProfileMenuPopover({ children }: React.PropsWithChildren<{}>) {
   );
 }
 
-function DropdownMenu() {
+function DropdownMenu({ user, photoDefault }: { user, photoDefault?: string }) {
   const t = useTranslations("common");
-  const { data: session } = useSession()
-  const user = session?.user
 
   const logout = () => {
     deleteCookie(tokenCookiesKey)
-    deleteCookie(establishmentCookiesKey)
+    deleteCookie(organizationCookiesKey)
     signOut({
       redirect: true,
-      callbackUrl: routes.login
+      callbackUrl: routes.auth.login
     })
   }
 
   const menuItems = [
     {
       name: "text-my-profile",
-      href: routes.profile.index,
+      href: routes.self.profile,
     },
     {
       name: "text-self-page",
-      href: routes.self,
+      href: routes.self.index,
     },
     {
       name: "text-account-settings",
-      href: routes.profile.settings,
+      href: routes.self.settings,
     },
     {
       name: "text-activity-log",
@@ -104,8 +102,8 @@ function DropdownMenu() {
     <div className="w-64 text-left rtl:text-right">
       <div className="flex items-center border-b border-gray-300 px-4 pb-4 pt-4">
         <Avatar
-          src={user?.image ?? undefined}
-          name={user?.name ?? ''}
+          src={user?.image ?? photoDefault}
+          name={user?.fullName ?? ''}
         />
         <div className="ms-3">
           <Title

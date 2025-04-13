@@ -18,7 +18,7 @@ export const siteConfig = {
   mode: MODE.LIGHT,
   layout: LAYOUT_OPTIONS.HYDROGEN,
   authenticatedEntryPath: routes.self,
-  appEntryPath: routes.dashboard,
+  appEntryPath: routes.self.index,
   unAuthenticatedEntryPath: routes.auth.login,
   tourPath: '/',
   locale: 'fr',

@@ -1,5 +1,11 @@
 import {createApi} from '@reduxjs/toolkit/query/react';
 import {baseQuery} from "@/services/baseQuery.ts";
+import {Organization} from "@/types";
+
+interface ConnectBySlugResponse {
+    token: string;
+    organization: Organization;
+}
 
 export const organizationQuery = createApi({
     reducerPath: 'organizationQuery',
@@ -18,11 +24,10 @@ export const organizationQuery = createApi({
             }),
             invalidatesTags: ['Organization']
         }),
-        connectOrganizationBySlug: builder.mutation({
-            query: (data) => ({
-                url: '/organizations/connect/slug',
-                method: 'POST',
-                body: data,
+        connectOrganizationBySlug: builder.mutation<ConnectBySlugResponse, string>({
+            query: (slug) => ({
+                url: `/organizations/connect/slug/${slug}`,
+                method: 'POST'
             }),
             invalidatesTags: ['Organization']
         })
