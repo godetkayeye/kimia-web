@@ -7,7 +7,7 @@ import { useGetCurrentMemberQuery } from '@/services/membersQuery';
 export function usePermissions() {
     const { data: session } = useSession();
     const project = currentProject;
-    const { data: member } = useGetCurrentMemberQuery("");
+    const { data: member } = useGetCurrentMemberQuery();
 
     const hasPermission = (permissions: string[]) => {
         if (!permissions.length) return true;

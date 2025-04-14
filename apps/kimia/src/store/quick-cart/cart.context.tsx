@@ -22,10 +22,10 @@ import {
 import {getItem, inStock} from './cart.utils';
 import {TProduct as ArticleDepartment, Currency} from '@/types';
 import {RootState} from '@/store';
-import {CART_KEY} from '@core/config/constants';
 import {verifiedResponseAtom} from '../checkout';
-import {useLocalStorage} from "@core/hooks/use-local-storage.ts";
-import {useAmountResolver} from "@core/hooks/use-amount-resolver.ts";
+import {useLocalStorage} from "react-use";
+import {CART_KEY} from "@/config/constants.ts";
+import {useAmountResolver} from "@/hooks/use-amount-resolver.ts";
 
 interface CartProviderState {
     items: ArticleDepartment[];
@@ -101,7 +101,7 @@ export const CartProvider: React.FC<CartProviderProps> = ({cartKey, children}) =
     const resetCart = () => dispatch(reset());
 
     const subTotal = cartState.items.reduce(
-        (acc: number, item: ArticleDepartment) => acc + (convertAmount(item.amount, item.currency.min)) * (item?.quantity ?? 1), 0
+        (acc: number, item: ArticleDepartment) => acc + (convertAmount(item.amount, item.currency.code)) * (item?.quantity ?? 1), 0
     );
 
     const total = subTotal; // Vous pouvez calculer la taxe et le total ici si nécessaire

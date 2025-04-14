@@ -13,7 +13,7 @@ export const useAmountResolver = () => {
 
   function convertAmount(amount: number, currency: string, toCurrency?: string) {
     let result: number
-    const toConvertCurrency = toCurrency ?? currentCurrency.min;
+    const toConvertCurrency = toCurrency ?? currentCurrency.code;
     if (currency === toConvertCurrency)
       result = amount;
     else
@@ -28,7 +28,7 @@ export const useAmountResolver = () => {
 
   function convertAmountCurrency(amount: number, currency: string = CURRENCY_CODE, toCurrency?: string, decimal: boolean = false) {
     const convertedAmount: number = convertAmount(amount, currency, toCurrency)
-    return formatCurrency(convertedAmount, toCurrency ?? currentCurrency.min, decimal);
+    return formatCurrency(convertedAmount, toCurrency ?? currentCurrency.code, decimal);
   }
 
   return {

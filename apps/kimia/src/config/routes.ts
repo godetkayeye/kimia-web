@@ -2,10 +2,9 @@ import { routing } from "@/i18n/routing";
 
 // Utility function to add locale to path
 export function withLocale(path: string, locale: string = routing.defaultLocale) {
-  // Don't add locale to API routes
-  if (path.startsWith('/api')) return path;
-  // Don't add locale if it's already there
-  if (path.startsWith(`/${locale}/`)) return path;
+  if (!path || !locale) return path;
+  if (path?.startsWith('/api')) return path;
+  if (path?.startsWith(`/${locale}/`)) return path;
   return `/${locale}${path}`;
 }
 
@@ -36,13 +35,13 @@ export const routes = {
     settings: "/self/settings",
   },
   project: {
-    dashboard: "/app",
+    dashboard: "/app/dashboard",
     list: "/app/projects",
     create: "/app/project/create",
   },
   organization: {
-    list: "/app/projects",
-    create: "/app/project/create",
+    dashboard: "/app",
+    create: "/app/organization/create",
   },
   tasks: {
     overview: "/app/tasks",
@@ -114,14 +113,14 @@ export const routes = {
     maintenance: "/app/equipments/maintenance",
   },
   planning: {
-    dashboard: "/api/planning/dashboard",
-    create: `/api/planning/create`,
+    dashboard: "/app/planning/dashboard",
+    create: `/app/planning/create`,
     calendar: {
-      all: `/api/planning`,
-      meeting: `/api/planning/meeting`,
-      mission: `/api/planning/mission`,
-      appointment: `/api/planning/appointment`,
-      event: `/api/planning/event`,
+      all: `/app/planning`,
+      meeting: `/app/planning/meeting`,
+      mission: `/app/planning/mission`,
+      appointment: `/app/planning/appointment`,
+      event: `/app/planning/event`,
     },
   },
   devis: {
@@ -197,18 +196,18 @@ export const routes = {
     appointmentList: "/app/appointment/list",
   },
   executive: {
-    dashboard: "/executive",
+    dashboard: "/app/executive",
   },
   jobBoard: {
-    dashboard: "/job-board",
-    jobFeed: "/job-board/feed",
+    dashboard: "/app/job-board",
+    jobFeed: "/app/job-board/feed",
   },
-  analytics: "/analytics",
+  analytics: "/app/analytics",
   file: {
-    dashboard: "/file",
-    manager: "/file-manager",
-    upload: "/file-manager/upload",
-    create: "/file-manager/create",
+    dashboard: "/app/file",
+    manager: "/app/file-manager",
+    upload: "/app/file-manager/upload",
+    create: "/app/file-manager/create",
   },
   pos: {
     index: "/app/point-of-sale",

@@ -1,8 +1,8 @@
 import {atom} from 'jotai';
 import {atomWithStorage} from 'jotai/utils';
-import {PaymentGateway} from '@/utils/enums';
 import {CHECKOUT} from '@/config/constants';
 import {Address, Coupon} from '@/types';
+import {PaymentGateway} from "@/config/enums.ts";
 
 interface DeliveryTime {
     id: string;

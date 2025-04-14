@@ -14,6 +14,8 @@ import ReduxProvider from "@/store/redux-provider.tsx";
 import ProtectedRoute from "@/security/ProtectedRoute.tsx";
 import NextAuthSessionProvider from "@/components/core/session-provider";
 import { Suspense } from "react";
+import Image from "next/image";
+import loaderAnimation from '@/../public/animations/Loading.gif'
 
 const NextProgress = dynamic(() => import("@/components/next-progress"), {
   ssr: false,
@@ -44,13 +46,21 @@ export default async function RootLayout(
         suppressHydrationWarning
         className={cn(inter.variable, lexendDeca.variable, "font-inter")}
       >
-        <Suspense fallback={
-          <div className="w-screen min-h-screen flex items-center justify-center">
-            <p className="text-slate-800">
-              Loading...
-            </p>
-          </div>
-        }>
+
+      <Suspense fallback={
+        <div className="w-screen min-h-screen flex items-center flex-col gap-1 justify-center">
+          <Image
+              src={loaderAnimation}
+              unoptimized
+              alt="Loader animation"
+              width={90}
+              height={90}
+          />
+          <p className="">
+            Loading...
+          </p>
+        </div>
+      }>
           <NextIntlClientProvider
             locale={locale}
             messages={messages}

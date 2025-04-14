@@ -18,19 +18,14 @@ type LocaleOptionsType = {
 
 const localeOptions: LocaleOptionsType[] = [
   {
-    label: "Français",
-    value: "fr",
-    icon: FRFlagIcon,
-  },
-  {
     label: "English",
     value: "en",
     icon: USFlagIcon,
   },
   {
-    label: "Lingala",
-    value: "li",
-    icon: FRFlagIcon,
+    label: "Français",
+    value: "fr",
+    icon: USFlagIcon,
   },
 ];
 
@@ -63,7 +58,7 @@ export default function LanguageSwitcher({
   function handleChange(option: LocaleOptionsType) {
     setSelected(option);
     startTransition(() => {
-      router.replace(pathname, { locale: option.value });
+      router.replace(pathname, { locale: option.value as Locale });
     });
   }
 

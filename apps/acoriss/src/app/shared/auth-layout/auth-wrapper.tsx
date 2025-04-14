@@ -140,6 +140,7 @@ export default function AuthWrapper(
                         ))}
                     </Swiper>
                 </div>
+
             </div>
         </>
     );
