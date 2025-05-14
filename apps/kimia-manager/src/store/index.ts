@@ -1,0 +1,137 @@
+import rootReducer from '@core/store/rootReducer';
+import { configureStore } from '@reduxjs/toolkit';
+import { PersistConfig, persistReducer } from 'redux-persist';
+import storage from 'redux-persist/lib/storage';
+import { PERSIST_STORE_NAME } from "@/config/constants";
+
+// Import des services du core
+import { userQuery as coreUserQuery } from "@core/services/userQuery";
+import { projectQuery } from "@core/services/projectQuery";
+import { costQuery } from "@core/services/costQuery";
+import { taskQuery } from "@core/services/taskQuery";
+import { otpQuery } from "@core/services/otpQuery";
+import { profileQuery as coreProfileQuery } from "@core/services/profileQuery";
+import { materialQuery } from "@core/services/materialQuery";
+import { quotationQuery } from "@core/services/quotationQuery";
+import { organizationQuery } from "@core/services/organizationQuery";
+import { orderQuery } from "@core/services/orderQuery";
+import { currencyQuery } from "@core/services/currencyQuery";
+import { articleQuery } from "@core/services/articleQuery";
+import { departmentQuery } from "@core/services/departmentQuery";
+import { categoryQuery } from "@core/services/categoryQuery";
+import { rateQuery } from "@core/services/rateQuery";
+import { cardQuery } from "@core/services/cardQuery";
+import { boxQuery } from "@core/services/boxQuery";
+import { boxOperationQuery } from "@core/services/boxOperationQuery";
+import { memberQuery } from "@core/services/memberQuery";
+import { clientQuery } from "@core/services/clientQuery";
+import { invitationQuery } from "@core/services/invitationQuery";
+import { invoiceQuery } from "@core/services/invoiceQuery";
+import { departmentActionQuery } from "@core/services/departmentActionQuery";
+
+// Import des services locaux
+import { documentQuery } from "@/services/documentQuery";
+import { officeQuery } from "@/services/officeQuery";
+import { presenceQuery } from "@/services/presenceQuery";
+import { goalQuery } from "@/services/goalQuery";
+import { statResourceQuery } from "@/services/statResourceQuery";
+import { planningQuery } from "@/services/planningQuery";
+import { notificationQuery } from "@/services/notificationQuery";
+import { reportQuery } from "@/services/reportQuery";
+
+// Combinaison des middlewares du core et locaux
+const middlewares: any[] = [
+    // Middlewares du core
+    coreUserQuery.middleware,
+    projectQuery.middleware,
+    costQuery.middleware,
+    taskQuery.middleware,
+    otpQuery.middleware,
+    coreProfileQuery.middleware,
+    materialQuery.middleware,
+    quotationQuery.middleware,
+    organizationQuery.middleware,
+    orderQuery.middleware,
+    currencyQuery.middleware,
+    articleQuery.middleware,
+    departmentQuery.middleware,
+    categoryQuery.middleware,
+    rateQuery.middleware,
+    cardQuery.middleware,
+    boxQuery.middleware,
+    boxOperationQuery.middleware,
+    memberQuery.middleware,
+    clientQuery.middleware,
+    invitationQuery.middleware,
+    invoiceQuery.middleware,
+    departmentActionQuery.middleware,
+    documentQuery.middleware,
+
+    // Middlewares locaux
+    officeQuery.middleware,
+    statResourceQuery.middleware,
+    presenceQuery.middleware,
+    goalQuery.middleware,
+    planningQuery.middleware,
+    notificationQuery.middleware,
+    reportQuery.middleware,
+];
+
+const persistConfig: PersistConfig<any> = {
+    key: PERSIST_STORE_NAME,
+    keyPrefix: '',
+    storage,
+    whitelist: ['project', 'organization'],
+};
+
+// Combinaison des reducers du core et locaux
+const reducers = {
+    // Reducers du core
+    [coreUserQuery.reducerPath]: coreUserQuery.reducer,
+    [projectQuery.reducerPath]: projectQuery.reducer,
+    [costQuery.reducerPath]: costQuery.reducer,
+    [taskQuery.reducerPath]: taskQuery.reducer,
+    [otpQuery.reducerPath]: otpQuery.reducer,
+    [coreProfileQuery.reducerPath]: coreProfileQuery.reducer,
+    [materialQuery.reducerPath]: materialQuery.reducer,
+    [quotationQuery.reducerPath]: quotationQuery.reducer,
+    [organizationQuery.reducerPath]: organizationQuery.reducer,
+    [orderQuery.reducerPath]: orderQuery.reducer,
+    [currencyQuery.reducerPath]: currencyQuery.reducer,
+    [articleQuery.reducerPath]: articleQuery.reducer,
+    [departmentQuery.reducerPath]: departmentQuery.reducer,
+    [departmentActionQuery.reducerPath]: departmentActionQuery.reducer,
+    [categoryQuery.reducerPath]: categoryQuery.reducer,
+    [rateQuery.reducerPath]: rateQuery.reducer,
+    [cardQuery.reducerPath]: cardQuery.reducer,
+    [boxQuery.reducerPath]: boxQuery.reducer,
+    [boxOperationQuery.reducerPath]: boxOperationQuery.reducer,
+    [memberQuery.reducerPath]: memberQuery.reducer,
+    [clientQuery.reducerPath]: clientQuery.reducer,
+    [invitationQuery.reducerPath]: invitationQuery.reducer,
+    [invoiceQuery.reducerPath]: invoiceQuery.reducer,
+    [documentQuery.reducerPath]: documentQuery.reducer,
+
+    // Reducers locaux
+    [officeQuery.reducerPath]: officeQuery.reducer,
+    [statResourceQuery.reducerPath]: statResourceQuery.reducer,
+    [presenceQuery.reducerPath]: presenceQuery.reducer,
+    [goalQuery.reducerPath]: goalQuery.reducer,
+    [planningQuery.reducerPath]: planningQuery.reducer,
+    [notificationQuery.reducerPath]: notificationQuery.reducer,
+    [reportQuery.reducerPath]: reportQuery.reducer,
+};
+
+const store = configureStore({
+    reducer: persistReducer(persistConfig, rootReducer(reducers)),
+    middleware: (getDefaultMiddleware) =>
+        getDefaultMiddleware({
+            immutableCheck: false,
+            serializableCheck: false,
+        }).concat(middlewares),
+    devTools: process.env.NODE_ENV === 'development',
+});
+
+export type RootState = ReturnType<typeof store.getState>
+
+export default store;
