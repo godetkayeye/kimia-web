@@ -1,13 +1,14 @@
 import {z} from "zod";
-import {fileSchema} from "@/validators/common-rules.ts";
 
 // form zod validation schema
-export const updateDocumentSchema =
-    z.object({
-        label: z.string().min(3).optional(),
-        type: z.string().optional(),
-        priority: z.string().optional(),
-    });
+export const updateDocumentSchema = z.object({
+    name: z.string().min(3, { message: "Le nom du document doit contenir au moins 3 caractères" }).optional(),
+    type: z.string().optional(),
+    priority: z.string().optional(),
+    department: z.string().optional(),
+    description: z.string().optional(),
+    tags: z.array(z.string()).optional(),
+});
 
 // generate form types from zod validation schema
-export type updateDocumentInput = z.infer<typeof updateDocumentSchema>;
+export type UpdateDocumentInput = z.infer<typeof updateDocumentSchema>;

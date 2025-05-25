@@ -5,7 +5,7 @@ export const createSchema =
     z.object({
         label: z.string().min(3),
         permissions: z.string().array(),
-        active: z.boolean().optional()
+        isActive: z.boolean().optional()
     });
 
 // generate form types from zod validation schema

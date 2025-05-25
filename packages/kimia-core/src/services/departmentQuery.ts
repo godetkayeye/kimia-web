@@ -12,7 +12,7 @@ export const departmentQuery = createApi({
             providesTags: ['Departments']
         }),
 
-        getDepartmentById: builder.query<Department, number>({
+        getDepartment: builder.query<Department, number>({
             query: (id) => `/departments/${id}`,
             providesTags: (result, error, id) => [{ type: 'Departments', id }]
         }),
@@ -50,7 +50,7 @@ export const departmentQuery = createApi({
                 method: 'POST',
                 body: { clientId },
             }),
-            invalidatesTags: (result, error, { id }) => [
+            invalidatesTags: (result: any, error: any, { id }: { id: string }) => [
                 { type: 'Departments', id: 'LIST' },
                 { type: 'Department', id }
             ],
@@ -71,7 +71,7 @@ export const departmentQuery = createApi({
 
 export const {
     useGetDepartmentsQuery,
-    useGetDepartmentByIdQuery,
+    useGetDepartmentQuery,
     useCreateDepartmentMutation,
     useUpdateDepartmentMutation,
     useDeleteDepartmentMutation,

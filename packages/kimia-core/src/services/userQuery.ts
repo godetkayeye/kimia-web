@@ -1,14 +1,22 @@
 import {createApi, fetchBaseQuery} from '@reduxjs/toolkit/query/react';
 import {baseQuery} from "@core/services/baseQuery";
+import { User } from '@core/types/user';
 
 export const userQuery = createApi({
     reducerPath: 'userQuery',
     baseQuery,
     tagTypes: ['UserAbout'],
     endpoints: (builder) => ({
-        getUserAbout: builder.query({
+        getUserAbout: builder.query<User, void>({
             query: () => '/users/about',
             providesTags: ['UserAbout'],
+            // Ajouter une transformation pour normaliser les données
+            transformResponse: (response: any) => {
+                // Vous pouvez ajouter une logique de transformation ici si nécessaire
+                return response;
+            },
+            // Ajouter une option pour mettre en cache les données plus longtemps
+            keepUnusedDataFor: 300, // 5 minutes en secondes
         }),
         userRegistration: builder.mutation({
             query: (data) => ({
@@ -32,6 +40,8 @@ export const userQuery = createApi({
                     // @ts-ignore
                     const userInfoResponse = await userInfoQuery('/users/about', {}, {});
 
+                    // Vous pouvez dispatcher une action pour mettre à jour le store ici
+                    // dispatch(setUser(userInfoResponse.data));
                 } catch (error) {
                     console.error('Login failed: ', error);
                 }

@@ -3,11 +3,11 @@
 import { Button, Text, Title } from 'rizzui';
 import { PiArrowLeftBold, PiArrowRightBold } from 'react-icons/pi';
 import { useEffect, useState } from 'react';
-import { useDebounce } from '@/hooks/use-debounce';
-import SearchInput from "@/components/atoms/search-input";
+import { useDebounce } from '@core/hooks/use-debounce';
+import SearchInput from "@core/components/atoms/search-input";
 import cn from "@core/utils/class-names";
 import { useTranslations } from 'next-intl';
-import {useGetPermissionsQuery} from "@/services/profileQuery";
+import {useGetPermissionsQuery} from "@core/services/profileQuery";
 
 export interface Option {
     label: string;

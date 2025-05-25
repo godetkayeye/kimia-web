@@ -1,5 +1,5 @@
 import { createApi } from '@reduxjs/toolkit/query/react';
-import { ArticleDepartment, CreateArticleDepartmentInput, UpdateArticleDepartmentInput } from '@/types/article-department';
+import { ArticleDepartment, CreateArticleDepartmentInput, UpdateArticleDepartmentInput } from '@core/types/article-department';
 import { baseQuery, buildQueryParams } from '@core/services/baseQuery';
 
 export const articleDepartmentQuery = createApi({

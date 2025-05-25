@@ -29,7 +29,8 @@ export const organizationQuery = createApi({
                 url: `/organizations/connect/slug/${slug}`,
                 method: 'POST',
                 headers: {
-                    skipApplicationToken: 'true'
+                    skipApplicationToken: 'true',
+                    skipAuthorizationToken: 'true',
                 }
             }),
             invalidatesTags: ['Organization']

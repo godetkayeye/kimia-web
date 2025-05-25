@@ -5,24 +5,24 @@ import DocumentStats from "@shared//dashboard/DocumentStats";
 import PlanningStats from "@shared//dashboard/PlanningStats";
 import {useGetStatResourcesQuery} from "@/services/statResourceQuery";
 import {useSession} from "next-auth/react";
-import {useGetDocumentsQuery} from "@/services/documentQuery";
-import ListTable from "../document/list";
+import {useGetDocumentsQuery} from "@core/services/documentQuery";
+import ListTable from "@shared/documents/list";
+import useAuth from "@/hooks/use-auth";
 
 export default function Dashboard() {
-    const {data: session} = useSession();
+    const {user, hasPermission} = useAuth();
     const {data: stats = {}} = useGetStatResourcesQuery();
     const {data: documents = [], isLoading, error} = useGetDocumentsQuery({
         filters: {
             'statusExcluded[]': "['AR', 'RJ']",
-            ...(session?.user?.roles?.includes('ROLE_ADMIN') ? {} : {
-                'office[]': session?.user?.office?.id ? `api/offices/${session.user.office.id}` : '',
+            ...(hasPermission('ROLE_ADMIN') ? {} : {
+                'department[]': user?.department?.id ? `api/departments/${user.department.id}` : '',
             }),
         }
     })
 
-    const userRoles = session?.user.roles ?? [];
-    const hasDocumentStatsAccess = userRoles.includes("ROLE_DOCUMENT_STATS");
-    const hasPlanningStatsAccess = userRoles.includes("ROLE_PLANNING_STATS");
+    const hasDocumentStatsAccess = hasPermission("ROLE_DOCUMENT_STATS");
+    const hasPlanningStatsAccess = hasPermission("ROLE_PLANNING_STATS");
 
     return (
         <div className="space-y-5">

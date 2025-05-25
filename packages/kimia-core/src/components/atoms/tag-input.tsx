@@ -1,7 +1,7 @@
 import React, { KeyboardEvent, useState, useEffect, FocusEvent } from 'react';
 import cn from '@core/utils/class-names';
 import { Text } from 'rizzui';
-import { X } from "../../../../../../api/assets/vendor/lucide-react/lucide-react.index";
+import {CgClose} from "react-icons/cg";
 
 interface TagInputProps {
   label?: string;
@@ -108,7 +108,7 @@ export default function TagInput({
                   'p-0.5'
                 )}
               >
-                <X className={cn(
+                <CgClose className={cn(
                   'h-3.5 w-3.5',
                   'transition-transform duration-200 ease-in-out',
                   'hover:scale-110'

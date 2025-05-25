@@ -1,6 +1,6 @@
 import { createApi } from '@reduxjs/toolkit/query/react';
 import { baseQuery, buildQueryParams } from "@core/services/baseQuery";
-import { Rate, CreateRateDto, UpdateRateDto, RateFilters } from '@/types/rate';
+import { Rate, CreateRateDto, UpdateRateDto, RateFilters } from '@core/types/rate';
 
 export const rateQuery = createApi({
     reducerPath: 'ratesQuery',

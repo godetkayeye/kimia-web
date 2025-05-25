@@ -5,7 +5,7 @@ import {Box, Flex, Text} from 'rizzui';
 import cn from '@core/utils/class-names';
 import WidgetCard from '@core/components/cards/widget-card';
 import {Cell, Pie, PieChart, ResponsiveContainer} from 'recharts';
-import {typesLabel} from "@shared//planning/select-options.ts";
+import {typesLabel} from "@shared/planning/select-options";
 
 
 const COLORS = [
@@ -69,7 +69,7 @@ export default function PlanningStats({className, data = []}: { className?: stri
                             cornerRadius={6}
                             label
                         >
-                            {dataset.map((_, index) => (
+                            {dataset.map((_: any, index: number) => (
                                 <Cell
                                     key={`cell-${index}`}
                                     fill={COLORS[index % COLORS.length]}
@@ -90,7 +90,7 @@ export default function PlanningStats({className, data = []}: { className?: stri
             </Box>
 
             <Flex justify="center" className="flex-wrap @lg:gap-8">
-                {dataset.map((item, index) => (
+                {dataset.map((item: any, index: number) => (
                     <Box key={item.name}>
                         <Flex align="center" gap="1">
                             <span

@@ -36,7 +36,7 @@ export const memberQuery = createApi({
                 body: formData,
                 headers: {
                     'x-is-formdata': '1',
-                    'Accept': 'application/ld+json',
+                    'Content-Type': 'multipart/form-data'
                 },
                 formData: true,
             }),

@@ -1,8 +1,7 @@
 import {
     CostType,
     CouponType, 
-} from '@/config/enums';
-import {Currency} from './currency';
+} from '@core/config/enums';
 
 export interface Coupon {
     id: string;
@@ -304,21 +303,6 @@ export interface FlightingCardProps {
     quickest?: boolean;
 }
 
-type CollectionConditon = {
-    id: number
-}
-
-export type Category = {
-    id: number
-    name: string
-    icon: string
-    onMenu: boolean
-    conditionAmount?: number
-    withConditions: boolean
-    conditionCurrency?: Currency
-    conditionCollections?: CollectionConditon[][]
-}
-
 
 export interface Attachment {
     id: number;
@@ -326,7 +310,7 @@ export interface Attachment {
     size: number;
     mimeType: string;
     dimensions?: [];
-    contentUrl?: string;
+    contentUrl: string;
     isActive: boolean;
 }
 

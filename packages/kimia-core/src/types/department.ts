@@ -42,6 +42,7 @@ export interface Department {
     description?: string;
     parent?: Department;
     departmentType?: DepartmentType;
+    departmentActions?: DepartmentAction[];
     departments?: Department[]; // sous-départements
     orders?: Order[];
     clients?: Client[];
@@ -80,21 +81,6 @@ export interface UpdateDepartmentDto {
     departmentType?: string;
     isActive?: boolean;
     defaultStockAlertThreshold?: number;
-}
-
-export interface CreateDepartmentTypeDto {
-    name: string;
-    code: DepartmentTypeCode;
-    description?: string;
-    isActive?: boolean;
-}
-
-export interface UpdateDepartmentTypeDto {
-    id: string;
-    name?: string;
-    code?: DepartmentTypeCode;
-    description?: string;
-    isActive?: boolean;
 }
 
 // Interface pour les actions de département

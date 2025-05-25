@@ -8,7 +8,7 @@ export const profileQuery = createApi({
     baseQuery,
     tagTypes: ['Profiles', 'Permissions'],
     endpoints: (builder) => ({
-        getProfiles: builder.query({
+        getProfiles: builder.query<Profile[], { filters?: Record<string, any> }>({
             query: ({filters}) => {
                 const defaultFilters = {}
                 const queryParams = buildQueryParams(defaultFilters, filters);
@@ -28,6 +28,15 @@ export const profileQuery = createApi({
             }),
             invalidatesTags: ['Profiles']
         }),
+        updateProfile: builder.mutation({
+            query: ({id, data}) => ({
+                url: `/profiles/${id}`,
+                method: 'PATCH',
+                headers: {'Content-Type': 'application/merge-patch+json'},
+                body: JSON.stringify(data),
+            }),
+            invalidatesTags: ['Profiles'],
+        }),
         deleteProfile: builder.mutation<void, string>({
             query: (id) => ({
                 url: `/profiles/${id}`,
@@ -42,5 +51,6 @@ export const {
     useGetProfilesQuery,
     useGetPermissionsQuery,
     useCreateProfileMutation,
+    useUpdateProfileMutation,
     useDeleteProfileMutation,
 } = profileQuery;

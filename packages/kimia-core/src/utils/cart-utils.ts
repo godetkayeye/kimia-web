@@ -1,4 +1,5 @@
-import { ArticleDepartment } from '@/types/article-department';
+import { ArticleDepartment } from '@core/types/article-department';
+import { ArticleCombination } from '@core/types/article';
 
 export interface UpdateItemInput {
     quantity?: number;
@@ -40,7 +41,7 @@ export function addItemByScan(
 
 export function removeItemOrQuantity(
     items: ArticleDepartment[],
-    id: string,
+    id: number | string,
     quantity: number
 ) {
     return items.reduce((acc: ArticleDepartment[], item) => {
@@ -54,11 +55,11 @@ export function removeItemOrQuantity(
     }, []);
 }
 
-export function removeItem(items: ArticleDepartment[], id: string) {
+export function removeItem(items: ArticleDepartment[], id: string|number) {
     return items.filter((item) => item.id !== id);
 }
 
-export function getItem(items: ArticleDepartment[], id: string) {
+export function getItem(items: ArticleDepartment[], id: string|number) {
     return items?.find((item) => item.id === id);
 }
 
@@ -72,7 +73,7 @@ export function updateItem(
     );
 }
 
-export function inStock(items: ArticleDepartment[], id: string) {
+export function inStock(items: ArticleDepartment[], id: string|number) {
     const item = getItem(items, id);
     if (item) {
         return (item.quantity || 0) < (item.stock || 0);
@@ -118,4 +119,48 @@ export function calculatePaidTotal(
         paidTotal = paidTotal - discount;
     }
     return paidTotal;
+}
+
+// Nouvelles fonctions pour les combinaisons
+export function addCombination(
+    combinations: ArticleCombination[],
+    combination: ArticleCombination
+) {
+    // Vérifier si la combinaison existe déjà (par exemple par son ID)
+    const existingCombinationIndex = combinations.findIndex(
+        (existingCombination) => existingCombination.id === combination.id
+    );
+
+    if (existingCombinationIndex > -1) {
+        // Si la combinaison existe, incrémenter sa quantité
+        const newCombinations = [...combinations];
+        newCombinations[existingCombinationIndex].quantity = 
+            (newCombinations[existingCombinationIndex].quantity || 0) + 1;
+        return newCombinations;
+    }
+    
+    // Sinon, ajouter la nouvelle combinaison avec une quantité de 1
+    return [...combinations, { ...combination, quantity: 1 }];
+}
+
+export function removeCombination(
+    combinations: ArticleCombination[],
+    id: string | number
+) {
+    return combinations.filter((combination) => combination.id !== id);
+}
+
+export function getCombination(
+    combinations: ArticleCombination[],
+    id: string | number
+) {
+    return combinations.find((combination) => combination.id === id);
+}
+
+export function calculateCombinationsTotal(combinations: ArticleCombination[]) {
+    return combinations.reduce((total, combination) => {
+        const price = combination.category.combinationAmount || 0;
+        const quantity = combination.quantity || 1;
+        return total + (price * quantity);
+    }, 0);
 }

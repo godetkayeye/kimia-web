@@ -4,7 +4,7 @@ import Table from '@core/components/table';
 import {columns} from './columns.tsx';
 import TablePagination from '@core/components/table/pagination.tsx';
 import {useTanStackTable} from '@core/components/table/custom/use-TanStack-Table.ts';
-import Filters from "@shared//document/list/filters.tsx";
+import Filters from "@shared/documents/list/filters.tsx";
 import {useEffect, useState} from "react";
 import {useGetPresencesQuery} from '@/services/presenceQuery.ts';
 

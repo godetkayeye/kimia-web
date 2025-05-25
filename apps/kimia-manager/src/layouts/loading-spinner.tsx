@@ -1,9 +1,8 @@
 import React from 'react';
 import cn from "@core/utils/class-names";
 import { PiSpinner } from "react-icons/pi";
-import {DEFAULT_PRESET_COLORS} from "@/config/color-presets.ts";
-import {COLOR_PRESET_KEY} from "@/config/constants.ts";
-import {CgSpinnerAlt} from "react-icons/cg";
+import {PRESET_STORAGE_KEY} from "@config/constants";
+import {DEFAULT_PRESET_COLORS} from "@config/color-presets";
 
 interface LoadingSpinnerProps {
     size?: number | string;
@@ -13,7 +12,7 @@ interface LoadingSpinnerProps {
 
 export function LoadingSpinner(
     {
-        size,
+        size = 80,
         className,
         color
     }: LoadingSpinnerProps) {
@@ -43,7 +42,7 @@ export function DefaultLoadingSpinner(props: LoadingSpinnerProps) {
     const color = props?.color || getLocalStoragePreset()?.default || DEFAULT_PRESET_COLORS.default;
 
     return (
-        <CgSpinnerAlt
+        <PiSpinner
             className={cn(props.className, "animate-spin")}
             style={{
                 color: color,
@@ -58,7 +57,7 @@ export function DefaultLoadingSpinner(props: LoadingSpinnerProps) {
 
 function getLocalStoragePreset() {
     if (typeof window !== 'undefined') {
-        const localStorageValue = localStorage.getItem(COLOR_PRESET_KEY);
+        const localStorageValue = localStorage.getItem(PRESET_STORAGE_KEY);
         return JSON.parse(String(localStorageValue));
     }
 }

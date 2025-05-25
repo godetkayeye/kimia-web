@@ -1,5 +1,5 @@
 import {createApi} from '@reduxjs/toolkit/query/react';
-import {baseQuery, buildQueryParams} from "@/services/baseQuery.ts";
+import {baseQuery, buildQueryParams} from "@core/services/baseQuery";
 
 export const reportQuery = createApi({
     reducerPath: 'reportQuery',

@@ -1,0 +1,29 @@
+
+
+import LoginForm from "./login-form";
+import AuthWrapperOne from "@/app/shared/auth-layout/auth-wrapper-one";
+import UnderlineShape from "@core/components/shape/underline";
+import { useTranslations } from "next-intl";
+
+export const metadata = {
+};
+
+export default function Login() {
+  const t = useTranslations("auth");
+
+  return (
+    <AuthWrapperOne
+      title={
+        <>
+          <span className="relative inline-block">
+          {t("auth-welcome-back")}{" "}
+            <UnderlineShape className="absolute -bottom-2 start-0 h-2.5 w-24 text-blue md:w-28 xl:-bottom-1.5 xl:w-36" />
+          </span>
+        </>
+      }
+      isSocialLoginActive={false}
+    >
+      <LoginForm />
+    </AuthWrapperOne>
+  );
+}

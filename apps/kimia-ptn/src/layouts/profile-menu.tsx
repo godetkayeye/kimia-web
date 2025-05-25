@@ -6,16 +6,19 @@ import {routes} from '@/config/routes';
 import Link from 'next/link';
 import {usePathname} from 'next/navigation';
 import {useEffect, useState} from 'react';
-import {useSession, signOut} from 'next-auth/react';
+import {signOut} from 'next-auth/react';
 import {deleteCookie} from "cookies-next";
-import {tokenCookiesKey} from "@/config/constants.ts";
+import {tokenCookiesKey} from "@core/config/constants";
+import useAuth from "@/hooks/use-auth";
+import {User} from "@core/types/user";
 
 export default function ProfileMenu({buttonClassName, avatarClassName, username = false}: {
     buttonClassName?: string;
     avatarClassName?: string;
     username?: boolean;
 }) {
-    const {data: session} = useSession();
+    const {user} = useAuth();
+    const photoDefault = "https://isomorphic-furyroad.s3.amazonaws.com/public/avatars/avatar-01.webp";
 
     return (
         <ProfileMenuPopover>
@@ -27,19 +30,20 @@ export default function ProfileMenu({buttonClassName, avatarClassName, username 
                     )}
                 >
                     <Avatar
-                        name={`${session?.user?.firstName} ${session?.user?.lastName}` || 'User'}
+                        src={user?.image?.contentUrl || photoDefault}
+                        name={`${user?.firstname} ${user?.lastname}` || 'User'}
                         className={cn('!h-9 w-9 sm:!h-10 sm:!w-10', avatarClassName)}
                     />
                     {username && (
                         <span className="hidden text-gray-200 dark:text-gray-700 md:inline-flex">
-                          Salut, {`${session?.user?.firstName} ${session?.user?.lastName}`}
+                          Salut, {`${user?.firstname} ${user?.lastname}`}
                         </span>
                     )}
                 </button>
             </Popover.Trigger>
 
             <Popover.Content className="z-[9999] p-0 dark:bg-gray-100 [&>svg]:dark:fill-gray-100">
-                <DropdownMenu/>
+                <DropdownMenu user={user} photoDefault={photoDefault}/>
             </Popover.Content>
         </ProfileMenuPopover>
     );
@@ -71,13 +75,12 @@ const menuItems = [
     },
 ];
 
-function truncateText(text, maxLength) {
+function truncateText(text: any, maxLength: any) {
     if (!text) return '';
     return text.length > maxLength ? text.slice(0, maxLength) + '...' : text;
 }
 
-function DropdownMenu() {
-    const {data: session, status} = useSession();
+function DropdownMenu({user, photoDefault}: { user: User | null, photoDefault?: string  }) {
 
     const onSignOut = async () => {
         await signOut({callbackUrl: '/'});
@@ -87,16 +90,19 @@ function DropdownMenu() {
     return (
         <div className="w-64 text-left rtl:text-right">
             <div className="flex items-center border-b border-gray-300 px-6 pb-5 pt-6">
-                <Avatar name={`${session?.user?.firstName} ${session?.user?.lastName}` || 'User'}/>
+                <Avatar
+                    src={user?.image?.contentUrl || photoDefault}
+                    name={`${user?.firstname} ${user?.lastname}` || 'User'}
+                />
                 <div className="ms-3">
                     <Title as="h6" className="font-semibold truncate max-w-full">
-                        {`${session?.user?.firstName} ${session?.user?.lastName}` || 'Nom inconnu'}
+                        {`${user?.firstname} ${user?.lastname}` || 'Nom inconnu'}
                     </Title>
                     <Text
                         className="text-gray-600 truncate max-w-full overflow-hidden text-ellipsis whitespace-nowrap"
-                        title={session?.user?.email}
+                        title={user?.email}
                     >
-                        {truncateText(session?.user?.email || 'Email inconnu', 20)}
+                        {truncateText(user?.email || 'Email inconnu', 20)}
                     </Text>
                 </div>
             </div>

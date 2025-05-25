@@ -1,65 +1,76 @@
-import CredentialsProvider from 'next-auth/providers/credentials';
-import axios from 'axios';
-import {env} from '@/env.mjs';
-import {pagesOptions} from './pages-options';
-import {cookies} from "next/headers";
-import {tokenCookiesKey} from "@/config/constants.ts";
-import {jwtDecode} from "jwt-decode";
+import { NextAuthOptions } from "next-auth";
+import CredentialsProvider from "next-auth/providers/credentials";
+import axios from "axios";
+import { env } from "@/env.mjs";
+import { cookies } from "next/headers";
+import { tokenCookiesKey } from "@core/config/constants";
+import { User } from "@core/types/user";
+import { pagesOptions } from "@/app/api/auth/[...nextauth]/pages-options";
 
-interface UserData {
-    id: string;
-    fullName: string;
-    lastName: string;
-    firstName: string;
-    displayName: string;
-    personType: string;
-    email: string;
-    roles: string;
-    office: any;
-    profile: object;
-    lastLoginAt?: string;
-}
-
-declare module 'next-auth' {
-    interface JWT {
-        user?: UserData;
-    }
-
-    interface Session {
-        user?: UserData;
-    }
+interface UserData extends User {
+    token?: string;
+    refresh_token?: string;
 }
 
 const axiosInstance = axios.create({
     baseURL: env.NEXT_PUBLIC_API_ENDPOINT,
-    httpsAgent: new (require('https').Agent)({rejectUnauthorized: false}),
+    ...(process.env.NODE_ENV === 'development' && {
+        httpsAgent: new (require('https').Agent)({rejectUnauthorized: false})
+    }),
 });
 
-async function fetchUserData(accessToken: string): Promise<UserData | null> {
-    const {data} = await axiosInstance.get('/users/about', {
-        headers: {Authorization: `Bearer ${accessToken}`},
-    });
-    return data;
-}
-
-export const authOptions = {
+export const authOptions: NextAuthOptions = {
+    secret: process.env.NEXTAUTH_SECRET,
     pages: {...pagesOptions},
     session: {
         strategy: 'jwt',
         maxAge: 30 * 24 * 60 * 60,
     },
+    // Ajouter une configuration de redirection explicite
     callbacks: {
-        async jwt({token, user}: any) {
+        async jwt({token, user, trigger}: any) {
             if (user) {
                 token.user = user;
+                token.accessToken = user.token;
+                token.refreshToken = user.refresh_token;
             }
+
+            if (trigger === 'update') {
+                token.user = { ...token.user, ...user };
+            }
+            // Check if token needs refresh
+            if (token?.accessToken) {
+                try {
+                    const response = await axiosInstance.post('/token/refresh', {
+                        refresh_token: token.refreshToken
+                    });
+
+                    token.accessToken = response.data.token;
+                    token.refreshToken = response.data.refresh_token;
+                    cookies().set(tokenCookiesKey, response.data.token);
+                } catch (error) {
+                    return token;
+                }
+            }
+
             return token
         },
         async session({session, token}: any) {
             return {
                 ...session,
                 user: token?.user,
+                accessToken: token?.accessToken,
+                refreshToken: token?.refreshToken,
             }
+        },
+        // Ajouter un callback de redirection
+        async redirect({ url, baseUrl }) {
+            // Si l'URL commence par le baseUrl, c'est une URL interne
+            if (url.startsWith(baseUrl)) return url;
+            // Si l'URL commence par /, c'est une URL relative
+            if (url.startsWith("/")) return `${baseUrl}${url}`;
+            // Sinon, rediriger vers la page d'accueil
+            return baseUrl;
         },
     },
     providers: [
@@ -76,35 +87,31 @@ export const authOptions = {
                 }
 
                 try {
-                    const {data} = await axiosInstance.post(
-                        `${env.NEXT_PUBLIC_API_ENDPOINT}/authentication_token`,
+                    const response = await axiosInstance.post(`/authentication_token`,
                         {
                             email: credentials.email,
                             password: credentials.password,
                         },
                         {
                             headers: {
-                                "Accept": 'application/json'
+                                "Accept": 'application/json',
+                                "Content-Type": 'application/json'
                             }
                         }
-                    )
+                    );
 
-                    const {token} = data
-
-                    const user: UserData = await fetchUserData(token)
-
-                    const decode = jwtDecode(token)
-
-                    const {roles} = decode as unknown as never
+                    const {token, refresh_token} = response.data;
 
                     cookies().set(tokenCookiesKey, token)
 
                     return {
-                        ...user,
-                        roles: roles,
+                        id: "0",
+                        token,
+                        refresh_token,
                     };
-                } catch {
-                    throw new Error('Échec de l’authentification')
+                } catch (error) {
+                    console.error("Erreur d'authentification:", error);
+                    throw new Error("Échec de l'authentification");
                 }
             },
         })

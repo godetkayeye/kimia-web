@@ -1,6 +1,6 @@
 {
-  "name": "acoriss",
-  "version": "7.4.0",
+  "name": "kimia",
+  "version": "0.0.1",
   "description": "A erp project",
   "private": true,
   "scripts": {
@@ -14,7 +14,7 @@
     "prepare": "husky"
   },
   "devDependencies": {
-    "eslint": "8.57.0",
+    "eslint": "^8.57.0",
     "husky": "^9.1.6",
     "prettier": "^3.3.3",
     "prettier-plugin-tailwindcss": "^0.6.8",

@@ -4,7 +4,7 @@ import {SessionProvider, signOut} from 'next-auth/react';
 import React, {useEffect} from "react";
 import {jwtDecode} from "jwt-decode";
 import {deleteCookie, getCookie} from "cookies-next";
-import {tokenCookiesKey} from "@/config/constants.ts";
+import {tokenCookiesKey} from "@core/config/constants";
 
 export default function AuthProvider({children, session}: {
     children: React.ReactNode;

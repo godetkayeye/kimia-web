@@ -1,6 +1,6 @@
 import { z } from 'zod';
-import { messages } from '@/config/messages';
-import {MemberStatus} from "@/types/member.ts";
+import { messages } from '@core/config/messages';
+import {MemberStatus} from "@core/types/member";
 
 const phoneRegex = /^[+]?[(]?[0-9]{3}[)]?[-\s.]?[0-9]{3}[-\s.]?[0-9]{4,6}$/;
 

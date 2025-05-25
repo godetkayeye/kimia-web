@@ -1,0 +1,157 @@
+"use client";
+
+import {Collapse, Title} from "rizzui";
+import { Fragment } from "react";
+import { usePathname } from "next/navigation";
+import cn from "@core/utils/class-names";
+import { menuItems } from "@/layouts/hydrogen/menu-items";
+import { useLocale, useTranslations } from "next-intl";
+import { Link } from "@/i18n/routing";
+import {PiCaretDownBold} from "react-icons/pi";
+import StatusBadge from "@core/components/get-status-badge";
+import useAuth from "@/hooks/use-auth";
+
+export function SidebarMenu() {
+  const locale = useLocale();
+  const pathname = usePathname();
+  const { hasPermission } = useAuth();
+  const t = useTranslations();
+  return (
+    <div className="mt-4 pb-3 3xl:mt-6">
+      {menuItems.map((item, index) => {
+        const url = (item?.href === "/" ? `/${locale}` : `/${locale}${item?.href}`).replace(/#$/, '');
+        const isActive = pathname === url;
+        const pathnameExistInDropdowns = item?.dropdownItems?.some(
+            (dropdownItem) => dropdownItem.href === pathname
+        );
+
+        const isDropdownOpen = Boolean(pathnameExistInDropdowns);
+
+        if (!hasPermission(item.permissions)) return null;
+
+        return (
+            <Fragment key={item.name + '-' + index}>
+              {item?.href ? (
+                  <>
+                    {item?.dropdownItems ? (
+                        <Collapse
+                            defaultOpen={isDropdownOpen}
+                            header={({open, toggle}) => (
+                                <div
+                                    onClick={toggle}
+                                    className={cn(
+                                        'group relative mx-3 flex cursor-pointer items-center justify-between rounded-md px-3 py-2 font-medium lg:my-1 2xl:mx-5 2xl:my-2',
+                                        isDropdownOpen
+                                            ? 'before:top-2/5 text-primary before:absolute before:-start-3 before:block before:h-4/5 before:w-1 before:rounded-ee-md before:rounded-se-md before:bg-primary 2xl:before:-start-5'
+                                            : 'text-gray-700 transition-colors duration-200 hover:bg-gray-100 dark:text-gray-700/90 dark:hover:text-gray-700'
+                                    )}
+                                >
+                                  <span className="flex items-center">
+                                      {item?.icon && (
+                                          <span
+                                              className={cn(
+                                                  'me-2 inline-flex size-8 items-center justify-center rounded-md [&>svg]:size-6',
+                                                  isDropdownOpen
+                                                      ? 'text-primary'
+                                                      : 'text-gray-800 dark:text-gray-500 dark:group-hover:text-gray-700'
+                                              )}
+                                          >
+                                              {item?.icon}
+                                          </span>
+                                      )}
+                                    {t(item.name)}
+                                  </span>
+
+                                  <PiCaretDownBold
+                                      strokeWidth={3}
+                                      className={cn(
+                                          'h-3.5 w-3.5 -rotate-90 text-gray-500 transition-transform duration-200 rtl:rotate-90',
+                                          open && 'rotate-0 rtl:rotate-0'
+                                      )}
+                                  />
+                                </div>
+                            )}
+                        >
+                          {item?.dropdownItems?.map((dropdownItem, idx) => {
+                            if (!hasPermission(dropdownItem.permissions || [])) {
+                              return null;
+                            }
+
+                            const isChildActive = pathname === dropdownItem?.href;
+
+                            return (
+                                <Link
+                                    href={dropdownItem?.href ?? '#'}
+                                    key={dropdownItem?.name + idx}
+                                    className={cn(
+                                        'mx-3.5 mb-0.5 flex items-center justify-between rounded-md px-3.5 py-2 font-medium last-of-type:mb-1 lg:last-of-type:mb-2 2xl:mx-5',
+                                        isChildActive
+                                            ? 'text-primary'
+                                            : 'text-gray-500 transition-colors duration-200 hover:bg-gray-100 hover:text-gray-900'
+                                    )}
+                                >
+                                  <div className="flex items-center truncate">
+                                    <span
+                                        className={cn(
+                                            'me-[18px] ms-1 inline-flex h-1 w-1 rounded-full bg-current transition-all duration-200',
+                                            isChildActive
+                                                ? 'bg-primary ring-[1px] ring-primary'
+                                                : 'opacity-40'
+                                        )}
+                                    />{' '}
+                                    <span className="truncate">
+                                        {t(dropdownItem?.name)}
+                                    </span>
+                                  </div>
+                                  {dropdownItem?.badge ? (
+                                      <StatusBadge status={dropdownItem?.badge}/>
+                                  ) : null}
+                                </Link>
+                            );
+                          })}
+                        </Collapse>
+                    ) : (
+                        <Link
+                            href={item?.href ?? '#'}
+                            className={cn(
+                                'group relative mx-3 my-0.5 flex items-center justify-between rounded-md px-3 py-2 font-medium lg:my-1 2xl:mx-5 2xl:my-2',
+                                isActive
+                                    ? 'before:top-2/5 text-primary before:absolute before:-start-3 before:block before:h-4/5 before:w-1 before:rounded-ee-md before:rounded-se-md before:bg-primary 2xl:before:-start-5'
+                                    : 'text-gray-700 transition-colors duration-200 hover:bg-gray-100 hover:text-gray-900 dark:text-gray-700/90'
+                            )}
+                        >
+                          <div className="flex items-center truncate">
+                            {item?.icon && (
+                                <span
+                                    className={cn(
+                                        'me-2 inline-flex size-8 items-center justify-center rounded-md [&>svg]:size-6',
+                                        isActive
+                                            ? 'text-primary'
+                                            : 'text-gray-800 dark:text-gray-500 dark:group-hover:text-gray-700'
+                                    )}
+                                >
+                                    {item?.icon}
+                                </span>
+                            )}
+                            <span className="truncate">{t(item.name)}</span>
+                          </div>
+                        </Link>
+                    )}
+                  </>
+              ) : (
+                  <Title
+                      as="h6"
+                      className={cn(
+                          'mb-2 truncate px-6 text-xs font-normal uppercase tracking-widest text-gray-500 2xl:px-8',
+                          index !== 0 && 'mt-6 3xl:mt-7'
+                      )}
+                  >
+                    {t(item.name)}
+                  </Title>
+              )}
+            </Fragment>
+        );
+      })}
+    </div>
+  );
+}

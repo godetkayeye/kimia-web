@@ -1,0 +1,20 @@
+{
+  "members": {
+    "permissions": {
+      "title": "Bandíngi",
+      "description": "Bongisa bandíngi ya membre oyo",
+      "edit_only_message": "Bandíngi ekoki kozala configuré sima ya création ya membre",
+      "available": "Bandíngi oyo ezali",
+      "selected": "Bandíngi oyo epesami",
+      "search_placeholder": "Luka ndíngi...",
+      "no_permissions": "Ndíngi moko te",
+      "no_selected_permissions": "Ndíngi moko te eponami",
+      "no_search_results": "Eloko moko te emonani",
+      "select_all": "Pona nyonso",
+      "unselect_all": "Longola nyonso",
+      "loading": "Bozali koluka bandíngi...",
+      "permission": "ndíngi",
+      "permissions": "bandíngi"
+    }
+  }
+}

@@ -1,61 +1,62 @@
 export const appPath = '/app';
 export const routes = {
     dashboard: `${appPath}`,
-    document: {
-        list: `${appPath}/document/list`,
-        archive: `${appPath}/document/archive`,
-        create: `${appPath}/document/create`,
-        view: (id: number) => `${appPath}/document/${id}`,
-        edit: (id: number) => `${appPath}/document/${id}/edit`,
-        activity: (id: number) => `${appPath}/document/${id}/activity`,
-        assignation: (id: number) => `${appPath}/document/${id}/assignation`,
-        comment: (id: number) => `${appPath}/document/${id}/comment`,
+    documents: {
+        list: `${appPath}/documents/list`,
+        archive: `${appPath}/documents/archive`,
+        create: `${appPath}/documents/create`,
+        types: `${appPath}/documents/types/list`,
+        view: (id: string) => `${appPath}/documents/${id}`,
+        edit: (id: string) => `${appPath}/documents/${id}/edit`,
+        activity: (id: string) => `${appPath}/documents/${id}/activity`,
+        assignation: (id: string) => `${appPath}/documents/${id}/assignation`,
+        comment: (id: string) => `${appPath}/documents/${id}/comment`,
     },
-    report: {
-        list: `${appPath}/report/list`,
-        view: (id: number) => `${appPath}/report/${id}`,
+    reports: {
+        list: `${appPath}/reports/list`,
+        view: (id: string) => `${appPath}/reports/${id}`,
     },
-    office: {
-        list: `${appPath}/office/list`,
-        create: `${appPath}/office/create`,
-        view: (id: number) => `${appPath}/office/${id}`,
-        edit: (id: number) => `${appPath}/office/${id}/edit`,
-        documents: (id: number) => `${appPath}/office/${id}/documents`,
-        actions: (id: number) => `${appPath}/office/${id}/actions`,
+    departments: {
+        list: `${appPath}/departments/list`,
+        create: `${appPath}/departments/create`,
+        view: (id: string) => `${appPath}/departments/${id}`,
+        edit: (id: string) => `${appPath}/departments/${id}/edit`,
+        documents: (id: string) => `${appPath}/departments/${id}/documents`,
+        actions: (id: string) => `${appPath}/departments/${id}/actions`,
     },
-    goal: {
-        list: `${appPath}/goal/list`,
-        overview: `${appPath}/goal/overview`,
-        create: `${appPath}/goal/create`,
-        view: (id: number) => `${appPath}/goal/${id}`,
-        edit: (id: number) => `${appPath}/goal/${id}/edit`,
+    goals: {
+        list: `${appPath}/goals/list`,
+        overview: `${appPath}/goals/overview`,
+        create: `${appPath}/goals/create`,
+        view: (id: string) => `${appPath}/goals/${id}`,
+        edit: (id: string) => `${appPath}/goals/${id}/edit`,
     },
-    user: {
-        list: `${appPath}/user/list`,
-        create: `${appPath}/user/create`,
-        view: (id: string) => `${appPath}/user/${id}`,
-        edit: (id: string) => `${appPath}/user/${id}/edit`,
-        profile: {
-            list: `${appPath}/user/profile/list`,
-            create: `${appPath}/user/profile/create`,
-            view: (id: number) => `${appPath}/user/profile/${id}`,
-            edit: (id: number) => `${appPath}/user/profile/${id}/edit`,
+    members: {
+        list: `${appPath}/members/list`,
+        create: `${appPath}/members/create`,
+        view: (id: string) => `${appPath}/members/${id}`,
+        edit: (id: string) => `${appPath}/members/${id}/edit`,
+        profiles: {
+            list: `${appPath}/members/profiles/list`,
+            create: `${appPath}/members/profiles/create`,
+            view: (id: number) => `${appPath}/members/profiles/${id}`,
+            edit: (id: number) => `${appPath}/members/profiles/${id}/edit`,
         },
-        attendance: {
-            list: `${appPath}/user/attendance/list`,
-            create: `${appPath}/user/attendance/create`,
-            view: (id: number) => `${appPath}/user/attendance/${id}`,
-            edit: (id: number) => `${appPath}/user/attendance/${id}/edit`,
+        attendances: {
+            list: `${appPath}/members/attendances/list`,
+            create: `${appPath}/members/attendances/create`,
+            view: (id: number) => `${appPath}/members/attendances/${id}`,
+            edit: (id: number) => `${appPath}/members/attendances/${id}/edit`,
         }
     },
-    planning: {
+    plannings: {
         calendar: {
-            meeting: `${appPath}/planning/meeting`,
-            mission: `${appPath}/planning/mission`,
-            appointment: `${appPath}/planning/appointment`,
-            event: `${appPath}/planning/event`,
+            meetings: `${appPath}/plannings/meetings`,
+            missions: `${appPath}/plannings/missions`,
+            appointments: `${appPath}/plannings/appointments`,
+            events: `${appPath}/plannings/event`,
         },
-        create: `${appPath}/planning/create`,
+        create: `${appPath}/plannings/create`,
     },
     profile: "/profile",
     welcome: "/welcome",

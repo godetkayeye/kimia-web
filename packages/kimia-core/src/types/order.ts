@@ -1,4 +1,4 @@
-import { PaymentGateway } from "@/config/enums";
+import { PaymentGateway } from "@core/config/enums";
 import { Currency } from "./currency";
 import { Department } from "./department";
 import { User } from "./user";
@@ -116,7 +116,7 @@ export interface CreateOrderDto {
     name?: string;
     phone?: string;
     items: OrderItemDto[];
-    combinationsItems?: OrderCombinationDto[];
+    combinations?: OrderCombinationDto[];
     payouts?: OrderPayoutDto[];
     currency: string;
     isDeliverable?: boolean;

@@ -5,10 +5,11 @@ import {
     PiCalendarDots,
     PiCurrencyCircleDollarDuotone,
     PiFolderPlus,
+    PiListBullets,
     PiUserListDuotone,
     PiUsersDuotone
 } from 'react-icons/pi';
-import {routes} from "@/config/routes.ts";
+import {routes} from "@/config/routes";
 import {TbTargetArrow} from "react-icons/tb";
 import {HiDocumentReport} from "react-icons/hi";
 
@@ -25,18 +26,18 @@ export const menuItems = [
     },
     {
         name: 'Départements',
-        href: routes.office.list,
+        href: routes.departments.list,
         icon: <PiBriefcaseDuotone/>,
         permissions: [
-            "ROLE_OFFICE_DETAILS",
-            "ROLE_OFFICE_LIST",
-            "ROLE_OFFICE_CREATE",
-            "ROLE_OFFICE_UPDATE"
+            "ROLE_DEPARMENT_DETAILS",
+            "ROLE_DEPARMENT_LIST",
+            "ROLE_DEPARMENT_CREATE",
+            "ROLE_DEPARMENT_UPDATE"
         ],
     },
     {
         name: 'Documents',
-        href: routes.document.list,
+        href: routes.documents.list,
         icon: <PiFolderPlus/>,
         permissions: [
             "ROLE_DOCUMENT_LIST",
@@ -47,6 +48,17 @@ export const menuItems = [
             "ROLE_DOCUMENT_VALIDATE",
             "ROLE_DOCUMENT_ORIENTATE",
             "ROLE_DOCUMENT_UPDATE"
+        ],
+    },
+    {
+        name: 'Types de documents',
+        href: routes.documents.types,
+        icon: <PiListBullets/>,
+        permissions: [
+            "ROLE_DOCUMENT_TYPE_LIST",
+            "ROLE_DOCUMENT_TYPE_CREATE",
+            "ROLE_DOCUMENT_TYPE_EDIT",
+            "ROLE_DOCUMENT_TYPE_DELETE"
         ],
     },
     {
@@ -67,7 +79,7 @@ export const menuItems = [
         dropdownItems: [
             {
                 name: 'Liste de membres',
-                href: routes.user.list,
+                href: routes.members.list,
                 permissions: [
                     "ROLE_USER_DETAILS",
                     "ROLE_USER_LIST",
@@ -79,7 +91,7 @@ export const menuItems = [
             },
             {
                 name: 'Présence',
-                href: routes.user.attendance.list,
+                href: routes.members.attendances.list,
                 permissions: [
                     /*"ROLE_ATTENDANCE_DETAILS",
                     "ROLE_ATTENDANCE_LIST",
@@ -90,7 +102,7 @@ export const menuItems = [
             },
             {
                 name: 'Profiles',
-                href: routes.user.profile.list,
+                href: routes.members.profiles.list,
                 permissions: [
                     "ROLE_PROFILE_DETAILS",
                     "ROLE_PROFILE_LIST",
@@ -114,25 +126,25 @@ export const menuItems = [
         dropdownItems: [
             {
                 name: 'Missions',
-                href: routes.planning.calendar.mission,
+                href: routes.plannings.calendar.missions,
                 permissions: [],
                 icon: <PiCurrencyCircleDollarDuotone/>,
             },
             {
                 name: 'Réunions',
-                href: routes.planning.calendar.meeting,
+                href: routes.plannings.calendar.meetings,
                 permissions: [],
                 icon: <PiCurrencyCircleDollarDuotone/>,
             },
             {
                 name: 'Rendez-vous',
-                href: routes.planning.calendar.appointment,
+                href: routes.plannings.calendar.appointments,
                 permissions: [],
                 icon: <PiCurrencyCircleDollarDuotone/>,
             },
             {
                 name: 'Événements',
-                href: routes.planning.calendar.event,
+                href: routes.plannings.calendar.events,
                 permissions: [],
                 icon: <PiCurrencyCircleDollarDuotone/>,
             },
@@ -151,19 +163,19 @@ export const menuItems = [
         dropdownItems: [
             {
                 name: 'Résumé',
-                href: routes.goal.overview,
+                href: routes.goals.overview,
                 permissions: [],
                 icon: <PiCurrencyCircleDollarDuotone/>,
             },
             {
                 name: 'Liste',
-                href: routes.goal.list,
+                href: routes.goals.list,
                 permissions: [],
                 icon: <PiCurrencyCircleDollarDuotone/>,
             },
             {
                 name: 'Nouvel objectif',
-                href: routes.goal.create,
+                href: routes.goals.create,
                 permissions: [],
                 icon: <PiCurrencyCircleDollarDuotone/>,
             },
@@ -172,7 +184,7 @@ export const menuItems = [
     },
     {
         name: 'Rapports',
-        href: routes.report.list,
+        href: routes.reports.list,
         icon: <HiDocumentReport/>,
         permissions: [
             "ROLE_REPORT_CREATE",
@@ -183,7 +195,7 @@ export const menuItems = [
     },
     {
         name: 'Archives',
-        href: routes.document.archive,
+        href: routes.documents.archive,
         icon: <PiArchive/>,
         permissions: [
             "ROLE_DOCUMENT_ARCHIVE"

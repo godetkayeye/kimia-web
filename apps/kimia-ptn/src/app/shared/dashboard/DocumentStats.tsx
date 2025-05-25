@@ -5,7 +5,7 @@ import {Box, Text} from 'rizzui';
 import cn from '@core/utils/class-names';
 import WidgetCard from '@core/components/cards/widget-card';
 import {Cell, Pie, PieChart, ResponsiveContainer} from 'recharts';
-import {statusWithColors} from "@shared//document/select-options.ts";
+import {statusWithColors} from "@shared/documents/select-options";
 
 type OverAllProgressDataDataType = {
     name: string;

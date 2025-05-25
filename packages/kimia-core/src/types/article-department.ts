@@ -21,7 +21,7 @@ export interface ArticleDepartment {
     id: string | number;
     name: string | null;
     label: string | null;
-    article: Article | null;
+    article: Article;
     quantity: number | null;
     margin: number | null;
     price: number;

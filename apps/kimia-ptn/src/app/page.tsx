@@ -1,4 +1,4 @@
-import SignInForm from './sign-in/sign-in-form.tsx';
+import LoginForm from '@/app/login/login-form.tsx';
 import AuthWrapper from '@shared//auth-layout/auth-wrapper.tsx';
 import {metaObject} from '@/config/site.config.tsx';
 
@@ -13,7 +13,7 @@ export default function SignIn() {
                 <p className="text-center text-blue-900">Bienvenue à la PGC <br/>du Ministère des Postes, Télécommunications et Numérique</p>
             }
         >
-            <SignInForm/>
+            <LoginForm/>
         </AuthWrapper>
     );
 }

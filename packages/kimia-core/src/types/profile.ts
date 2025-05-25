@@ -9,6 +9,7 @@ export interface Profile {
 }
 
 export interface Permission {
-    role: string;
+    id: string;
     label: string;
+    description?: string;
 }

@@ -16,7 +16,7 @@ export default function DateCell({
   timeClassName,
   dateClassName,
   dateFormat = 'MMMM D, YYYY',
-  timeFormat = 'h:mm A',
+  timeFormat = 'hh:mm',
 }: DateCellProps) {
   return (
     <div className={cn('grid gap-1', className)}>

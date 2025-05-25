@@ -4,12 +4,12 @@ import {usePathname} from 'next/navigation';
 import {Title, Collapse} from 'rizzui';
 import cn from '@core/utils/class-names';
 import {PiCaretDownBold} from 'react-icons/pi';
-import {menuItems} from "@/layouts/menu-items.tsx";
-import {useSession} from "next-auth/react";
+import {menuItems} from "@/layouts/menu-items";
+import useAuth from "@/hooks/use-auth";
 
 export function HeliumSidebarMenu() {
     const pathname = usePathname();
-    const {data: session} = useSession();
+    const {hasPermission} = useAuth();
 
     return (
         <div className="mt-4 pb-3 3xl:mt-6">
@@ -20,7 +20,7 @@ export function HeliumSidebarMenu() {
                 );
                 const isDropdownOpen = Boolean(pathnameExistInDropdowns?.length);
 
-                if (item.permissions.length > 0 && !item.permissions.some(role => session?.user?.roles?.includes(role)))
+                if (item.permissions.length > 0 && !item.permissions.some(role => hasPermission(role)))
                     return null;
 
                 return (
@@ -67,7 +67,7 @@ export function HeliumSidebarMenu() {
                                         )}
                                     >
                                         {item?.dropdownItems?.map((dropdownItem, index) => {
-                                            if (dropdownItem.permissions.length > 0 && !dropdownItem.permissions.some(role => session?.user?.roles?.includes(role)))
+                                            if (dropdownItem.permissions.length > 0 && !dropdownItem.permissions.some(role => hasPermission(role)))
                                                 return null;
 
                                             const isChildActive =

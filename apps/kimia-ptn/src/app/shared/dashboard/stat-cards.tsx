@@ -1,34 +1,35 @@
 'use client';
 
-import cn from '@core//utils/class-names';
-import MetricCard from '@core//components/cards/metric-card';
-import WidgetCard from '@core//components/cards/widget-card';
-import SimpleBar from '@core//ui/simplebar';
-import FolderIcon from '@core//components/icons/folder-solid';
-import CalendarTwoIcon from '@core//components/icons/calendar-two';
+import cn from '@core/utils/class-names';
+import MetricCard from '@core/components/cards/metric-card';
+import WidgetCard from '@core/components/cards/widget-card';
+import SimpleBar from '@core/ui/simplebar';
+import FolderIcon from '@core/components/icons/folder-solid';
+import CalendarTwoIcon from '@core/components/icons/calendar-two';
 import {routes} from '@/config/routes';
-import {useGetDocumentsQuery} from "@/services/documentQuery.ts";
-import {useGetGoalsQuery} from "@/services/goalQuery.ts";
-import {useGetPlanningsQuery} from "@/services/planningQuery.ts";
-import {useGetUsersQuery} from "@/services/userQuery.ts";
+import {useGetDocumentsQuery} from "@core/services/documentQuery";
+import {useGetGoalsQuery} from "@/services/goalQuery";
+import {useGetPlanningsQuery} from "@/services/planningQuery";
+import {useGetCurrentMemberQuery, useGetMembersQuery} from "@core/services/memberQuery";
 import {TbTargetArrow} from "react-icons/tb";
 import {PiUsersDuotone} from "react-icons/pi";
-import {useSession} from "next-auth/react";
+import useAuth from "@/hooks/use-auth";
 
 
 export default function StatCards({className}: { className?: string }) {
-    const {data: session} = useSession();
+    const {hasPermission} = useAuth();
+    const {data: member} = useGetCurrentMemberQuery()
     const {data: documents = []} = useGetDocumentsQuery({
         filters: {
             'statusExcluded[]': 'AR',
-            ...(session?.user?.roles?.includes('ROLE_ADMIN') ? {} : {
-                'office[]': session?.user?.office?.id ? `api/offices/${session.user.office.id}` : '',
+            ...(hasPermission('ROLE_ADMIN') ? {} : {
+                'department[]': member?.department?.id ? `api/departments/${member.department.id}` : '',
             }),
         }
     })
     const {data: goals = []} = useGetGoalsQuery({})
     const {data: plannings = []} = useGetPlanningsQuery({})
-    const {data: members = []} = useGetUsersQuery({})
+    const {data: members = []} = useGetMembersQuery({})
 
     const metricCards = [
         {
@@ -36,28 +37,28 @@ export default function StatCards({className}: { className?: string }) {
             title: "Documents (en cours)",
             metric: documents?.length,
             icon: <FolderIcon className="h-7 w-7"/>,
-            url: routes.document.list,
+            url: routes.documents.list,
         },
         {
             role: "ROLE_USER_LIST",
             title: "Membres",
             metric: members?.length,
             icon: <PiUsersDuotone className="h-7 w-7"/>,
-            url: routes.user.list,
+            url: routes.members.list,
         },
         {
             role: "ROLE_PLANNING_LIST",
             title: "Planning",
             metric: plannings?.length,
             icon: <CalendarTwoIcon className="h-7 w-7"/>,
-            url: routes.planning.calendar.mission,
+            url: routes.plannings.calendar.missions,
         },
         {
             role: "ROLE_GOAL_LIST",
             title: "Objectifs",
             metric: goals?.length,
             icon: <TbTargetArrow className="h-7 w-7"/>,
-            url: routes.goal.overview,
+            url: routes.goals.overview,
         },
     ];
 
@@ -71,7 +72,7 @@ export default function StatCards({className}: { className?: string }) {
             <SimpleBar>
                 <div className="grid grid-flow-col gap-5 pb-1">
                     {metricCards.map(({role, title, metric, icon, url}) =>
-                        session?.user?.roles?.includes(role) ? (
+                        hasPermission(role) ? (
                             <MetricCard
                                 key={role}
                                 title={title}

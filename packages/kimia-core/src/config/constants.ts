@@ -1,4 +1,4 @@
-import {Locale} from "@core/config/enums.ts";
+import {Locale} from "@core/config/enums";
 
 export const PERSIST_STORE_NAME = 'kimia'
 export const DUMMY_ID = 'FC6723757651DB74';
@@ -19,6 +19,7 @@ export const LOCALE_FLAGS: Record<Locale, string> = {
 
 export const tokenCookiesKey = PERSIST_STORE_NAME + 'TokenKey'
 export const organizationCookiesKey = PERSIST_STORE_NAME + 'OrganizationKey'
+export const userStorageKey = PERSIST_STORE_NAME + '-user'
 
 
 

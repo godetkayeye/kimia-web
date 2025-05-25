@@ -9,10 +9,11 @@ import NextProgress from '@core/components/next-progress';
 import 'swiper/css';
 import 'swiper/css/navigation';
 import '@/app/globals.css';
-import ReduxProvider from "@/store/redux-provider.tsx";
-import {authOptions} from "@/app/api/auth/[...nextauth]/auth-options.ts";
-import AuthProvider from "@/app/api/auth/[...nextauth]/auth-provider.tsx";
+import ReduxProvider from "@/store/redux-provider";
+import {authOptions} from "@/app/api/auth/[...nextauth]/auth-options";
+import AuthProvider from "@/app/api/auth/[...nextauth]/auth-provider";
 import {getServerSession} from "next-auth";
+import UserSync from "@/components/auth/user-sync";
 
 export const metadata = {
     title: siteConfig.title,
@@ -34,6 +35,7 @@ export default async function RootLayout({children,}: { children: React.ReactNod
         <AuthProvider session={session}>
             <ReduxProvider>
                 <ThemeProvider>
+                    <UserSync/>
                     <NextProgress/>
                     <JotaiProvider>
                         {children}

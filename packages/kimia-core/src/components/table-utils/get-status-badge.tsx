@@ -1,6 +1,6 @@
 import cn from '@core/utils/class-names';
 import { Badge, Flex, Text } from 'rizzui';
-import { replaceUnderscoreDash } from '@/utils/replace-underscore-dash';
+import { replaceUnderscoreDash } from '@core/utils/replace-underscore-dash';
 
 const statusColors = {
   success: ['text-green-dark', 'bg-green-dark'],

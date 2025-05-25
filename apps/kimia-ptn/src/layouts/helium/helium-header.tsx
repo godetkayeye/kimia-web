@@ -2,14 +2,15 @@
 
 import SettingsButton from "@/layouts/settings-button";
 import HamburgerButton from "@/layouts/hamburger-button";
-import Logo from "@core/components/logo";
 import {PiBellSimpleRingingFill, PiGearFill} from "react-icons/pi";
 import Sidebar from "./helium-sidebar";
 import Link from "next/link";
-import ProfileMenu from "@/layouts/profile-menu.tsx";
+import ProfileMenu from "@/layouts/profile-menu";
 import {ActionIcon, Badge} from "rizzui";
-import NotificationDropdown from "@/layouts/notification-dropdown.tsx";
-import cn from "@core/utils/class-names.ts";
+import NotificationDropdown from "@/layouts/notification-dropdown";
+import cn from "@core/utils/class-names";
+import Logo from "@public/logo.png";
+import Image from "next/image";
 
 function HeaderMenuRight() {
     return (
@@ -59,7 +60,13 @@ export default function Header() {
                     aria-label="Site Logo"
                     className="me-4 w-9 shrink-0 text-gray-800 hover:text-gray-900 lg:me-5 xl:hidden"
                 >
-                    <Logo/>
+                    <Image
+                        src={Logo}
+                        alt="Logo"
+                        width={100}
+                        height={75}
+                        priority
+                    />
                 </Link>
             </div>
             <HeaderMenuRight/>

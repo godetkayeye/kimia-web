@@ -1,17 +1,31 @@
 'use client';
 
-import React from "react"
+import React, {useEffect, useState} from "react"
 import Link from 'next/link'
 import Image from 'next/image'
 import {Title} from 'rizzui'
-import {Swiper, SwiperSlide} from '@core/ui/carousel/carousel.tsx'
+import {Swiper, SwiperSlide} from '@core/ui/carousel/carousel'
 import logoImgText from '@public/logo.png'
 import {Autoplay} from "swiper/modules";
+import useHostResolver from "@core/hooks/use-host-resolver";
+import {useIsMounted} from "@core/hooks/use-is-mounted";
 
 export default function AuthWrapper({children, title}: {
     children: React.ReactNode;
     title: React.ReactNode;
 }) {
+
+    const isMounted = useIsMounted();
+    const { organizationSlug, checkOrganization } = useHostResolver();
+    const [hasChecked, setHasChecked] = useState(false);
+
+    useEffect(() => {
+        if (organizationSlug && isMounted && !hasChecked) {
+            checkOrganization();
+            setHasChecked(true);
+        }
+    }, [organizationSlug, isMounted, hasChecked, checkOrganization]);
+
     const slides = [
         '/img/bg/auth-side-bg-2.jpg',
         '/img/bg/auth-side-bg-3.jpg',

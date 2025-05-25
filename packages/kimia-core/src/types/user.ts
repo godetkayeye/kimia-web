@@ -60,6 +60,19 @@ export interface User{
     fullName: string;
     department: Department | null;
     image?: Attachment;
+    avatar?: string;
+    lastLogin?: string;
+    language?: string;
+    timezone?: string;
+    city?: string;
+    address?: string;
+    postalCode?: string;
+    company?: string;
+    position?: string;
+    bio?: string;
+    birthdate?: string;
+    gender?: string;
+    metadata?: Record<string, any>;
 }
 
 /**

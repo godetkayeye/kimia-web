@@ -11,14 +11,6 @@ export enum ContractTypeEnum {
     INTERIM = 'INTERIM'
 }
 
-export enum MemberInvitationStatus {
-    PENDING = 'invited',
-    ACCEPTED = 'accepted',
-    DECLINED = 'declined',
-    EXPIRED = 'expired',
-    CANCELLED = 'cancelled',
-}
-
 export enum MemberStatus {
     ACTIVE = 'A',
     INACTIVE = 'I',
@@ -61,7 +53,7 @@ export interface MemberInvitation {
     email: string;
     organization?: Organization;
     profile?: Profile;
-    status: MemberInvitationStatus;
+    status: InvitationStatus;
     createdAt: string;
     expiresAt: string;
     invitedBy: Member;
