@@ -1,0 +1,17 @@
+{
+  "types": {
+    "STANDARD": "Standard Department",
+    "WAREHOUSE": "Warehouse",
+    "SALES": "Sales",
+    "ADMIN": "Administration",
+    "ACCOUNTING": "Accounting",
+    "HR": "Human Resources",
+    "IT": "Information Technology",
+    "LOGISTICS": "Logistics",
+    "PRODUCTION": "Production",
+    "QUALITY": "Quality",
+    "RD": "Research and Development",
+    "MARKETING": "Marketing",
+    "CUSTOMER_SERVICE": "Customer Service"
+  }
+}

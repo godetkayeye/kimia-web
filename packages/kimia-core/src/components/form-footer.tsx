@@ -1,5 +1,6 @@
 import { Button } from 'rizzui';
 import cn from '../utils/class-names';
+import { useRouter } from 'next/navigation'
 
 interface FormFooterProps {
   className?: string;
@@ -13,11 +14,20 @@ export const negMargin = '-mx-4 md:-mx-5 lg:-mx-6 3xl:-mx-8 4xl:-mx-10';
 
 export default function FormFooter({
   isLoading,
-  altBtnText = 'Save as Draft',
-  submitBtnText = 'Submit',
+  altBtnText = 'Annuler',
+  submitBtnText = 'Enregistrer',
   className,
   handleAltBtn,
 }: FormFooterProps) {
+  const router = useRouter();
+
+    const handleAlt = () => {
+        if (handleAltBtn) {
+        handleAltBtn();
+        } else {
+          router.back()
+        }
+    };
   return (
     <div
       className={cn(
@@ -29,7 +39,7 @@ export default function FormFooter({
       <Button
         variant="outline"
         className="w-full @xl:w-auto"
-        onClick={handleAltBtn}
+        onClick={handleAlt}
       >
         {altBtnText}
       </Button>

@@ -15,6 +15,7 @@ import HandWaveIcon from "@core/components/icons/hand-wave";
 import {useTranslations} from "next-intl";
 import {Organization} from "@core/types/organization";
 import {LoadingSpinner} from "@/layouts/loading-spinner";
+import { useRouter } from 'next/navigation'
 
 export default function SelfPage() {
 
@@ -50,13 +51,14 @@ const Organizations = () => {
     const {data: organizations, isLoading} = useGetOrganizationsQuery({});
     const t = useTranslations()
     const [connectOrganization, {isLoading: isConnectionLoading}] = useConnectOrganizationMutation()
+    const router = useRouter();
 
     const connectToOrganization = async (organization: Organization) => {
         try {
             const response = await connectOrganization({organizationId: `${organization.id}`}).unwrap();
             const {token} = response
             setCookie(organizationCookiesKey, JSON.stringify({...organization, token: token}));
-            window.location.replace(routes.organization.dashboard);
+            router.push(routes.organizations.dashboard);
         } catch (e) {
             console.error("An error occurred while connecting to the project:", e);
             toast.error("An error occurred while connecting to the project");

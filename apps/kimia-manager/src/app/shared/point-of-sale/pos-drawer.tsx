@@ -4,7 +4,7 @@ import {useState} from 'react';
 import dynamic from 'next/dynamic';
 import FloatingCartButton from '@/app/shared/floating-cart-button';
 import POSDrawerView from '@/app/shared/point-of-sale/pos-drawer-view';
-import {useCart} from "@/hooks/use-cart";
+import { useCart } from '@/store/quick-cart/cart.context'
 
 const Drawer = dynamic(() => import('rizzui').then((module) => module.Drawer), {
   ssr: false,

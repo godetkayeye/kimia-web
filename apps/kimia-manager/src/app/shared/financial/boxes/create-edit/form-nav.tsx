@@ -1,29 +1,37 @@
 import {Link} from 'react-scroll';
-import cn from '@core/utils/class-names.ts';
-import SimpleBar from '@core/ui/simplebar.tsx';
+import cn from '@core/utils/class-names';
+import SimpleBar from '@core/ui/simplebar';
+import { useTranslations } from 'next-intl'
 
-export const FormParts = {
+export const formParts = {
     GeneralInfo: 'GeneralInfo',
     Balance: 'Balance',
+    Configuration: 'Configuration',
 };
 
 export const menuItems = [
     {
-        label: 'Informations générales',
-        value: FormParts.GeneralInfo,
+        label: 'sections.generalInfo',
+        value: formParts.GeneralInfo,
     },
     {
-        label: 'Balance initiale',
-        value: FormParts.Balance,
+        label: 'sections.initialBalances',
+        value: formParts.Balance,
     },
+    {
+        label: "sections.configurations",
+        value: formParts.Configuration,
+    }
 ];
 
 
 interface FormNavProps {
-    className?: string;
+  className?: string;
+  id?: string;
 }
 
-export default function FormNav({className}: FormNavProps) {
+export default function FormNav({className, id}: FormNavProps) {
+    const t = useTranslations('box');
     return (
         <div
             className={cn(
@@ -33,7 +41,7 @@ export default function FormNav({className}: FormNavProps) {
         >
             <SimpleBar>
                 <div className="inline-grid grid-flow-col gap-5 md:gap-7 lg:gap-10">
-                    {menuItems.map((tab, idx) => (
+                    {menuItems.map((tab, idx) => id == null && (
                         <Link
                             key={tab.value}
                             to={tab.value}
@@ -45,7 +53,7 @@ export default function FormNav({className}: FormNavProps) {
                             className="relative cursor-pointer whitespace-nowrap py-4 hover:text-gray-1000"
                             activeClass="active before:absolute before:bottom-0 before:left-0 before:z-[1] before:h-0.5 before:w-full before:bg-gray-1000 font-semibold text-gray-1000"
                         >
-                            {tab.label}
+                            {t(tab.label)}
                         </Link>
                     ))}
                 </div>

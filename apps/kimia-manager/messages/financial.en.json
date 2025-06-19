@@ -1,0 +1,24 @@
+{
+  "operations": {
+    "title": "Cash Operations",
+    "new": "New operation",
+    "export": {
+      "filename": "cash_operations",
+      "headers": {
+        "id": "ID",
+        "reference": "Reference",
+        "box": "Cash Box",
+        "type": "Type",
+        "amount": "Amount",
+        "date": "Date",
+        "operator": "Operator",
+        "description": "Description"
+      }
+    },
+    "breadcrumb": {
+      "dashboard": "Dashboard",
+      "financial": "Financial",
+      "operations": "Cash Operations"
+    }
+  }
+}

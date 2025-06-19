@@ -9,7 +9,7 @@ import {useMemo} from "react";
 import {PiMinus, PiPlus} from "react-icons/pi";
 import {useSelector} from "react-redux";
 import {Title} from "rizzui";
-import {useAmountResolver} from "@core/hooks/use-amount-resolver.ts";
+import {useAmountResolver} from "@/hooks/use-amount-resolver.ts";
 
 export default function PosOrderGroupedProducts(
     {

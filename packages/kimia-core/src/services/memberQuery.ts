@@ -21,7 +21,7 @@ export const memberQuery = createApi({
             },
             providesTags: ['Members']
         }),
-        getMember: builder.query<Member, string>({
+        getMember: builder.query<Member, string | null>({
             query: (id) => `/members/${id}`,
             providesTags: ['Member'],
         }),
@@ -30,15 +30,11 @@ export const memberQuery = createApi({
             providesTags: ['Member'],
         }),
         createMember: builder.mutation({
-            query: (formData) => ({
+            query: (data) => ({
                 url: '/members',
                 method: 'POST',
-                body: formData,
-                headers: {
-                    'x-is-formdata': '1',
-                    'Content-Type': 'multipart/form-data'
-                },
-                formData: true,
+                body: data,
+                formData: data instanceof FormData,
             }),
             invalidatesTags: ['Members']
         }),

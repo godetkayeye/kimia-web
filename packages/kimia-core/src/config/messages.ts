@@ -14,6 +14,7 @@ export const messages = {
   phoneNumberIsRequired: "form-phone-number-is-required",
   customerNameIsRequired: "form-customer-number-is-required",
   lastNameRequired: "form-last-name-is-required",
+  numberIsRequired: "form-number-is-required",
   streetIsRequired: "form-street-address-is-required",
   emailIsRequired: "form-email-address-required",
   invalidEmail: "form-invalid-email-address",

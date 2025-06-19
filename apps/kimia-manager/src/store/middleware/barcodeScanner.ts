@@ -1,57 +1,45 @@
-import {BrowserMultiFormatReader, IScannerControls} from '@zxing/browser';
-import { addItemByScan } from '../cart.ts';
+import { BARCODE_SCANNED, BARCODE_SCANNING } from 'react-usb-barcode-scanner'
+import { addItemByScan } from '@/store/cart'
 
-let reader: BrowserMultiFormatReader | null = null;
-let activeStream: IScannerControls = null;
-
-export const barcodeScannerMiddleware = (store: any) => (next: any) => async (action: any) => {
-    if (action.type === 'START_SCANNING') {
-        try {
-            reader = new BrowserMultiFormatReader();
-            const videoInputDevices = await BrowserMultiFormatReader.listVideoInputDevices();
-            const selectedDeviceId = videoInputDevices[0]?.deviceId;
-            
-            const stream = await reader.decodeFromVideoDevice(
-                selectedDeviceId, 
-                'video-preview', 
-                (result, err) => {
-                    if (result) {
-                        const shortcode = result.getText();
-                        const state = store.getState();
-                        const articles = state.articlesQuery.queries['getArticles(undefined)']?.data;
-                        store.dispatch(addItemByScan({articles, shortcode}));
-                    }
-                    if (err) {
-                        console.error('Scanning error:', err);
-                    }
+export const barcodeScannerMiddleware = (store: any) => (next: any) => (action: any) => {
+    if (action.type === BARCODE_SCANNED) {
+        const state = store.getState()
+        
+        // Récupérer les articles depuis le state RTK Query
+        // Trouver la clé de requête la plus récente pour getArticleDepartments
+        const articlesQueryCache = state.articleDepartmentQuery?.queries || {}
+        const queryKeys = Object.keys(articlesQueryCache)
+        
+        // Chercher la requête getArticleDepartments la plus récente avec des données
+        let articles = []
+        for (const key of queryKeys) {
+            if (key.startsWith('getArticleDepartments')) {
+                const queryData = articlesQueryCache[key]?.data
+                if (queryData && Array.isArray(queryData)) {
+                    articles = queryData
+                    break
                 }
-            );
-            
-            activeStream = stream;
-        } catch (error) {
-            console.error('Failed to start scanner:', error);
+            }
         }
-    }
-    
-    if (action.type === 'STOP_SCANNING') {
-        try {
-            if (activeStream) {
-                activeStream.stop(); // Utilise la méthode stop() de IScannerControls
-                activeStream = null;
+        
+        // Si aucune donnée n'est trouvée, essayer de récupérer depuis le cache
+        if (articles.length === 0) {
+            const cachedData = state.articleDepartmentQuery?.provided?.['ArticleDepartment']
+            if (cachedData && Array.isArray(cachedData)) {
+                articles = cachedData
             }
-            
-            if (reader) {
-                reader = null;
-            }
-            
-            const videoElement = document.getElementById('video-preview') as HTMLVideoElement;
-            if (videoElement) {
-                videoElement.srcObject = null;
-            }
-        } catch (error) {
-            console.error('Failed to stop scanner:', error);
         }
+
+        const barcode = action.payload.data
+        const cartId = state.cart?.activeCartId
+        const departmentId = state.cart?.activeDepartmentId
+
+        // @ts-ignore
+        store.dispatch(addItemByScan({ barcode, articles, cartId, departmentId }))
     }
-    
-    return next(action);
-};
+
+    if (action.type === BARCODE_SCANNING)
+        console.log('Scanning')
+
+    return next(action)
+}

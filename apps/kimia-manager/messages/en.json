@@ -139,6 +139,39 @@
       "description": "Vous pouvez sélectionner un ou plusieurs modules"
     }
   },
+  "pos": {
+    "title": "Point of Sale",
+    "search": "Search for a product...",
+    "empty": "No products found",
+    "load_more": "Load more products",
+    "select": "Select product",
+    "order": {
+      "select": "Select",
+      "start": "Start Ordering",
+      "empty": "Your cart is empty",
+      "clear": "Clear Cart",
+      "custom": "Custom Order",
+      "order_cash": "Order by Cash",
+      "order_card": "Order by Card",
+      "order_by": "Order by {name}",
+      "btn_buy": "Buy",
+      "btn_memo": "Memo",
+      "tax": "Tax",
+      "subtotal": "Subtotal",
+      "total": "Total",
+      "total_with_currency": "Total {currency}",
+      "message": {
+        "success": "Order placed successfully"
+      },
+      "buy_modal": {
+        "title": "Buy Product"
+      }
+    },
+    "discount": "Discount",
+    "category": {
+      "all": "All Categories"
+    }
+  },
   "common": {
     "text-home": "Home",
     "text-pages": "Pages",
@@ -1367,7 +1400,6 @@
     "form-variant-name": "Variant Name",
     "form-variant-value": "Variant Value",
     "form-variant-description": "Add your product variants here",
-    "form-variant-value-placeholder": "150.00",
     "form-tag": "Tag",
     "form-enter-a": "Enter a",
     "form-category": "Category",
@@ -1665,157 +1697,19 @@
     "auth-one-time-password": "We have sent you One Time Password to your email.",
     "auth-one-time-password-to-your-email": "We have sent you One Time Password to your email. Please enter your OTP"
   },
-  "financial": {
-    "operations": {
-      "title": "Cash Operations",
-      "new": "New operation",
-      "export": {
-        "filename": "cash_operations",
-        "headers": {
-          "id": "ID",
-          "reference": "Reference",
-          "box": "Cash Box",
-          "type": "Type",
-          "amount": "Amount",
-          "date": "Date",
-          "operator": "Operator",
-          "description": "Description"
-        }
-      },
-      "breadcrumb": {
-        "dashboard": "Dashboard",
-        "financial": "Financial",
-        "operations": "Cash Operations"
-      }
-    }
-  },
-  "member": {
-    "permissions": {
-      "title": "Permissions",
-      "description": "Manage permissions granted to this member",
-      "edit_only_message": "Permissions can be configured after member creation",
-      "available": "Available permissions",
-      "selected": "Granted permissions",
-      "search_placeholder": "Search for a permission...",
-      "no_permissions": "No permissions available",
-      "no_selected_permissions": "No permissions selected",
-      "no_search_results": "No results found",
-      "select_all": "Select all",
-      "unselect_all": "Unselect all",
-      "loading": "Loading permissions...",
-      "permission": "permission",
-      "permissions": "permissions"
-    }
-  },
-  "department_types": {
-    "STANDARD": "Standard Department",
-    "WAREHOUSE": "Warehouse",
-    "SALES": "Sales",
-    "ADMIN": "Administration",
-    "ACCOUNTING": "Accounting",
-    "HR": "Human Resources",
-    "IT": "Information Technology",
-    "LOGISTICS": "Logistics",
-    "PRODUCTION": "Production",
-    "QUALITY": "Quality",
-    "RD": "Research and Development",
-    "MARKETING": "Marketing",
-    "CUSTOMER_SERVICE": "Customer Service"
-  },
-  "article": {
-    "unit": {
-      "ARTICLE": "Article",
-      "PIECE": "Piece",
-      "LITER": "Liter",
-      "METER": "Meter",
-      "KILOGRAM": "Kilogram",
-      "GRAM": "Gram",
-      "HOUR": "Hour",
-      "DAY": "Day",
-      "MONTH": "Month",
-      "YEAR": "Year"
-    },
-    "type": {
-      "PHYSICAL": "Physical",
-      "SERVICE": "Service",
-      "SUBSCRIPTION": "Subscription"
-    },
-    "status": {
-      "ACTIVE": "Active",
-      "INACTIVE": "Inactive",
-      "DISCONTINUED": "Discontinued",
-      "OUT_OF_STOCK": "Out of Stock"
-    },
-    "variant": {
-      "COLOR": "Color",
-      "SIZE": "Size",
-      "STYLE": "Style",
-      "MATERIAL": "Material",
-      "OTHER": "Other"
-    }
-  },
-  "in_generator": {
-    "functions": {
-      "upper": "Convert to uppercase",
-      "lower": "Convert to lowercase",
-      "title": "Capitalize first letter of each word",
-      "camel": "Convert to camelCase",
-      "snake": "Convert to snake_case",
-      "slug": "Convert to slug-case",
-      "trim": "Remove spaces at the beginning and end of string",
-      "substr": "Extract a substring (params: start, length)",
-      "pad": "Pad a string with a character (params: length, character)",
-      "date": "Format a date (param: format)",
-      "increment": "Increment a value (params: initial value, step)",
-      "increment_for": "Increment a value for an entity (params: entity, property)",
-      "counter": "Generate a counter with padding (params: prefix, length)",
-      "random": "Generate a random value (params: type, min/max or length)",
-      "uuid": "Generate a UUID",
-      "barcode": "Generate a barcode (params: type, padding)",
-      "hash": "Generate a hash (params: algorithm, length)",
-      "mask": "Mask part of a string (params: character, start, end)",
-      "currency": "Format an amount in currency (params: currency, decimals)",
-      "concat": "Concatenate multiple values (params: values to concatenate)"
-    },
-    "constants": {
-      "url_card": "Absolute URL to the cards page",
-      "url_card_public": "Absolute URL to the public cards page",
-      "year": "Current year (ex: 2023)",
-      "month": "Current month (ex: 01)",
-      "day": "Current day (ex: 15)",
-      "date": "Current date in Y-m-d format",
-      "time": "Current time in H:i:s format",
-      "datetime": "Current date and time in Y-m-d H:i:s format",
-      "timestamp": "Current Unix timestamp",
-      "quarter": "Current quarter (1-4)",
-      "week": "Current week number (01-53)",
-      "month_name": "Current month name",
-      "day_name": "Current day name",
-      "random": "Random number between 10000 and 99999",
-      "app_name": "Application name (Kimia Manager)",
-      "version": "Application version (v2.0)",
-      "currency": "Default currency (USD)",
-      "domain": "Current domain name",
-      "environment": "Execution environment (prod, dev, etc.)"
-    },
-    "date_formats": {
-      "short": "Short format (ex: 01/15/2023)",
-      "long": "Long format (ex: January 15, 2023)",
-      "time": "Time format (ex: 12:30:45)",
-      "full": "Full format (ex: 01/15/2023 12:30:45)",
-      "sql": "SQL format (ex: 2023-01-15 12:30:45)",
-      "iso": "ISO 8601 format (ex: 2023-01-15T12:30:45+00:00)"
-    },
-    "barcode_types": {
-      "ean13": "EAN-13 (13 digits)",
-      "ean8": "EAN-8 (8 digits)",
-      "code128": "Code 128 (alphanumeric characters)",
-      "code39": "Code 39 (alphanumeric characters)",
-      "upca": "UPC-A (12 digits)",
-      "upce": "UPC-E (8 digits)"
-    }
+  "attendance": {
+    "summary": "Attendance Summary",
+    "today": "Today's Attendance",
+    "total_days": "Total Days",
+    "present_days": "Present Days",
+    "late_days": "Late Days",
+    "absent_days": "Absent Days",
+    "average_hours": "Average Hours per Day",
+    "calendar": "Attendance Calendar",
+    "no_data": "No attendance data for this date"
   }
 }
+
 
 
 

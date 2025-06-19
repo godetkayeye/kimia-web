@@ -76,6 +76,7 @@ export const messages = {
   currencyIsRequired: "form-currency-required",
   amountMustBePositive: "form-amount-must-be-positive",
   atLeastOneCurrency: "form-at-least-one-currency-required",
+  counterMustBePositive: "form-counter-must-be-positive",
   maxLength: (limit: number) => `form-max-length-${limit}-characters`,
 
   // Messages génériques qui peuvent être réutilisés

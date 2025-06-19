@@ -8,9 +8,9 @@ import Link from 'next/link';
 import { routes } from '@core/config/routes';
 import { generateSlug } from '@core/utils/generate-slug';
 import SimpleBar from '@core/ui/simplebar';
-import { useAmountResolver } from "@core/hooks/use-amount-resolver";
+import { useAmountResolver } from "@/hooks/use-amount-resolver";
 import {ArticleDepartment} from "@core/types/article-department";
-import {useCart} from "@/hooks/use-cart";
+import { useCart } from '@/store/quick-cart/cart.context'
 import {undefined} from "zod";
 import {Attachment} from "@core/types";
 

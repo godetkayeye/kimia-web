@@ -1,36 +1,35 @@
-import { createSlice, PayloadAction } from '@reduxjs/toolkit';
-import { ArticleDepartment } from '@core/types/article-department';
-import { ArticleCombination } from '@core/types/article';
-import { Currency, initalCurrency } from '@core/types/currency';
+import { createSlice, PayloadAction } from '@reduxjs/toolkit'
+import { ArticleDepartment } from '@core/types/article-department'
+import { Currency } from '@core/types/currency'
+import { LOCALE_DEFAULT } from '@/config/constants'
 import {
-  addItemWithQuantity as addItemWithQuantityUtil,
-  removeItemOrQuantity as removeItemOrQuantityUtil,
-  removeItem as removeItemUtil,
-  calculateUniqueItems,
-  calculateTotalItems,
-  calculateTotal,
-  addItemByScan as addItemByScanUtil,
-  addCombination as addCombinationUtil,
-  removeCombination as removeCombinationUtil,
-  calculateCombinationsTotal,
-} from '@core/utils/cart-utils';
-import { LOCALE_DEFAULT } from "@core/config/constants";
+  addItemWithQuantity,
+  updateCartState,
+  removeItemOrQuantityUtils,
+  removeItemUtils,
+  CartData
+} from './cart.utils'
 
-export interface CartState {
-  items: ArticleDepartment[];
-  combinations: ArticleCombination[];
-  isEmpty: boolean;
-  totalItems: number;
-  totalUniqueItems: number;
-  total: number;
-  subTotal: number;
-  tax: number;
-  currency: Currency;
-  language: string;
-  meta?: Record<string, unknown>;
+// Devise par défaut
+const initialCurrency: Currency = {
+  id: 'USD',
+  code: 'USD',
+  symbol: '$',
+  name: 'Dollar',
+  isActive: true,
 }
 
-export const initialState: CartState = {
+export interface CartState {
+  carts: Record<string, CartData>;
+  departments: Record<string, CartData>;
+  activeCartId: string;
+  activeDepartmentId?: string;
+  currency: Currency;
+  language: string;
+}
+
+// Panier par défaut
+const defaultCartData: CartData = {
   items: [],
   combinations: [],
   isEmpty: true,
@@ -39,140 +38,399 @@ export const initialState: CartState = {
   total: 0,
   subTotal: 0,
   tax: 0,
-  currency: initalCurrency,
-  language: LOCALE_DEFAULT,
-  meta: {},
-};
+  meta: {}
+}
 
-const updateCartState = (state: CartState, items: ArticleDepartment[], combinations: ArticleCombination[] = []) => {
-  state.items = items;
-  state.combinations = combinations;
-  state.isEmpty = items.length === 0 && combinations.length === 0;
-  state.totalItems = calculateTotalItems(items) + combinations.length;
-  state.totalUniqueItems = calculateUniqueItems(items) + combinations.length;
-  
-  // Calculer le total des articles individuels
-  const itemsTotal = calculateTotal(items);
-  
-  // Calculer le total des combinaisons
-  const combinationsTotal = calculateCombinationsTotal(combinations);
-  
-  // Total global
-  state.total = itemsTotal + combinationsTotal;
-  state.subTotal = state.total; // Peut être modifié si besoin de calculs différents
-};
+export const initialState: CartState = {
+  carts: { 'default': { ...defaultCartData } },
+  departments: {},
+  activeCartId: 'default',
+  currency: initialCurrency,
+  language: LOCALE_DEFAULT
+}
 
 const cartSlice = createSlice({
   name: 'cart',
   initialState,
   reducers: {
-    addItemsWithQuantity: (state, action: PayloadAction<ArticleDepartment[]>) => {
-      const items = [...state.items, ...action.payload];
-      updateCartState(state, items, state.combinations);
+    // Créer un nouveau panier
+    createCart: (state, action: PayloadAction<{ cartId: string }>) => {
+      if (!state.carts[action.payload.cartId]) {
+        state.carts[action.payload.cartId] = { ...defaultCartData }
+      }
     },
-    
-    addItemWithQuantity: (state, action: PayloadAction<{ item: ArticleDepartment; quantity: number }>) => {
-      const items = addItemWithQuantityUtil(
-        state.items,
-        action.payload.item,
+
+    // Créer un nouveau département
+    createDepartment: (state, action: PayloadAction<{ departmentId: string }>) => {
+      if (!state.departments[action.payload.departmentId]) {
+        state.departments[action.payload.departmentId] = { ...defaultCartData }
+      }
+    },
+
+    // Définir le panier actif
+    setActiveCart: (state, action: PayloadAction<{ cartId: string | null }>) => {
+      // Si cartId est null, revenir au panier par défaut
+      if (action.payload.cartId === null) {
+        state.activeCartId = 'default'
+        state.activeDepartmentId = undefined // Désactiver le département actif
+
+        // S'assurer que le panier par défaut existe
+        if (!state.carts['default']) {
+          state.carts['default'] = { ...defaultCartData }
+        }
+
+        return
+      }
+
+      // Créer le panier s'il n'existe pas
+      if (!state.carts[action.payload.cartId]) {
+        state.carts[action.payload.cartId] = { ...defaultCartData }
+      }
+
+      // Définir le panier actif et désactiver le département actif
+      state.activeCartId = action.payload.cartId
+      state.activeDepartmentId = undefined
+    },
+
+    // Définir le département actif
+    setActiveDepartment: (state, action: PayloadAction<{ departmentId: string | null }>) => {
+      // Si departmentId est null, désactiver le département actif
+      if (action.payload.departmentId === null) {
+        state.activeDepartmentId = undefined
+        return
+      }
+
+      // Créer le département s'il n'existe pas
+      if (!state.departments[action.payload.departmentId]) {
+        state.departments[action.payload.departmentId] = { ...defaultCartData }
+      }
+
+      // Définir le département actif (prioritaire sur le panier)
+      state.activeDepartmentId = action.payload.departmentId
+    },
+
+    // Supprimer un panier
+    removeCart: (state, action: PayloadAction<{ cartId: string }>) => {
+      if (state.carts[action.payload.cartId]) {
+        delete state.carts[action.payload.cartId]
+
+        // Si on supprime le panier actif, on revient au panier par défaut
+        if (state.activeCartId === action.payload.cartId) {
+          state.activeCartId = 'default'
+          // Créer le panier par défaut s'il n'existe pas
+          if (!state.carts['default']) {
+            state.carts['default'] = { ...defaultCartData }
+          }
+        }
+      }
+    },
+
+    // Supprimer un département
+    removeDepartment: (state, action: PayloadAction<{ departmentId: string }>) => {
+      if (state.departments[action.payload.departmentId]) {
+        delete state.departments[action.payload.departmentId]
+
+        // Si on supprime le département actif, on désactive
+        if (state.activeDepartmentId === action.payload.departmentId) {
+          state.activeDepartmentId = undefined
+        }
+      }
+    },
+
+    // Ajouter des articles au panier
+    addItemsToCart: (state, action: PayloadAction<{ items: ArticleDepartment[], cartId?: string }>) => {
+      const cartId = action.payload.cartId || state.activeCartId
+
+      if (!state.carts[cartId]) {
+        state.carts[cartId] = { ...defaultCartData }
+      }
+
+      const cart = state.carts[cartId]
+
+      // Ajouter l'ID du panier à chaque article pour le suivi
+      const itemsWithCartId = action.payload.items.map(item => ({
+        ...item,
+        cartId
+      }))
+
+      const items = [...cart.items, ...itemsWithCartId]
+      updateCartState(cart, items, cart.combinations)
+    },
+
+    // Ajouter des articles au département
+    addItemsToDepartment: (state, action: PayloadAction<{ items: ArticleDepartment[], departmentId?: string }>) => {
+      const departmentId = action.payload.departmentId || state.activeDepartmentId
+
+      // Si aucun département n'est actif ou spécifié, ne rien faire
+      if (!departmentId) return
+
+      if (!state.departments[departmentId]) {
+        state.departments[departmentId] = { ...defaultCartData }
+      }
+
+      const department = state.departments[departmentId]
+
+      // Ajouter l'ID du département à chaque article pour le suivi
+      const itemsWithDepartmentId = action.payload.items.map(item => ({
+        ...item,
+        departmentId
+      }))
+
+      const items = [...department.items, ...itemsWithDepartmentId]
+      updateCartState(department, items, department.combinations)
+    },
+
+    // Ajouter un article au panier
+    addItemToCart: (state, action: PayloadAction<{
+      item: ArticleDepartment;
+      quantity: number;
+      cartId?: string
+    }>) => {
+      const cartId = action.payload.cartId || state.activeCartId
+
+      if (!state.carts[cartId]) {
+        state.carts[cartId] = { ...defaultCartData }
+      }
+
+      const cart = state.carts[cartId]
+
+      // Ajouter l'ID du panier à l'article pour le suivi
+      const itemWithCartId = {
+        ...action.payload.item,
+        cartId
+      }
+
+      const items = addItemWithQuantity(
+        cart.items,
+        itemWithCartId,
         action.payload.quantity
-      );
-      updateCartState(state, items, state.combinations);
+      )
+
+      updateCartState(cart, items, cart.combinations)
     },
 
-    addItemByScan: (state, action: PayloadAction<{ shortcode?: string; articles: ArticleDepartment[] }>) => {
-      const items = addItemByScanUtil(
-        action.payload.articles,
-        state.items,
-        action.payload.shortcode
-      );
-      updateCartState(state, items, state.combinations);
+    // Ajouter un article au département
+    addItemToDepartment: (state, action: PayloadAction<{
+      item: ArticleDepartment;
+      quantity: number;
+      departmentId?: string
+    }>) => {
+      const departmentId = action.payload.departmentId || state.activeDepartmentId
+
+      // Si aucun département n'est actif ou spécifié, ne rien faire
+      if (!departmentId) return
+
+      if (!state.departments[departmentId]) {
+        state.departments[departmentId] = { ...defaultCartData }
+      }
+
+      const department = state.departments[departmentId]
+
+      // Ajouter l'ID du département à l'article pour le suivi
+      const itemWithDepartmentId = {
+        ...action.payload.item,
+        departmentId
+      }
+
+      const items = addItemWithQuantity(
+        department.items,
+        itemWithDepartmentId,
+        action.payload.quantity
+      )
+
+      updateCartState(department, items, department.combinations)
     },
 
-    removeItemOrQuantity: (state, action: PayloadAction<{ id: number | string; quantity?: number }>) => {
-      const items = removeItemOrQuantityUtil(
-        state.items,
-        action.payload.id,
-        action.payload.quantity ?? 1
-      );
-      updateCartState(state, items, state.combinations);
+    // Supprimer un article ou réduire sa quantité
+    removeItemOrQuantity: (state, action: PayloadAction<{
+      id: string | number;
+      quantity?: number;
+      cartId?: string;
+      departmentId?: string
+    }>) => {
+      const { id, quantity, cartId, departmentId } = action.payload
+
+      // Déterminer si on cible un département ou un panier
+      if (departmentId) {
+        // Cibler un département
+        if (!state.departments[departmentId]) return
+
+        const department = state.departments[departmentId]
+        const items = removeItemOrQuantityUtils(department.items, id, quantity || 1)
+        updateCartState(department, items, department.combinations)
+      } else {
+        // Cibler un panier
+        const targetCartId = cartId || state.activeCartId
+        if (!state.carts[targetCartId]) return
+
+        const cart = state.carts[targetCartId]
+        const items = removeItemOrQuantityUtils(cart.items, id, quantity || 1)
+        updateCartState(cart, items, cart.combinations)
+      }
     },
 
-    removeItem: (state, action: PayloadAction<string | number>) => {
-      const items = removeItemUtil(state.items, action.payload);
-      updateCartState(state, items, state.combinations);
+    // Supprimer complètement un article
+    removeItem: (state, action: PayloadAction<{
+      id: string | number;
+      cartId?: string;
+      departmentId?: string
+    }>) => {
+      const { id, cartId, departmentId } = action.payload
+
+      // Déterminer si on cible un département ou un panier
+      if (departmentId) {
+        // Cibler un département
+        if (!state.departments[departmentId]) return
+
+        const department = state.departments[departmentId]
+        const items = removeItemUtils(department.items, id)
+        updateCartState(department, items, department.combinations)
+      } else {
+        // Cibler un panier
+        const targetCartId = cartId || state.activeCartId
+        if (!state.carts[targetCartId]) return
+
+        const cart = state.carts[targetCartId]
+        const items = removeItemUtils(cart.items, id)
+        updateCartState(cart, items, cart.combinations)
+      }
     },
 
-    addCombination: (state, action: PayloadAction<ArticleCombination>) => {
-      const combinations = addCombinationUtil(
-        state.combinations,
-        action.payload
-      );
-      updateCartState(state, state.items, combinations);
-    },
-
-    removeCombination: (state, action: PayloadAction<string | number>) => {
-      const combinations = removeCombinationUtil(
-        state.combinations,
-        action.payload
-      );
-      updateCartState(state, state.items, combinations);
-    },
-
-    updateCartCurrency: (state, action: PayloadAction<Currency>) => {
-      state.currency = action.payload;
-      // Recalculer les totaux avec le nouveau taux de change
-      updateCartState(state, state.items, state.combinations);
-    },
-
+    // Mettre à jour la langue du panier
     updateCartLanguage: (state, action: PayloadAction<string>) => {
-      state.language = action.payload;
+      state.language = action.payload
     },
 
-    updateCartMeta: (state, action: PayloadAction<Record<string, unknown>>) => {
-      state.meta = { ...state.meta, ...action.payload };
+    // Réinitialiser un panier ou un département
+    resetCart: (state, action: PayloadAction<{ cartId?: string; departmentId?: string }>) => {
+      const { cartId, departmentId } = action.payload
+
+      // Déterminer si on cible un département ou un panier
+      if (departmentId) {
+        // Cibler un département
+        if (!state.departments[departmentId]) return
+
+        state.departments[departmentId] = { ...defaultCartData }
+      } else if (cartId) {
+        // Cibler un panier
+        if (!state.carts[cartId]) return
+
+        state.carts[cartId] = { ...defaultCartData }
+      } else if (state.activeDepartmentId) {
+        // Réinitialiser le département actif si aucun ID n'est spécifié
+        state.departments[state.activeDepartmentId] = { ...defaultCartData }
+      } else if (state.activeCartId) {
+        // Réinitialiser le panier actif si aucun ID n'est spécifié
+        state.carts[state.activeCartId] = { ...defaultCartData }
+      }
     },
 
-    selectTable: (state, action: PayloadAction<string | undefined>) => {
-      state.meta = { 
-        ...state.meta, 
-        table: action.payload 
+    // Réinitialiser tous les paniers et départements
+    resetAllCarts: (state) => {
+      state.carts = { 'default': { ...defaultCartData } }
+      state.departments = {}
+      state.activeCartId = 'default'
+      state.activeDepartmentId = undefined
+    },
+
+    // Ajouter un article par scan de code-barres
+    addItemByScan: (state, action: PayloadAction<{
+      barcode: string;
+      articles: ArticleDepartment[];
+      cartId?: string;
+      departmentId?: string;
+    }>) => {
+      const { barcode, articles, cartId, departmentId } = action.payload;
+
+      // Fonction de normalisation
+      const normalize = (value: any) => {
+        if (value === null || value === undefined) return '';
+        return String(value).trim().replace(/\s+/g, '');
       };
-    },
+      
+      // Rechercher l'article correspondant au code-barres
+      const article = articles.find(a => normalize(barcode) === normalize(a?.barcode));
 
-    loadSavedCart: (state, action: PayloadAction<{ items: ArticleDepartment[], combinations: ArticleCombination[] }>) => {
-      updateCartState(state, action.payload.items, action.payload.combinations);
-    },
+      if (!article) {
+        console.warn('Article not found with barcode:', barcode);
+        return;
+      }
+      
+      // Ajouter un ID unique à l'article pour éviter les problèmes de clés React
+      const articleWithUniqueId = {
+        ...article,
+        uniqueId: `${article.id}_${Date.now()}`
+      };
+      
+      // Déterminer si on cible un département ou un panier
+      if (departmentId) {
+        // Cibler un département
+        if (!state.departments[departmentId]) {
+          state.departments[departmentId] = { ...defaultCartData };
+        }
+        
+        const department = state.departments[departmentId];
+        
+        // Ajouter l'ID du département à l'article pour le suivi
+        const itemWithDepartmentId = {
+          ...articleWithUniqueId,
+          departmentId
+        };
+        
+        const items = addItemWithQuantity(
+          department.items,
+          itemWithDepartmentId,
+          1
+        );
+        
+        updateCartState(department, items, department.combinations);
+      } else {
+        // Cibler un panier
+        const targetCartId = cartId || state.activeCartId;
+        
+        if (!state.carts[targetCartId]) {
+          state.carts[targetCartId] = { ...defaultCartData };
+        }
+        
+        const cart = state.carts[targetCartId];
+        
+        // Ajouter l'ID du panier à l'article pour le suivi
+        const itemWithCartId = {
+          ...articleWithUniqueId,
+          cartId: targetCartId
+        };
+        
+        const items = addItemWithQuantity(
+          cart.items,
+          itemWithCartId,
+          1
+        );
+        
+        updateCartState(cart, items, cart.combinations);
+      }
+    }
+  }
+})
 
-    resetCart: () => initialState,
-  },
-});
-
-// Selectors
-export const selectCart = (state: { cart: CartState }) => state.cart;
-export const selectCartItems = (state: { cart: CartState }) => state.cart?.items || [];
-export const selectCartCombinations = (state: { cart: CartState }) => state.cart?.combinations || [];
-export const selectCartTotal = (state: { cart: CartState }) => state.cart?.total || 0;
-export const selectCartSubTotal = (state: { cart: CartState }) => state.cart?.subTotal || 0;
-export const selectCartItemsCount = (state: { cart: CartState }) => state.cart?.totalItems || 0;
-export const selectIsCartEmpty = (state: { cart: CartState }) => !state.cart || state.cart.isEmpty;
-export const selectCartCurrency = (state: { cart: CartState }) => state.cart?.currency || initalCurrency;
-export const selectCartTable = (state: { cart: CartState }) => state.cart?.meta?.table as string | undefined;
-
+// Exporter les actions
 export const {
-  addItemsWithQuantity,
-  addItemWithQuantity,
+  createCart,
+  createDepartment,
+  setActiveCart,
+  setActiveDepartment,
+  removeCart,
+  removeDepartment,
+  addItemsToCart,
+  addItemsToDepartment,
+  addItemToCart,
+  addItemToDepartment,
   addItemByScan,
   removeItemOrQuantity,
   removeItem,
-  addCombination,
-  removeCombination,
-  updateCartCurrency,
   updateCartLanguage,
-  updateCartMeta,
-  selectTable,
-  loadSavedCart,
   resetCart,
-} = cartSlice.actions;
+  resetAllCarts
+} = cartSlice.actions
 
-export default cartSlice.reducer;
+// Exporter le reducer
+export default cartSlice.reducer

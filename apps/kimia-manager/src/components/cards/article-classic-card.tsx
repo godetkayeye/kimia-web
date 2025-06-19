@@ -3,10 +3,10 @@
 import { Title, Text, Button } from 'rizzui';
 import { PiMinus, PiPlus } from 'react-icons/pi';
 import Image from 'next/image';
-import { useAmountResolver } from "@core/hooks/use-amount-resolver";
+import { useAmountResolver } from "@/hooks/use-amount-resolver";
 import {ArticleDepartment} from "@core/types/article-department";
 import {useTranslations} from "next-intl";
-import {useCart} from "@/hooks/use-cart";
+import { useCart } from '@/store/quick-cart/cart.context'
 import cn from "@core/utils/class-names";
 
 interface ProductProps {

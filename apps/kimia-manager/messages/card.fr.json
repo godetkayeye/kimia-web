@@ -1,0 +1,87 @@
+{
+  "title": "Cartes",
+  "search": {
+    "placeholder": "Rechercher des cartes par nom, numéro ou type",
+    "no_results": "Aucune carte trouvée"
+  },
+  "actions": {
+    "create": "Ajouter une nouvelle carte",
+    "edit": "Modifier la carte",
+    "delete": "Supprimer la carte",
+    "view_details": "Voir les détails de la carte",
+    "activate": "Activer la carte",
+    "deactivate": "Désactiver la carte"
+  },
+  "type": {
+    "title": "Type de carte",
+    "physical": "Physique",
+    "virtual": "Virtuelle"
+  },
+  "status": {
+    "active": "Actif",
+    "inactive": "Inactif",
+    "pending": "En attente",
+    "expired": "Expiré",
+    "blocked": "Bloqué",
+    "lost": "Perdu",
+    "discontinued": "Abandonné",
+    "out_of_stock": "Rupture de stock"
+  },
+  "variant": {
+    "color": "Couleur",
+    "size": "Taille",
+    "style": "Style",
+    "material": "Matériau",
+    "other": "Autre"
+  },
+  "messages": {
+    "create": {
+      "success": "Carte créée avec succès",
+      "error": "Erreur lors de la création de la carte"
+    },
+    "update": {
+      "success": "Carte mise à jour avec succès",
+      "error": "Erreur lors de la mise à jour de la carte"
+    },
+    "delete": {
+      "success": "Carte supprimée avec succès",
+      "error": "Erreur lors de la suppression de la carte"
+    }
+  },
+  "errors": {
+    "not_found": "Carte non trouvée",
+    "invalid_data": "Données de la carte invalides",
+    "duplicate_number": "Le numéro de la carte existe déjà"
+  },
+  "form": {
+    "summary": {
+      "title": "Résumé de la carte",
+      "subtitle": "Veuillez remplir les informations de la carte",
+      "name": "Nom de la carte",
+      "name_placeholder": "Entrez le nom de la carte",
+      "number": "Numéro de la carte",
+      "number_placeholder": "Entrez le numéro de la carte",
+      "number_help": "Le numéro de la carte doit être unique et ne pas contenir d'espaces ou de caractères spéciaux",
+      "number_generate": "Générer un numéro de carte aléatoire",
+      "type": "Type de carte",
+      "type_placeholder": "Sélectionnez le type de carte",
+      "status": "Statut de la carte",
+      "status_placeholder": "Sélectionnez le statut de la carte",
+      "variant": "Variante de la carte",
+      "description": "Description de la carte",
+      "description_placeholder": "Entrez une description de la carte"
+    },
+    "design": {
+      "title": "Design de la carte",
+      "subtitle": "Veuillez sélectionner un design de carte",
+      "template": "Modèle de carte",
+      "template_placeholder": "Sélectionnez un modèle de carte",
+      "color_front_background": "Couleur de la carte",
+      "color_front_background_placeholder": "Sélectionnez une couleur de carte",
+      "color_back_background": "Couleur de fond du verso de la carte",
+      "color_back_background_placeholder": "Sélectionnez une couleur de fond pour le verso de la carte",
+      "front_file": "Fichier recto de la carte",
+      "back_file": "Fichier verso de la carte"
+    }
+  }
+}

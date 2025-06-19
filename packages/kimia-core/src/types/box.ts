@@ -1,9 +1,19 @@
 import { Currency } from './currency';
 import { Member } from './member';
 import { Organization } from './organization';
-import { BoxType, BoxOperationType } from '@/config/enums';
-import {Attachment} from "@/types";
-import {Client} from "@/types/client";
+import { Attachment } from '@core/types';
+import { Wallet } from '@core/types/wallet';
+
+export enum BoxType {
+    MOBILE = 'mobile',
+    BANK = 'bank',
+    CASHIER = 'cashier'
+}
+
+export enum BoxOperationType {
+    DEPOSIT = 'DEPOSIT',
+    WITHDRAWAL = 'WITHDRAWAL'
+}
 
 export interface Box {
     id: string;
@@ -11,7 +21,7 @@ export interface Box {
     description?: string;
     logo?: Attachment;
     type: BoxType;
-    balance: number;
+    wallets: Wallet[];
     isActive: boolean;
     isDeleted: boolean;
     deletedAt?: string;
@@ -22,8 +32,9 @@ export interface Box {
     updatedAt?: string;
     updatedBy?: Member;
     organization: Organization;
-    lastInvoiceRef?: string;
-    invoiceRefSyntax?: string;
+    refCounter?: number;
+    refSyntax?: string;
+    allowedCurrencies: Currency[];
 }
 
 export interface BoxOperation {

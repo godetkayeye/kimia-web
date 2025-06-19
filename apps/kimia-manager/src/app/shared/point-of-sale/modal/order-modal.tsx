@@ -10,7 +10,7 @@ import {
 } from "rizzui";
 import { useModal } from "@/app/shared/modal-views/use-modal";
 import { useTranslations } from "next-intl";
-import { useAmountResolver } from "@core/hooks/use-amount-resolver";
+import { useAmountResolver } from "@/hooks/use-amount-resolver";
 import type { Currency } from "@core/types/currency";
 import { useSelector } from "react-redux";
 import { useScrollableSlider } from "@core/hooks/use-scrollable-slider";
@@ -24,6 +24,7 @@ import MobileCashPaymentMethod from "../payment-methods/mobile-cash-payment-meth
 import CashInPaymentMethod from "../payment-methods/cashin-method";
 import {RootState} from "@/store";
 import cn from "@core/utils/class-names";
+import useOrganization from "@/hooks/use-organization";
 
 
 const METHOD_CASH = 'cash';
@@ -73,7 +74,7 @@ export default function OrderModalView({
   const t = useTranslations("");
   const [isLoading, setLoading] = useState(false);
   const { convertAmountCurrency } = useAmountResolver();
-  const currency: Currency = useSelector((state: RootState) => state.currenciesReducer.current);
+  const {currentCurrency} = useOrganization();
   const {
     sliderEl,
     sliderPrevBtn,
@@ -101,7 +102,7 @@ export default function OrderModalView({
           as="h3"
           className="text-sm"
         >
-          Total NET : <span className="text-2xl text-red">{convertAmountCurrency(total, currency.code)}</span>
+          Total NET : <span className="text-2xl text-red">{convertAmountCurrency(total, currentCurrency?.code)}</span>
         </Title>
       </div>
       <div

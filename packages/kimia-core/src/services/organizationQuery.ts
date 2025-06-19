@@ -34,12 +34,41 @@ export const organizationQuery = createApi({
                 }
             }),
             invalidatesTags: ['Organization']
-        })
+        }),
+        createOrganization: builder.mutation<Organization, any>({
+            query: (data) => ({
+                url: '/organizations',
+                method: 'POST',
+                body: data,
+            }),
+            invalidatesTags: ['Organizations']
+        }),
+        updateOrganization: builder.mutation<Organization, { id: string; data: any }>({
+            query: ({ id, data }) => ({
+                url: `organizations/${id}`,
+                method: 'PATCH',
+                headers: {
+                    'Content-Type': 'application/merge-patch+json',
+                },
+                body: data,
+            }),
+            invalidatesTags: (result, error, { id }) => [{ type: 'Organization', id }],
+        }),
+        generateOrganizationSlug: builder.mutation<{ slug: string }, { name: string }>({
+            query: (data) => ({
+                url: 'organizations/generate-slug',
+                method: 'POST',
+                body: data,
+            }),
+        }),
     }),
 });
 
 export const {
     useGetOrganizationsQuery,
     useConnectOrganizationMutation,
-    useConnectOrganizationBySlugMutation
+    useConnectOrganizationBySlugMutation,
+    useCreateOrganizationMutation,
+    useUpdateOrganizationMutation,
+    useGenerateOrganizationSlugMutation,
 } = organizationQuery;

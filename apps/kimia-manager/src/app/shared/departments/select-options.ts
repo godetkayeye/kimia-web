@@ -25,3 +25,8 @@ export const typesList = [
     { label: 'Réassignation', value: 'RA' },
     { label: 'Imprimer', value: 'PR' },
 ];
+
+export const statuses = [
+    { label: 'Actif', value: 'active' },
+    { label: 'Inactif', value: 'inactive' },
+];

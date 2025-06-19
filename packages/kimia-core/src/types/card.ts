@@ -4,10 +4,11 @@ import { Wallet } from './wallet';
 import { Attachment } from './index';
 
 export enum CardStatusEnum {
-    ACTIVE = 'A',
-    INACTIVE = 'I',
-    BLOCKED = 'B',
-    EXPIRED = 'E'
+    ACTIVE = 'active',
+    INACTIVE = 'inactive',
+    BLOCKED = 'blocked',
+    EXPIRED = 'expired',
+    LOST = 'lost',
 }
 
 export interface CardType {

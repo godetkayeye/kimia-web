@@ -46,6 +46,10 @@ const config = {
       },
       {
         protocol: "https",
+        hostname: "maps.googleapis.com",
+      },
+      {
+        protocol: "https",
         hostname: "s3.amazonaws.com",
         pathname: "/redqteam.com/isomorphic-furyroad/public/**",
       },
@@ -80,8 +84,9 @@ const config = {
       {
         protocol: "http",
         hostname: "127.0.0.1",
-      }
+      },
     ],
+    unoptimized: true,
   },
   transpilePackages: ["core"],
   output: "standalone",

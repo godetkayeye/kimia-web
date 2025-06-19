@@ -1,7 +1,7 @@
 import {metaObject} from "@/config/site.config";
 import {routes} from "@core/config/routes";
 import PageHeader from "@shared/page-header";
-import CreateEditMemberPage from "@shared/members/create-edit";
+import CreateEditMember from "@shared/members/create-edit";
 
 
 export const metadata = {
@@ -29,6 +29,6 @@ export default function Page() {
     return(
     <>
         <PageHeader title={pageHeader.title} breadcrumb={pageHeader.breadcrumb}/>
-        <CreateEditMemberPage />
+        <CreateEditMember />
     </>
 )}

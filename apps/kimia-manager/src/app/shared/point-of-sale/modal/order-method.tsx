@@ -1,4 +1,4 @@
-import cn from "@core/utils/class-names.ts";
+import cn from "@core/utils/class-names";
 import {IconType} from "react-icons";
 import React from "react";
 import {

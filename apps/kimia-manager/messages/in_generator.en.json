@@ -1,0 +1,61 @@
+{
+  "functions": {
+    "upper": "Convert to uppercase",
+    "lower": "Convert to lowercase",
+    "title": "Capitalize first letter of each word",
+    "camel": "Convert to camelCase",
+    "snake": "Convert to snake_case",
+    "slug": "Convert to slug-case",
+    "trim": "Remove spaces at the beginning and end of string",
+    "substr": "Extract a substring (params: start, length)",
+    "pad": "Pad a string with a character (params: length, character)",
+    "date": "Format a date (param: format)",
+    "increment": "Increment a value (params: initial value, step)",
+    "increment_for": "Increment a value for an entity (params: entity, property)",
+    "counter": "Generate a counter with padding (params: prefix, length)",
+    "random": "Generate a random value (params: type, min/max or length)",
+    "uuid": "Generate a UUID",
+    "barcode": "Generate a barcode (params: type, padding)",
+    "hash": "Generate a hash (params: algorithm, length)",
+    "mask": "Mask part of a string (params: character, start, end)",
+    "currency": "Format an amount in currency (params: currency, decimals)",
+    "concat": "Concatenate multiple values (params: values to concatenate)"
+  },
+  "constants": {
+    "url_card": "Absolute URL to the cards page",
+    "url_card_public": "Absolute URL to the public cards page",
+    "year": "Current year (ex: 2023)",
+    "month": "Current month (ex: 01)",
+    "day": "Current day (ex: 15)",
+    "date": "Current date in Y-m-d format",
+    "time": "Current time in H:i:s format",
+    "datetime": "Current date and time in Y-m-d H:i:s format",
+    "timestamp": "Current Unix timestamp",
+    "quarter": "Current quarter (1-4)",
+    "week": "Current week number (01-53)",
+    "month_name": "Current month name",
+    "day_name": "Current day name",
+    "random": "Random number between 10000 and 99999",
+    "app_name": "Application name (Kimia Manager)",
+    "version": "Application version (v2.0)",
+    "currency": "Default currency (USD)",
+    "domain": "Current domain name",
+    "environment": "Execution environment (prod, dev, etc.)"
+  },
+  "date_formats": {
+    "short": "Short format (ex: 01/15/2023)",
+    "long": "Long format (ex: January 15, 2023)",
+    "time": "Time format (ex: 12:30:45)",
+    "full": "Full format (ex: 01/15/2023 12:30:45)",
+    "sql": "SQL format (ex: 2023-01-15 12:30:45)",
+    "iso": "ISO 8601 format (ex: 2023-01-15T12:30:45+00:00)"
+  },
+  "barcode_types": {
+    "ean13": "EAN-13 (13 digits)",
+    "ean8": "EAN-8 (8 digits)",
+    "code128": "Code 128 (alphanumeric characters)",
+    "code39": "Code 39 (alphanumeric characters)",
+    "upca": "UPC-A (12 digits)",
+    "upce": "UPC-E (8 digits)"
+  }
+}

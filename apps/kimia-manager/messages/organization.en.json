@@ -1,0 +1,12 @@
+{
+    "form": {
+      "billingPeriod": "Billing Period",
+      "billingPeriodPlaceholder": "Select a billing period",
+      "subscriptionPlan": "Subscription Plan",
+      "subscriptionPlanPlaceholder": "Select a subscription plan"
+    },
+    "create": {
+      "success": "Organization created successfully",
+      "error": "Error creating organization"
+    }
+}

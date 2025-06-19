@@ -20,6 +20,7 @@ interface UploadZoneProps {
     label?: string;
     name: string;
     accept?: string[];
+    multiple?: boolean;
     getValues: any;
     setValue: any;
     className?: string;
@@ -37,6 +38,7 @@ export default function UploadZone(
         label,
         name,
         accept,
+        multiple,
         className,
         getValues,
         setValue,
@@ -116,7 +118,8 @@ export default function UploadZone(
             {label && <span className="mb-1.5 block font-semibold text-gray-900">{label}</span>}
             <div
                 className={cn(
-                    "rounded-md border-[1.8px]",
+                    "peer w-full rounded-md border-[1.8px] hover:border-primary hover:bg-gray-50 dark:hover:bg-gray-50",
+                    "transition duration-200 [&.is-focus]:ring-[0.8px] ring-[0.6px] [&.is-hover]:border-primary [&.is-focus]:border-primary [&.is-focus]:ring-primary [&_input::placeholder]:opacity-60 border border-muted ring-muted bg-transparent",
                     !isEmpty(files) && "flex flex-wrap items-center justify-between @xl:flex-nowrap @xl:pr-6"
                 )}
             >

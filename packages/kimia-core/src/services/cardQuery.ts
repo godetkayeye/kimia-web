@@ -25,12 +25,38 @@ export const cardQuery = createApi({
                 body: data,
             }),
             invalidatesTags: ['Cards']
-        })
+        }),
+        generateCard: builder.mutation({
+            query: ({id, data}) => ({
+                url: `/cards/${id}/generate`,
+                method: 'POST',
+                body: data,
+            }),
+            invalidatesTags: ['Cards', 'Card'],
+        }),
+        updateCard: builder.mutation({
+            query: ({id, data}) => ({
+                url: `/cards/${id}`,
+                method: 'PUT',
+                body: data,
+            }),
+            invalidatesTags: ['Cards', 'Card'],
+        }),
+        deleteCard: builder.mutation({
+            query: (id) => ({
+                url: `/cards/${id}`,
+                method: 'DELETE',
+            }),
+            invalidatesTags: ['Cards'],
+        }),
     }),
 });
 
 export const {
     useGetCardsQuery,
     useGetCardQuery,
-    useCreateCardMutation
+    useCreateCardMutation,
+    useGenerateCardMutation,
+    useUpdateCardMutation,
+    useDeleteCardMutation,
 } = cardQuery;

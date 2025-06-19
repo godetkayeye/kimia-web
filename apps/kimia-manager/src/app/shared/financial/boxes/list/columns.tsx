@@ -1,15 +1,15 @@
 "use client";
 
-import { routes } from "@/config/routes.ts";
-import { toCurrency } from "@/utils/to-currency";
-import DeletePopover from "@/components/delete-popover.tsx";
-import EyeIcon from "@/components/icons/eye.tsx";
-import PencilIcon from "@/components/icons/pencil.tsx";
-import { getBooleanBadge } from "@/components/table-utils/get-boolean-badge.tsx";
-import AvatarCard from "@/ui/avatar-card.tsx";
+import { routes } from "@core/config/routes";
 import { createColumnHelper } from "@tanstack/react-table";
 import Link from "next/link";
 import { ActionIcon, Checkbox, Flex, Text, Tooltip } from "rizzui";
+import AvatarCard from '@core/ui/avatar-card'
+import { toCurrency } from '@core/utils/to-currency'
+import { getBooleanBadge } from '@core/components/table-utils/get-boolean-badge'
+import EyeIcon from '@core/components/icons/eye'
+import PencilIcon from '@core/components/icons/pencil'
+import DeletePopover from '@core/components/delete-popover'
 
 const columnHelper = createColumnHelper<any>();
 

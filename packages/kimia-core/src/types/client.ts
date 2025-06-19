@@ -1,5 +1,5 @@
-import {Address, Attachment, PaymentCard} from "@/types";
-import {Wallet} from "@/types/wallet";
+import {Address, Attachment, PaymentCard} from "@core/types";
+import { Wallet } from '@core/types/wallet.ts'
 
 export interface Client {
     id: number;

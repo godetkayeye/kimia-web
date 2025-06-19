@@ -15,7 +15,7 @@ const pageHeader = {
   title: 'pos.title',
   breadcrumb: [
     {
-      href: routes.organization.dashboard,
+      href: routes.organizations.dashboard,
       name: 'common.text-home',
     },
     {
@@ -25,7 +25,6 @@ const pageHeader = {
 };
 
 export default function PointOfSalePage() {
-
   return (
     <CartProvider cartKey={POS_CART_KEY}>
       <div>

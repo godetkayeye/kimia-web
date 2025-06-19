@@ -1,0 +1,83 @@
+{
+  "form": {
+    "billingPeriod": "Période de facturation",
+    "billingPeriodPlaceholder": "Sélectionnez une période de facturation",
+    "subscriptionPlan": "Plan d'abonnement",
+    "subscriptionPlanPlaceholder": "Sélectionnez un plan d'abonnement"
+  },
+  "create": {
+    "success": "Organisation créée avec succès",
+    "error": "Erreur lors de la création de l'organisation"
+  },
+  "settings": {
+    "title": "Paramètres de l'organisation",
+    "description": "Gérez les paramètres de votre organisation, y compris le nom, l'adresse et les informations de contact.",
+    "name": "Nom de l'organisation",
+    "address": "Adresse de l'organisation",
+    "contactEmail": "Email de contact",
+    "contactPhone": "Téléphone de contact",
+    "saveChanges": "Enregistrer les modifications",
+    "general": {
+      "title": "Général",
+      "description": "Paramètres généraux de l'organisation"
+    },
+    "theme": {
+      "title": "Thème",
+      "description": "Paramètres du thème de l'organisation"
+    },
+    "schedule": {
+      "title": "Horaires",
+      "description": "Gérer les horaires de l'organisation"
+    },
+    "billing": {
+      "title": "Facturation",
+      "description": "Paramètres de facturation de l'organisation"
+    },
+    "notifications": {
+      "title": "Notifications",
+      "description": "Gérer les notifications de l'organisation"
+    },
+    "integrations": {
+      "title": "Intégrations",
+      "description": "Gérer les intégrations de l'organisation"
+    },
+    "devices": {
+      "title": "Appareils connectés",
+      "description": "Gérer les appareils connectés à l'application",
+      "save": "Enregistrer les paramètres",
+      "save-success": "Paramètres des appareils enregistrés avec succès",
+      "save-error": "Erreur lors de l'enregistrement des paramètres",
+      "webcam": {
+        "title": "Webcam",
+        "description": "Gestion de la webcam de l'application",
+        "details": "Configurez et testez la webcam pour l'utiliser avec l'application",
+        "enable": "Activer la webcam",
+        "enable-description": "Activez cette option pour permettre à l'application d'utiliser la webcam",
+        "select": "Sélectionner une caméra",
+        "select-placeholder": "Choisissez une caméra",
+        "select-camera": "Veuillez sélectionner une caméra",
+        "no-cameras": "Aucune caméra détectée. Vérifiez que votre caméra est connectée et que vous avez accordé les permissions nécessaires.",
+        "refresh": "Actualiser",
+        "start": "Démarrer",
+        "stop": "Arrêter",
+        "error": "Erreur lors de l'activation de la caméra",
+        "preview-placeholder": "Cliquez sur 'Démarrer' pour prévisualiser la caméra",
+        "save": "Enregistrer la configuration webcam",
+        "save-success": "Configuration webcam enregistrée avec succès",
+        "save-error": "Erreur lors de l'enregistrement de la configuration webcam"
+      },
+      "nfcReader": {
+        "title": "Lecteur NFC",
+        "description": "Gérer les lecteurs NFC connectés à l'application",
+        "details": "Configurez et testez le lecteur NFC pour l'utiliser avec l'application",
+        "save": "Enregistrer la configuration NFC",
+        "save-success": "Configuration NFC enregistrée avec succès",
+        "save-error": "Erreur lors de l'enregistrement de la configuration NFC"
+      }
+    },
+    "currencies": {
+      "title": "Dévise et Taux de change",
+      "description": "Gérer les devises et taux de change de l'organisation"
+    }
+  }
+}

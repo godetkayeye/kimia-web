@@ -1,0 +1,33 @@
+{
+  "title": "Articles",
+  "unit": {
+    "article": "Article",
+    "piece": "Piece",
+    "liter": "Liter",
+    "meter": "Meter",
+    "kilogram": "Kilogram",
+    "gram": "Gram",
+    "hour": "Hour",
+    "day": "Day",
+    "month": "Month",
+    "year": "Year"
+  },
+  "type": {
+    "physical": "Physical",
+    "service": "Service",
+    "subscription": "Subscription"
+  },
+  "status": {
+    "active": "Active",
+    "inactive": "Inactive",
+    "discontinued": "Discontinued",
+    "out_of_stock": "Out of stock"
+  },
+  "variant": {
+    "color": "Color",
+    "size": "Size",
+    "style": "Style",
+    "material": "Material",
+    "other": "Other"
+  }
+}

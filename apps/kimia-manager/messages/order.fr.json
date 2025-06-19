@@ -1,0 +1,28 @@
+{
+  "columns": {
+    "reference": "Référence",
+    "amount": "Montant",
+    "status": "Statut",
+    "paid": "Payé",
+    "client": "Client",
+    "department": "Département",
+    "location": "Lieux",
+    "createdAt": "Créé le"
+  },
+  "status": {
+    "waiting": "en attente",
+    "validated": "validée",
+    "processing": "en traitement",
+    "completed": "terminée",
+    "delivered": "livrée",
+    "cancelled": "annulée",
+    "rejected": "rejetée"
+  },
+  "viewOrder": "Voir la commande #{reference}",
+  "anonymousClient": "Client anonyme",
+  "delete": {
+    "title": "Supprimer la commande",
+    "confirmation": "Êtes-vous sûr de vouloir supprimer la commande #{reference} ?"
+  },
+  "no_items": "Aucun article dans cette commande"
+}

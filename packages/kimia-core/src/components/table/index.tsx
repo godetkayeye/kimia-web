@@ -13,6 +13,7 @@ import {
   PinnedRowProps,
 } from "./table-types";
 import { pinningStyles } from "./table-pinning.style";
+import { LoadingSpinner } from '@core/ui/file-upload/upload-zone.tsx'
 
 export default function MainTable<TData extends Record<string, any>>({
   table,
@@ -32,10 +33,7 @@ export default function MainTable<TData extends Record<string, any>>({
   if (isLoading) {
     return (
       <div className="flex h-full min-h-[128px] flex-col items-center justify-center">
-        <Loader
-          variant="spinner"
-          size="xl"
-        />
+        <LoadingSpinner />
         {showLoadingText ? (
           <Title
             as="h6"

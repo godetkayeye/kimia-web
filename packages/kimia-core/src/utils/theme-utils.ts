@@ -9,14 +9,20 @@ export type ThemeNavMode = 'default' | 'themed';
  * Interface pour les couleurs du thème
  */
 export interface ThemeColors {
-  primaryColor: string;
-  primaryLighter?: string;
-  primaryLight?: string;
-  primaryDark?: string;
-  foregroundColor?: string;
+  default?: string;
+  lighter?: string;
+  light?: string;
+  dark?: string;
+  foreground?: string;
   fontFamily?: string;
-  mode?: ThemeMode;
-  navMode?: ThemeNavMode;
+}
+
+export interface Theme {
+  primary: ThemeColors;
+  secondary: ThemeColors;
+  mode: ThemeMode;
+  navMode: ThemeNavMode;
+  fontFamily?: string;
 }
 
 /**
@@ -62,20 +68,21 @@ export function addAlphaToColor(hex: string, alpha: number): string {
 
 /**
  * Génère les variantes de couleur à partir d'une couleur primaire
- * @param primaryColor Couleur primaire hexadécimale
+ * @param color Couleur hexadécimale
  * @returns Objet contenant toutes les variantes de couleur
  */
-export function generateColorVariants(primaryColor: string): ThemeColors {
-  if (!primaryColor) {
-    return { primaryColor: '#EC5B2F' };
+export function generateColorVariants(color?: string): ThemeColors {
+  if (!color || !/^#([A-Fa-f0-9]{6}|[A-Fa-f0-9]{3})$/.test(color)) {
+    console.error('Invalid color format. Please provide a valid hexadecimal color code.');
+    return {};
   }
 
   return {
-    primaryColor,
-    primaryLighter: adjustColorBrightness(primaryColor, 30),
-    primaryLight: adjustColorBrightness(primaryColor, 15),
-    primaryDark: adjustColorBrightness(primaryColor, -20),
-    foregroundColor: isLightColor(primaryColor) ? '#000000' : '#FFFFFF'
+    default: color,
+    lighter: adjustColorBrightness(color, 30),
+    light: adjustColorBrightness(color, 15),
+    dark: adjustColorBrightness(color, -20),
+    foreground: isLightColor(color) ? '#000000' : '#FFFFFF'
   };
 }
 
@@ -100,25 +107,19 @@ export function isLightColor(hex: string): boolean {
  * Applique un thème à l'application
  * @param theme Objet contenant les couleurs du thème
  */
-export function applyTheme(theme: ThemeColors): void {
-  if (!theme || !theme.primaryColor) {
+export function applyTheme(theme: Theme): void {
+  if (!theme || !theme.primary.default) {
     return;
   }
 
   // Générer les variantes manquantes
   const completeTheme = {
-    ...generateColorVariants(theme.primaryColor),
-    ...theme
+    ...generateColorVariants(theme.primary.default),
+    ...theme.primary
   };
 
   // Appliquer les couleurs via updateThemeColor
-  updateThemeColor(
-    completeTheme.primaryLighter || '',
-    completeTheme.primaryLight || '',
-    completeTheme.primaryColor,
-    completeTheme.primaryDark || '',
-    completeTheme.foregroundColor || ''
-  );
+  updateThemeColor(completeTheme.lighter || '', completeTheme.light || '', completeTheme.default, completeTheme.dark || '', completeTheme.foreground || '');
 
   // Appliquer d'autres styles si nécessaire
   const root = document.documentElement;
@@ -145,16 +146,16 @@ export function generateRandomTheme(): ThemeColors {
  */
 export function themeToCSS(theme: ThemeColors): Record<string, string> {
   const completeTheme = {
-    ...generateColorVariants(theme.primaryColor),
+    ...generateColorVariants(theme.default),
     ...theme
   };
 
   return {
-    '--primary-lighter': hexToRGB(completeTheme.primaryLighter || ''),
-    '--primary-light': hexToRGB(completeTheme.primaryLight || ''),
-    '--primary-default': hexToRGB(completeTheme.primaryColor),
-    '--primary-dark': hexToRGB(completeTheme.primaryDark || ''),
-    '--primary-foreground': hexToRGB(completeTheme.foregroundColor || ''),
+    '--primary-lighter': hexToRGB(completeTheme.lighter || ''),
+    '--primary-light': hexToRGB(completeTheme.light || ''),
+    '--primary-default': hexToRGB(completeTheme.default),
+    '--primary-dark': hexToRGB(completeTheme.dark || ''),
+    '--primary-foreground': hexToRGB(completeTheme.foreground || ''),
     '--font-family': completeTheme.fontFamily || 'Inter, sans-serif'
   };
 }

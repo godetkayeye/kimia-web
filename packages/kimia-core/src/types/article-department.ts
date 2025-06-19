@@ -24,12 +24,15 @@ export interface ArticleDepartment {
     article: Article;
     quantity: number | null;
     margin: number | null;
+    barcode: string | null;
     price: number;
+    salePrice: number;
+    basePrice: number;
     currency: Currency;
-    department: Department;
-    organization: Organization;
+    department: Department | string; // ID du département
     isActive: boolean;
     isPackage: boolean;
+    isPromote: boolean;
     packageStartedAt: Date | null;
     packageEndedAt: Date | null;
     controls: Control[] | null;
@@ -37,7 +40,6 @@ export interface ArticleDepartment {
     createdAt: Date;
     isTaxable: boolean;
     description?: string;
-    shortcode?: string;
     stock?: number;
 }
 

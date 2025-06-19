@@ -1,0 +1,58 @@
+{
+  "title": "Caisses",
+  "sections": {
+    "generalInfo": "Informations générales",
+    "generalInfoDesc": "Veuillez fournir les informations générales sur la caisse.",
+    "initialBalances": "Balances initiales",
+    "initialBalancesDesc": "Définissez les balances initiales pour chaque devise autorisée.",
+    "configurations": "Configurations",
+    "configurationsDesc": "Paramètres avancés pour la caisse."
+  },
+  "form": {
+    "fields": {
+      "name": "Nom",
+      "description": "Description",
+      "type": "Type",
+      "isActive": "État de la caisse",
+      "allowedCurrencies": "Devises autorisées",
+      "refSyntax": "Syntaxe de référence",
+      "refCounter": "Compteur de référence",
+      "logo": "Logo",
+      "initialBalance": "Balance initiale",
+      "noAllowedCurrencies": "Veuillez d'abord sélectionner des devises autorisées dans les informations générales.",
+      "noCurrenciesSelected": "Aucune devise n'a été sélectionnée. Veuillez sélectionner au moins une devise autorisée."
+    },
+    "placeholders": {
+      "name": "Entrez le nom de la caisse",
+      "description": "Entrez une description pour cette caisse",
+      "refSyntax": "Entrez la syntaxe de référence pour cette caisse",
+      "refCounter": "Entrez la valeur initiale du compteur de référence"
+    },
+    "helpers": {
+      "name": "Nom de la caisse, utilisé pour l'identification",
+      "description": "Description de la caisse, utile pour les clients",
+      "type": "Type de caisse, utilisé pour la classification",
+      "isActive": "État de la caisse, indique si elle est active ou non",
+      "allowedCurrencies": "Devises autorisées pour cette caisse",
+      "refSyntax": "Syntaxe de référence pour générer des identifiants uniques",
+      "refCounter": "Valeur initiale du compteur de référence",
+      "logo": "Logo de la caisse, utilisé pour l'identification",
+      "initialBalance": "Balance initiale pour cette devise"
+    }
+  },
+  "types": {
+    "mobile": "Mobile Money",
+    "bank": "Banque",
+    "cashier": "Caisse"
+  },
+  "notifications": {
+    "created": "Caisse créée avec succès",
+    "updated": "Caisse mise à jour avec succès",
+    "deleted": "Caisse supprimée avec succès"
+  },
+  "errors": {
+    "create": "Erreur lors de la création de la caisse",
+    "update": "Erreur lors de la mise à jour de la caisse",
+    "delete": "Erreur lors de la suppression de la caisse"
+  }
+}

@@ -62,11 +62,12 @@ export interface Order {
     payouts: Payout[];
     currency: Currency;
     department?: Department;
-    departmentReservation?: Department;
+    bookedDepartment?: Department;
     rate: Rate;
     status: OrderStatusEnum;
     isDeliverable: boolean;
     isProforma: boolean;
+    isPaid: boolean;
     method: PaymentGateway;
     paymentMethod?: OrderPaymentMethodEnum;
     paymentReference?: string;
@@ -74,9 +75,10 @@ export interface Order {
     paymentPin?: string;
     sourceAccount?: string;
     wallet?: Wallet;
+    client: Client | null;
     clients: Client[];
-    orderItems: OrderItem[];
-    combinations?: OrderCombination[];
+    items: OrderItem[];
+    combinations: OrderCombination[];
     createdAt: string;
     updatedAt: string;
     deletedAt?: string;

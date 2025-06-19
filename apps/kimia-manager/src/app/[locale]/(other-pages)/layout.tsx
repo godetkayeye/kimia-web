@@ -5,7 +5,7 @@ import cn from '@core/utils/class-names';
 import { usePathname } from 'next/navigation';
 import { routes } from '@core/config/routes';
 import React from "react";
-import useOrganization from "@core/hooks/use-organization";
+import useOrganization from "@/hooks/use-organization";
 import Logo from "@/components/logo";
 
 const ignoreBackButtonRoutes = [routes.accessDenied, routes.notFound];

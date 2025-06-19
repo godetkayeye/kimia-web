@@ -31,15 +31,23 @@ import { departmentActionQuery } from "@core/services/departmentActionQuery";
 import { documentQuery } from "@core/services/documentQuery";
 import { documentTypeQuery } from "@core/services/documentTypeQuery";
 import {testQuery} from "@core/services/testQuery";
+import { planningQuery } from "@core/services/planningQuery";
+import { inGeneratorQuery } from "@core/services/inGeneratorQuery";
 
 // Import des services locaux
 import { presenceQuery } from "@/services/presenceQuery";
 import { goalQuery } from "@/services/goalQuery";
 import { statResourceQuery } from "@/services/statResourceQuery";
-import { planningQuery } from "@/services/planningQuery";
 import { notificationQuery } from "@/services/notificationQuery";
 import { reportQuery } from "@/services/reportQuery";
 import {articleDepartmentQuery} from "@core/services/articleDepartmentQuery";
+import {nfcQuery} from "@core/services/nfcQuery";
+import { cardTypeQuery } from '@core/services/cardTypeQuery'
+import { cardDesignQuery } from '@core/services/cardDesignQuery'
+import {barcodeScannerMiddleware} from "./middleware/barcodeScanner";
+import { zoneQuery } from '@core/services/zoneQuery'
+import { departmentTypeQuery } from '@core/services/departmentTypeQuery'
+import { addressQuery } from '@core/services/addressQuery'
 
 // Combinaison des middlewares du core et locaux
 const middlewares: any[] = [
@@ -57,6 +65,8 @@ const middlewares: any[] = [
     currencyQuery.middleware,
     articleQuery.middleware,
     departmentQuery.middleware,
+    departmentTypeQuery.middleware,
+    departmentActionQuery.middleware,
     articleCategoryQuery.middleware,
     articleDepartmentQuery.middleware,
     rateQuery.middleware,
@@ -67,18 +77,25 @@ const middlewares: any[] = [
     clientQuery.middleware,
     invitationQuery.middleware,
     invoiceQuery.middleware,
-    departmentActionQuery.middleware,
     documentQuery.middleware,
     documentTypeQuery.middleware,
     testQuery.middleware,
+    nfcQuery.middleware,
+    cardTypeQuery.middleware,
+    cardDesignQuery.middleware,
+    zoneQuery.middleware,
+    addressQuery.middleware,
+    planningQuery.middleware,
+    inGeneratorQuery.middleware,
 
     // Middlewares locaux
     statResourceQuery.middleware,
     presenceQuery.middleware,
     goalQuery.middleware,
-    planningQuery.middleware,
     notificationQuery.middleware,
     reportQuery.middleware,
+
+    barcodeScannerMiddleware
 ];
 
 const persistConfig: PersistConfig<any> = {
@@ -88,7 +105,7 @@ const persistConfig: PersistConfig<any> = {
     whitelist: ['project', 'organization'],
 };
 
-// Combinaison des  reducer s du core et locaux
+// Combinaison des reducer s du core et locaux
 const reducers = {
     // Reducers du core
     [coreUserQuery.reducerPath]: coreUserQuery.reducer,
@@ -104,6 +121,7 @@ const reducers = {
     [currencyQuery.reducerPath]: currencyQuery.reducer,
     [articleQuery.reducerPath]: articleQuery.reducer,
     [departmentQuery.reducerPath]: departmentQuery.reducer,
+    [departmentTypeQuery.reducerPath]: departmentTypeQuery.reducer,
     [departmentActionQuery.reducerPath]: departmentActionQuery.reducer,
     [articleCategoryQuery.reducerPath]: articleCategoryQuery.reducer,
     [articleDepartmentQuery.reducerPath]: articleDepartmentQuery.reducer,
@@ -118,12 +136,18 @@ const reducers = {
     [documentQuery.reducerPath]: documentQuery.reducer,
     [documentTypeQuery.reducerPath]: documentTypeQuery.reducer,
     [testQuery.reducerPath]: testQuery.reducer,
+    [nfcQuery.reducerPath]: nfcQuery.reducer,
+    [cardTypeQuery.reducerPath]: cardTypeQuery.reducer,
+    [cardDesignQuery.reducerPath]: cardDesignQuery.reducer,
+    [zoneQuery.reducerPath]: zoneQuery.reducer,
+    [addressQuery.reducerPath]: addressQuery.reducer,
+    [planningQuery.reducerPath]: planningQuery.reducer,
+    [inGeneratorQuery.reducerPath]: inGeneratorQuery.reducer,
 
     // Reducers locaux
     [statResourceQuery.reducerPath]: statResourceQuery.reducer,
     [presenceQuery.reducerPath]: presenceQuery.reducer,
     [goalQuery.reducerPath]: goalQuery.reducer,
-    [planningQuery.reducerPath]: planningQuery.reducer,
     [notificationQuery.reducerPath]: notificationQuery.reducer,
     [reportQuery.reducerPath]: reportQuery.reducer,
 };

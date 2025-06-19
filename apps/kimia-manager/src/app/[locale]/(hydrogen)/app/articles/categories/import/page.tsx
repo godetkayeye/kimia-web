@@ -1,7 +1,7 @@
 import { routes } from '@core/config/routes';
 import PageHeader from '@/app/shared/page-header';
 import { metaObject } from '@/config/site.config';
-import ImportCategoriesForm from '@/app/shared/article-categories/import-form';
+import ImportCategoriesForm from '@/app/shared/articles/categories/import-form';
 
 export const metadata = {
   ...metaObject('Importer des catégories d\'articles'),
@@ -15,7 +15,7 @@ const pageHeader = {
       name: 'Tableau de bord',
     },
     {
-      href: routes.articleCategories.list,
+      href: routes.articles.categories.list,
       name: 'Gestion des catégories',
     },
     {
@@ -28,3 +28,7 @@ export default function ImportArticleCategoriesPage() {
   return (
     <>
       <PageHeader title={pageHeader.title} breadcrumb={pageHeader.breadcrumb} />
+      <ImportCategoriesForm />
+    </>
+  );
+}

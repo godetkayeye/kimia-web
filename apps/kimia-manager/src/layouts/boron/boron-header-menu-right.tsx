@@ -8,12 +8,14 @@ import SettingsButton from "@/layouts/settings-button";
 import { PiGearFill, PiChatText, PiBellRinging } from "react-icons/pi";
 import { useColorPresetName } from "../settings/use-theme-color";
 import LanguageSwitcher from "../language-switcher";
+import CurrencySwitcher from '@/layouts/currency-switcher'
 
 export default function HeaderMenuRight() {
   const { colorPresetName } = useColorPresetName();
 
   return (
     <div className="ms-auto flex shrink-0 items-center gap-2 text-gray-700 xs:gap-3 xl:gap-5">
+        <CurrencySwitcher />
       <LanguageSwitcher
         selectClassName="shadow-none"
         iconClassName="text-white"

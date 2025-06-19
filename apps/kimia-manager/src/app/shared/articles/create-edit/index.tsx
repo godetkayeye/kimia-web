@@ -1,6 +1,6 @@
 'use client';
 
-import {FormProvider, SubmitHandler, useForm, useFormContext} from 'react-hook-form';
+import {FormProvider, SubmitHandler, useForm} from 'react-hook-form';
 import cn from '@core/utils/class-names';
 import ArticleSummary from './article-summary';
 import PricingInventory from './pricing-inventory';
@@ -17,19 +17,14 @@ import {LAYOUT_OPTIONS} from "@core/config/enums";
 import FormFooter from "@core/components/form-footer";
 import {Text} from "rizzui";
 import {useTranslations} from "next-intl";
-import ArticleSeo from "@shared/articles/create-edit/article-seo";
-import ShippingInfo from "@shared/articles/create-edit/shipping-info";
-import DeliveryEvent from "@shared/articles/create-edit/delivery-event";
-import ArticleVariants from "@shared/articles/create-edit/article-variants";
 import {useLayout} from "@/layouts/use-layout";
 import {Element} from "react-scroll";
 import {useCreateArticleMutation, useUpdateArticleMutation} from '@core/services/articleQuery';
 import {useRouter} from 'next/navigation';
-import {Article, ArticleStatusEnum, ArticleTypeEnum, ArticleUnitEnum} from "@core/types/article";
+import {ArticleStatusEnum, ArticleTypeEnum, ArticleUnitEnum} from "@core/types/article";
 import {BarcodeTypeEnum} from "@core/config/enums";
 import {routes} from "@core/config/routes";
-import {remove} from "lodash";
-import useOrganization from "@core/hooks/use-organization";
+import useOrganization from "@/hooks/use-organization";
 
 const MAP_STEP_TO_COMPONENT = {
     [formParts.summary]: ArticleSummary,
@@ -162,6 +157,7 @@ export default function CreateEditArticle(
                             <Element
                                 key={key}
                                 name={formParts[key as keyof typeof formParts]}
+                                className="pt-7 @2xl:pt-9 @3xl:pt-11 first:pt-0"
                             >
                                 {<Component className="pt-7 @2xl:pt-9 @3xl:pt-11"/>}
                             </Element>

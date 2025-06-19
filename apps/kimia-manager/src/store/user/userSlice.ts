@@ -1,5 +1,5 @@
 import { createSlice, PayloadAction } from '@reduxjs/toolkit';
-import { User } from '@core/types/user.ts';
+import { User } from '@core/types/user';
 
 interface UserState {
   user: User | null;

@@ -1,7 +1,7 @@
-import { metaObject } from "@/config/site.config.tsx";
 import PageHeader from "@/app/shared/page-header";
-import { routes } from "@/config/routes";
-import CreateEditBoxes from "src/app/shared/financial/boxes/create-edit";
+import { routes } from "@core/config/routes";
+import CreateEditBoxes from '@shared/financial/boxes/create-edit'
+import { metaObject } from '@/config/site.config'
 
 export const metadata = {
   ...metaObject("Ajouter une caisse"),

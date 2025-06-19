@@ -21,7 +21,7 @@ export default function Sidebar({ className }: { className?: string }) {
           className="text-gray-800 hover:text-gray-900"
         >
           <Logo
-            className="max-w-[155px]"
+            className="max-w-[155px] mx-auto"
           />
         </Link>
       </div>

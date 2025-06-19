@@ -1,37 +1,37 @@
 'use client';
 
-import { Empty, SearchNotFoundIcon } from 'rizzui';
+import { Empty, SearchNotFoundIcon, Text } from 'rizzui';
 import { posFilterValue } from '@/app/shared/point-of-sale/pos-search';
 import { useAtomValue } from 'jotai';
 import { useTranslations } from "next-intl";
-import { useGetArticlesQuery } from '@core/services/articleQuery';
-import { useSelector } from 'react-redux';
 import cn from "@core/utils/class-names";
 import { useSearchParams } from 'next/navigation';
 import { useMemo } from 'react';
-import {Department} from "@core/types/department";
-import {RootState} from "@/store";
-import {ArticleDepartment} from "@core/types/article-department";
-import ProductClassicCard from "@/components/atoms/product-classic-card";
-import {useGetArticleDepartmentsQuery} from "@core/services/articleDepartmentQuery";
+import { ArticleDepartment } from "@core/types/article-department";
+import ArticleClassicCard from "@/components/atoms/article-classic-card";
+import { useGetArticleDepartmentsQuery } from "@core/services/articleDepartmentQuery";
+import { BarcodeScanner } from 'react-usb-barcode-scanner';
+import useMember from '@/hooks/use-member'
 
 export default function POSProductsFeed() {
   const t = useTranslations("");
   const searchText = useAtomValue(posFilterValue);
-  const department: Department | null = useSelector((state: RootState) => state.selections.selectedDepartment)
-  const { isLoading, data: articles } = useGetArticleDepartmentsQuery({'department': department?.id})
+  const { currentDepartment } = useMember()
+  const { isLoading, data: articles = [] } = useGetArticleDepartmentsQuery({});
 
   const searchParams = useSearchParams()
   const category = searchParams.get('category')
 
-  const allFilteredProducts = useMemo(() => {
-    let filteredProducts = [...(articles ?? [])] as ArticleDepartment[]
-    filteredProducts = filteredProducts
+  const allFilteredArticles = useMemo(() => {
+    let filteredArticles = articles as ArticleDepartment[];
+
+    /*filteredArticles = filteredArticles
       .sort((a, b) => a.name.localeCompare(b.name))
-      .filter((p) => p.article.isActive)
+      .filter((p) => p.article.isActive)*/
+
 
     if (searchText.length > 0) {
-      filteredProducts = filteredProducts.filter((item: any) => {
+      filteredArticles = filteredArticles.filter((item: any) => {
         const label = item.name;
         return (
           label.match(searchText.toLowerCase()) ||
@@ -42,27 +42,27 @@ export default function POSProductsFeed() {
 
     if (category) {
       try {
-        const id = parseInt(category)
-        filteredProducts = filteredProducts.filter((item: ArticleDepartment) => item.article.collections.some(c => c.id == id))
+        filteredArticles = filteredArticles.filter((item: ArticleDepartment) => item.article.categories.some(c => c.id == category))
       } catch {
       }
     }
 
-    if (department) {
-      filteredProducts = filteredProducts.filter((product) => product.department.id == department.id)
+    if (currentDepartment) {
+      filteredArticles = filteredArticles.filter((article: ArticleDepartment) => article.department?.split('/').pop() == currentDepartment.id)
     }
 
-    return filteredProducts
-  }, [category, searchText, department, articles])
+    return filteredArticles
+  }, [category, searchText, currentDepartment, articles])
+  console.log(articles);
 
-  const productClass = cn(
+  const articlesClass = cn(
     "grid grid-cols-4 gap-x-4 gap-y-6 @md:grid-cols-[repeat(auto-fill,minmax(140px,1fr))]",
     "@xl:gap-x-6 @xl:gap-y-12 @4xl:grid-cols-[repeat(auto-fill,minmax(140px,1fr))]"
   )
 
   if (isLoading) {
     return (
-      <div className={cn(productClass)}>
+      <div className={cn(articlesClass)}>
         {[...Array(10)].map((_, index) => (
           <div className="w-full" key={index.valueOf()}>
             <div className={cn(
@@ -72,17 +72,24 @@ export default function POSProductsFeed() {
             )} />
           </div>
         ))}
+
       </div>
     )
   }
 
   return (
     <>
-      {allFilteredProducts?.length ? (
-        <div className={productClass}>
-          {allFilteredProducts
-            ?.map((product) => (
-              <ProductClassicCard key={product.id} product={product} />
+      <BarcodeScanner config={{
+      debug: true,
+      ignoreOnInput: false,
+      historyLength: 0,
+    }}/>
+      
+      {allFilteredArticles?.length ? (
+        <div className={articlesClass}>
+          {allFilteredArticles
+            ?.map((article, index) => (
+              <ArticleClassicCard key={index} article={article} />
             ))}
         </div>
       ) : (

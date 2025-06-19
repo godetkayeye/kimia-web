@@ -1,8 +1,9 @@
 import {Input, Select} from 'rizzui';
 import {Controller, useFormContext} from 'react-hook-form';
-import {Option} from "@/types";
+import {Option} from "@core/types";
 import {MemberStatus} from "@core/types/member";
-import HorizontalFormBlockWrapper from "@shared/horiozontal-block.tsx";
+import HorizontalFormBlockWrapper from "@shared/horiozontal-block";
+import { useTranslations } from 'next-intl';
 
 interface ProfessionalInfoFormProps {
     profileOptions: Option[];
@@ -30,29 +31,33 @@ export default function ProfessionalInfoForm(
         control,
         formState: {errors},
     } = useFormContext();
+    
+    const t = useTranslations('member');
 
     const statusOptions = [
-        { label: 'Actif', value: MemberStatus.ACTIVE },
-        { label: 'Inactif', value: MemberStatus.INACTIVE },
-        { label: 'Suspendu', value: MemberStatus.SUSPENDED },
+        { label: t('status.active'), value: MemberStatus.ACTIVE },
+        { label: t('status.inactive'), value: MemberStatus.INACTIVE },
+        { label: t('status.suspended'), value: MemberStatus.SUSPENDED },
+        { label: t('status.pending'), value: MemberStatus.PENDING },
+        { label: t('status.terminated'), value: MemberStatus.TERMINATED },
     ];
 
     return (
         <HorizontalFormBlockWrapper
-            title="Informations proffessionnelles"
-            description="Détails du poste et affectation"
+            title={t('sections.professionalInfo')}
+            description={t('sections.professionalInfoDesc')}
         >
             <Controller
                 control={control}
                 name="status"
                 render={({field: {onChange, value}}) => (
                     <Select
+                        label={t('fields.status')}
                         options={statusOptions}
                         value={statusOptions.find(option => option.value === value)}
                         onChange={(selected: Option | null) => {
                             onChange(selected?.value);
                         }}
-                        label="Statut"
                         error={errors.status?.message as string}
                     />
                 )}
@@ -68,58 +73,65 @@ export default function ProfessionalInfoForm(
                             setSelectedProfile(selected);
                             onChange(selected?.value);
                         }}
-                        label="Profile"
+                        label={t('fields.profile')}
                         error={errors.profile?.message as string}
+                        searchable={true}
                     />
                 )}
             />
             <Controller
                 control={control}
                 name="department"
-                render={({field: {onChange}}) => (
+                render={({field: {onChange, value}}) => (
                     <Select
+                        label={t('fields.department')}
                         options={departmentOptions}
                         value={selectedDepartment}
                         onChange={(selected: Option | null) => {
                             setSelectedDepartment(selected);
                             onChange(selected?.value);
                         }}
-                        label="Département"
+                        clearable={value !== null}
+                        onClear={() => {
+                            setSelectedDepartment(null);
+                            onChange(null);
+                        }}
+                        searchable={true}
                         error={errors.department?.message as string}
                     />
                 )}
             />
             <Input
-                label="Téléphone professionnel"
-                placeholder="+33 1 23 45 67 89"
+                label={t('fields.office')}
+                placeholder={t('placeholders.office')}
+                {...register("office")}
+                error={errors.office?.message as string}
+            />
+            <Input
+                label={t('fields.work_phone')}
+                placeholder={t('placeholders.work_phone')}
                 {...register("workPhone")}
                 error={errors.workPhone?.message as string}
             />
             <Input
-                label="Email professionnel"
-                placeholder="j.doe@company.com"
+                label={t('fields.work_email')}
+                placeholder={t('placeholders.work_email')}
                 {...register("workEmail")}
                 error={errors.workEmail?.message as string}
             />
             <Input
-                label="Titre du poste"
-                placeholder="Développeur Full Stack"
-                {...register("jobTitle")}
-                error={errors.jobTitle?.message as string}
-            />
-            <Input
-                label="ID employé"
-                placeholder="EMP123"
+                label={t('fields.employee_id')}
+                placeholder={t('placeholders.employee_id')}
                 {...register("employeeId")}
                 error={errors.employeeId?.message as string}
             />
+            
             <Input
-                label="Bureau"
-                placeholder="B-123"
-                {...register("office")}
-                error={errors.office?.message as string}
+                label={t('fields.job_title')}
+                placeholder={t('placeholders.job_title')}
+                error={errors.jobTitle?.message as string}
+                {...register('jobTitle')}
             />
         </HorizontalFormBlockWrapper>
-
     )
 }

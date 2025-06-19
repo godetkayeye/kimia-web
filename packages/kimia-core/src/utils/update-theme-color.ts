@@ -1,11 +1,11 @@
 import { hexToRGB } from './hex-to-rgb';
 
 export function updateThemeColor(
-  primaryLighter: string,
-  primaryLight: string,
-  primaryDefault: string,
-  primaryDark: string,
-  primaryForeground: string
+    primaryLighter: string,
+    primaryLight: string,
+    primaryDefault: string,
+    primaryDark: string,
+    primaryForeground: string
 ) {
   document.documentElement.style.setProperty(
     '--primary-dark',

@@ -1,0 +1,24 @@
+{
+  "operations": {
+    "title": "Opérations des caisses",
+    "new": "Nouvelle opération",
+    "export": {
+      "filename": "operations_caisse",
+      "headers": {
+        "id": "ID",
+        "reference": "Référence",
+        "box": "Caisse",
+        "type": "Type",
+        "amount": "Montant",
+        "date": "Date",
+        "operator": "Opérateur",
+        "description": "Description"
+      }
+    },
+    "breadcrumb": {
+      "dashboard": "Tableau de bord",
+      "financial": "Finance",
+      "operations": "Opération des caisses"
+    }
+  }
+}

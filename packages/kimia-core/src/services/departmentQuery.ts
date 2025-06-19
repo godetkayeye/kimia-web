@@ -1,23 +1,28 @@
 import { createApi } from '@reduxjs/toolkit/query/react';
-import { baseQuery } from './baseQuery';
+import { baseQuery, buildQueryParams } from './baseQuery';
 import { Department, CreateDepartmentDto, UpdateDepartmentDto } from '@core/types/department';
+import { CreateDepartmentInput } from '@core/validators/create-department.schema.ts'
 
 export const departmentQuery = createApi({
     reducerPath: 'departmentsQuery',
     baseQuery,
-    tagTypes: ['Departments'],
+    tagTypes: ['Departments', 'Department'],
     endpoints: (builder) => ({
-        getDepartments: builder.query<Department[], void>({
-            query: () => '/departments',
+        getDepartments: builder.query<Department[], { filters?: Record<string, any> }>({
+            query: ({ filters } = {}) => {
+                const defaultFilters = { 'order[name]': 'asc' };
+                const queryParams = buildQueryParams(defaultFilters, filters);
+                return `/departments?${queryParams}`;
+            },
             providesTags: ['Departments']
         }),
 
-        getDepartment: builder.query<Department, number>({
+        getDepartment: builder.query<Department, string>({
             query: (id) => `/departments/${id}`,
-            providesTags: (result, error, id) => [{ type: 'Departments', id }]
+            providesTags: (result, error, id) => [{ type: 'Department', id }]
         }),
 
-        createDepartment: builder.mutation<Department, CreateDepartmentDto>({
+        createDepartment: builder.mutation<Department, CreateDepartmentInput>({
             query: (department) => ({
                 url: '/departments',
                 method: 'POST',
@@ -26,17 +31,19 @@ export const departmentQuery = createApi({
             invalidatesTags: ['Departments']
         }),
 
-        updateDepartment: builder.mutation<Department, UpdateDepartmentDto>({
-            query: ({ id, ...data }) => ({
+        updateDepartment: builder.mutation<Department, { id: string; data: CreateDepartmentInput }>({
+            query: ({ id, data }) => ({
                 url: `/departments/${id}`,
                 method: 'PATCH',
-                headers: { 'Content-Type': 'application/merge-patch+json' },
-                body: data,
+                headers: {
+                    'Content-Type': 'application/merge-patch+json'
+                },
+                body: JSON.stringify(data),
             }),
-            invalidatesTags: (result, error, { id }) => [{ type: 'Departments', id }]
+            invalidatesTags: (result, error, { id }) => [{ type: 'Department', id }, 'Departments']
         }),
 
-        deleteDepartment: builder.mutation<void, number>({
+        deleteDepartment: builder.mutation<void, string>({
             query: (id) => ({
                 url: `/departments/${id}`,
                 method: 'DELETE',
@@ -50,7 +57,7 @@ export const departmentQuery = createApi({
                 method: 'POST',
                 body: { clientId },
             }),
-            invalidatesTags: (result: any, error: any, { id }: { id: string }) => [
+            invalidatesTags: (result, error, { id }) => [
                 { type: 'Departments', id: 'LIST' },
                 { type: 'Department', id }
             ],

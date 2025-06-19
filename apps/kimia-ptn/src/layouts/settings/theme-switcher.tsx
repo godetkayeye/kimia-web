@@ -25,22 +25,10 @@ export default function ThemeSwitcher() {
 
     useEffect(() => {
         if (theme === 'light' && colorPresetName === 'black') {
-            updateThemeColor(
-                presetLight.lighter,
-                presetLight.light,
-                presetLight.default,
-                presetLight.dark,
-                presetLight.foreground
-            );
+            updateThemeColor(presetLight.lighter, presetLight.light, presetLight.default, presetLight.dark, presetLight.foreground);
         }
         if (theme === 'dark' && colorPresetName === 'black') {
-            updateThemeColor(
-                presetDark.lighter,
-                presetDark.light,
-                presetDark.default,
-                presetDark.dark,
-                presetDark.foreground
-            );
+            updateThemeColor(presetDark.lighter, presetDark.light, presetDark.default, presetDark.dark, presetDark.foreground);
         }
     }, [theme, colorPresetName]);
 

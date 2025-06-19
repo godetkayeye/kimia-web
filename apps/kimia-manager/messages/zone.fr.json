@@ -1,0 +1,105 @@
+{
+  "create": "Créer une zone",
+  "edit": "Modifier la zone",
+  "selectAll": "Sélectionner toutes les zones",
+  "selectRow": "Sélectionner cette zone",
+  "actionsCount": "{count} actions",
+    "actions": {
+        "create": "Créer une nouvelle zone",
+        "edit": "Modifier la zone sélectionnée",
+        "delete": "Supprimer la zone sélectionnée",
+        "viewDetails": "Voir les détails de la zone",
+        "export": "Exporter les zones"
+    },
+  "sections": {
+    "generalInfo": "Informations générales",
+    "generalInfoDesc": "Informations de base de la zone",
+    "deliverySettings": "Paramètres de livraison",
+    "deliverySettingsDesc": "Configuration des frais de livraison",
+    "geolocation": "Informations géographiques",
+    "geolocationDesc": "Coordonnées et limites de la zone"
+  },
+  "types": {
+    "physical": "Zone physique",
+    "admin": "Zone administrative",
+    "delivery": "Zone de livraison",
+    "billing": "Zone de facturation",
+    "storage": "Zone de stockage",
+    "production": "Zone de production",
+    "service": "Zone de service",
+    "virtual": "Zone virtuelle"
+  },
+  "deliveryTypes": {
+    "urban": "Urbain",
+    "suburban": "Périurbain",
+    "rural": "Rural",
+    "remote": "Éloigné",
+    "standard": "Standard",
+    "express": "Express",
+    "international": "International",
+    "local": "Local",
+    "regional": "Régional",
+    "economic": "Économique"
+  },
+  "fields": {
+    "name": "Nom de la zone",
+    "description": "Description de la zone",
+    "address": "Adresse principale",
+    "parentZone": "Zone parente",
+    "keywords": "Mots-clés",
+    "deliveryFeeMultiplier": "Multiplicateur des frais de livraison",
+    "deliveryZoneType": "Type de zone de livraison",
+    "geolocationCoordinates": "Coordonnées géographiques",
+    "geoCoordinates": "Coordonnées géographiques",
+    "mapInstructions": "Utilisez la carte pour définir les limites de la zone",
+    "boundaries": "Limites de la zone",
+    "type": "Type de zone",
+    "isActive": "Actif",
+    "requiresAttendanceTracking": "Suivi de présence requis"
+  },
+  "placeholders": {
+    "name": "Entrez le nom de la zone",
+    "description": "Décrivez brièvement cette zone",
+    "address": "Sélectionnez une adresse",
+    "parentZone": "Sélectionnez une zone parente",
+    "keywords": "Entrez des mots-clés",
+    "deliveryFeeMultiplier": "Multiplicateur de frais de livraison",
+    "deliveryZoneType": "Sélectionnez le type de zone de livraison",
+    "geolocationCoordinates": "Entrez les coordonnées géographiques",
+    "boundaries": "Définissez les limites de la zone"
+  },
+  "helpers": {
+    "name": "Nom de la zone, utilisé pour l'identification",
+    "description": "Description de la zone, utile pour les clients",
+    "address": "Adresse principale de la zone, utilisée pour la géolocalisation",
+    "parentZone": "Zone parente si cette zone est une sous-zone",
+    "keywords": "Mots-clés associés à cette zone pour la recherche",
+    "deliveryFeeMultiplier": "Multiplicateur appliqué aux frais de livraison standard",
+    "deliveryZone": "Zone de livraison pour les frais de livraison",
+    "deliveryZoneType": "Type de zone de livraison, pour la classification",
+    "geolocationCoordinates": "Coordonnées GPS pour la localisation de la zone",
+    "mapInstructions": "Utilisez la carte pour dessiner les limites de la zone",
+    "boundaries": "Définissez les limites géographiques de la zone",
+    "isActive": "Indique si la zone est active ou non",
+    "requiresAttendanceTracking": "Indique si la zone nécessite un suivi de présence"
+  },
+  "messages": {
+    "create": {
+      "success": "Zone créée avec succès",
+      "error": "Erreur lors de la création de la zone"
+    },
+    "update": {
+      "success": "Zone mise à jour avec succès",
+      "error": "Erreur lors de la mise à jour de la zone"
+    },
+    "delete": {
+      "success": "Zone supprimée avec succès",
+      "error": "Erreur lors de la suppression de la zone"
+    },
+    "deliverySettingsNotApplicable": "Les paramètres de livraison ne sont pas applicables pour ce type de zone"
+  },
+  "errors": {
+    "not_found": "Zone non trouvée",
+    "invalid_data": "Données de la zone invalides"
+  }
+}

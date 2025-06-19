@@ -2,7 +2,6 @@
 
 import DeletePopover from '@core/components/delete-popover';
 import { getStatusBadge } from '@core/components/table-utils/get-status-badge';
-import { getStockStatus } from '@core/components/table-utils/get-stock-status';
 import { routes } from '@core/config/routes';
 import EyeIcon from '@core/components/icons/eye';
 import PencilIcon from '@core/components/icons/pencil';
@@ -13,7 +12,6 @@ import { ActionIcon, Badge, Checkbox, Flex, Text, Tooltip } from 'rizzui';
 import { Article } from "@core/types/article";
 import {toCurrency} from "@core/utils/to-currency";
 import DateCell from "@core/ui/date-cell";
-import React from "../../../../../../../../api/assets/vendor/react/react.index";
 
 const columnHelper = createColumnHelper<Article>();
 
@@ -45,18 +43,12 @@ export const articlesListColumns = [
     enableSorting: true,
     cell: ({ row }) => {
       // Trouver l'image principale
-      let images = row.original.images;
-      const mainImage = row.original?.image || images && images.length > 0
-        ? images.find(img => img.id === row.original.imageId) || images[0]
-        : null;
-      
-      // URL de l'image
-      const imageUrl = mainImage?.contentUrl || '';
+      const mainImage = row.original?.image?.contentUrl || '';
       
       return (
         <Link href={routes.articles.view(row.original.id)}>
           <AvatarCard
-            src={imageUrl}
+            src={mainImage}
             name={row.original.name}
             description={row.original.reference || row.original.sku || '-'}
             avatarProps={{
@@ -75,7 +67,7 @@ export const articlesListColumns = [
     header: 'Prix',
     enableSorting: true,
     cell: ({ row }) => {
-      const currency = row.original.currency?.code || 'USD';
+      const currency = row.original.currency?.code;
       const price = row.original.price || 0;
       const isPromote = row.original.isPromote || false;
       const promotePrice = row.original.promotePrice || 0;
@@ -169,6 +161,7 @@ export const articlesListColumns = [
   }),
 
   columnHelper.display({
+    header: '',
     id: 'action',
     size: 120,
     cell: ({
@@ -220,6 +213,6 @@ export const articlesListColumns = [
           }
         />
       </Flex>
-    ),
+    )
   }),
 ];

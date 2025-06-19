@@ -1,14 +1,15 @@
 import { Title, Text, ActionIcon, Button, Popover } from "rizzui";
 import TrashIcon from "@core/components/icons/trash";
-import { PiTrashFill } from "react-icons/pi";
 
 type DeletePopoverProps = {
   title: string;
   description: string;
   onDelete?: () => void;
+  textYes?: string;
+  textNo?: string;
 };
 
-export default function DeletePopover({ title, description, onDelete }: DeletePopoverProps) {
+export default function DeletePopover({ title, description, textYes = "Yes", textNo = "No", onDelete }: DeletePopoverProps) {
   return (
     <Popover placement="left">
       <Popover.Trigger>
@@ -28,7 +29,7 @@ export default function DeletePopover({ title, description, onDelete }: DeletePo
               as="h6"
               className="mb-0.5 flex items-start text-sm text-gray-700 sm:items-center"
             >
-              <PiTrashFill className="me-1 size-[17px]" /> {title}
+              <TrashIcon className="me-1 size-[17px]" /> {title}
             </Title>
             <Text className="mb-2 leading-relaxed text-gray-500">{description}</Text>
             <div className="flex items-center justify-end">
@@ -40,7 +41,7 @@ export default function DeletePopover({ title, description, onDelete }: DeletePo
                   setOpen(false);
                 }}
               >
-                Yes
+                  {textYes}
               </Button>
               <Button
                 size="sm"
@@ -48,7 +49,7 @@ export default function DeletePopover({ title, description, onDelete }: DeletePo
                 className="h-7"
                 onClick={() => setOpen(false)}
               >
-                No
+                  {textNo}
               </Button>
             </div>
           </div>

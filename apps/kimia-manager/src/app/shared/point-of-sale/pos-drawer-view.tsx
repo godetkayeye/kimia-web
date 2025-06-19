@@ -6,7 +6,7 @@ import { Button, EmptyProductBoxIcon, Title, Text } from 'rizzui';
 import cn from '@core/utils/class-names';
 import POSOrderProducts from '@/app/shared/point-of-sale/pos-order-products';
 import DrawerHeader from '@/app/shared/drawer-header';
-import { useAmountResolver } from "@core/hooks/use-amount-resolver";
+import { useAmountResolver } from "@/hooks/use-amount-resolver";
 import { useTranslations } from "next-intl";
 import { useSelector } from "react-redux";
 import { useCreateOrderMutation } from "@core/services/orderQuery";
@@ -14,9 +14,10 @@ import OrderModalView from "@shared/point-of-sale/modal/order-modal";
 import { useModal } from "@shared/modal-views/use-modal";
 import { PaymentGateway } from "@core/config/enums";
 import {ArticleDepartment} from "@core/types/article-department";
-import {useCart} from "@/hooks/use-cart";
+import { useCart } from '@/store/quick-cart/cart.context'
 import {RootState} from "@/store";
 import {Currency} from "@core/types/currency";
+import useOrganization from "@/hooks/use-organization";
 
 type POSOrderTypes = {
   className?: string;
@@ -147,7 +148,7 @@ export function PriceCalculation() {
   {
     const t = useTranslations("");
     const { convertAmountCurrency } = useAmountResolver();
-    const currency: Currency = useSelector((state: RootState) => state.currenciesReducer.current);
+    const {currentCurrency} = useOrganization();
 
     const { subTotal, total } = useCart();
 
@@ -155,7 +156,7 @@ export function PriceCalculation() {
       <div className="mb-7 space-y-3.5">
         <p className="flex items-center justify-between">
           <span className="text-gray-500">{t("pos.order.subtotal")}</span>
-          <span className="font-medium text-gray-900">{convertAmountCurrency(subTotal, currency.code)}</span>
+          <span className="font-medium text-gray-900">{convertAmountCurrency(subTotal, currentCurrency?.code)}</span>
         </p>
         {/*<p className="flex items-center justify-between">
         <span className="text-gray-500">{t("pos.order.tax")}</span>
@@ -163,11 +164,11 @@ export function PriceCalculation() {
       </p>*/}
         <p className="flex items-center justify-between border-t border-gray-300 pt-3.5 text-base font-semibold">
           <span className="text-gray-900">{t("pos.order.total_with_currency", { currency: 'USD' })}:</span>
-          <span className="text-gray-900">{convertAmountCurrency(total, currency.code, "USD")}</span>
+          <span className="text-gray-900">{convertAmountCurrency(total, currentCurrency?.code, "USD")}</span>
         </p>
         <p className="flex items-center justify-between border-gray-300 text-base font-semibold">
           <span className="text-gray-900">{t("pos.order.total_with_currency", { currency: 'CDF' })}:</span>
-          <span className="text-gray-900">{convertAmountCurrency(total, currency.code, "CDF")}</span>
+          <span className="text-gray-900">{convertAmountCurrency(total, currentCurrency?.code, "CDF")}</span>
         </p>
       </div>
     );

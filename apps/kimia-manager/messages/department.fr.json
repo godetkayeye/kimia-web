@@ -1,0 +1,164 @@
+{
+  "title": "Départements",
+  "create": "Créer un département",
+  "edit": "Modifier le département",
+  "selectAll": "Sélectionner tous les départements",
+  "selectRow": "Sélectionner ce département",
+  "actionsCount": "{count} actions",
+  "sections": {
+    "generalInfo": "Informations générales",
+    "generalInfoDesc": "Informations de base du département",
+    "deliverySettings": "Paramètres de livraison",
+    "deliverySettingsDesc": "Configuration des frais de livraison",
+    "actions": "Actions",
+    "actionsDesc": "Actions possibles pour ce département",
+    "configurations": "Configurations",
+    "configurationDesc": "Configurations avancées du département"
+  },
+  "fields": {
+    "name": "Nom du département",
+    "description": "Description",
+    "isActive": "Département actif",
+    "isBookable": "Réservable pour livraison",
+    "deliveryFeeMethod": "Méthode de calcul des frais",
+    "flatRate": "Tarif fixe",
+    "baseRate": "Tarif de base",
+    "ratePerKg": "Tarif par kg",
+    "ratePerKm": "Tarif par km",
+    "actionName": "Nom de l'action",
+    "actionType": "Type d'action",
+    "requirement": "Conditions requises",
+    "departmentToSend": "Département destinataire",
+    "statusToUpdate": "Statut à appliquer",
+    "notificationMessage": "Message de notification",
+    "timeBased": "Basé sur le temps",
+    "weightBased": "Basé sur le poids",
+    "distanceBased": "Basé sur la distance",
+    "parent": "Département parent",
+    "departmentType": "Type de département",
+    "refCounter": "Compteur de référence",
+    "refSyntax": "Syntaxe de référence",
+    "defaultStockAlertThreshold": "Seuil d'alerte de stock par défaut",
+    "hasCustomDeliveryFees": "A des frais de livraison personnalisés",
+    "baseDeliveryFee": "Frais de livraison de base",
+    "deliveryZones": "Zones de livraison",
+    "customZones": "Zones personnalisées",
+    "zonePattern": "Motif de zone",
+    "zoneFee": "Frais supplémentaires"
+  },
+  "placeholders": {
+    "name": "Entrez le nom du département",
+    "description": "Décrivez brièvement ce département",
+    "deliveryFeeMethod": "Sélectionnez une méthode",
+    "flatRate": "Montant fixe",
+    "baseRate": "Tarif de base",
+    "ratePerKg": "Tarif par kg",
+    "ratePerKm": "Tarif par km",
+    "actionName": "Nom de l'action",
+    "actionType": "Sélectionnez un type",
+    "requirement": "Conditions pour effectuer cette action",
+    "departmentToSend": "Sélectionnez un département",
+    "statusToUpdate": "Sélectionnez un statut",
+    "notificationMessage": "Message à envoyer",
+    "timeBased": "Entrez le tarif basé sur le temps",
+    "weightBased": "Entrez le tarif basé sur le poids",
+    "distanceBased": "Entrez le tarif basé sur la distance",
+    "parent": "Sélectionnez un département parent",
+    "departmentType": "Sélectionnez un type de département",
+    "refCounter": "Compteur de référence",
+    "refSyntax": "Entrez la syntaxe de référence (ex: DPT-{counter})",
+    "defaultStockAlertThreshold": "Seuil d'alerte de stock par défaut",
+    "baseDeliveryFee": "Entrez les frais de livraison de base",
+    "deliveryZones": "Sélectionnez les zones de livraison",
+    "zonePattern": "Entrez le motif de la zone (ex: 12345)"
+  },
+  "helpers": {
+    "isActive": "Un département inactif ne sera pas visible dans les listes",
+    "isBookable": "Permet de réserver ce département pour des livraisons",
+    "hasCustomDeliveryFees": "Activez cette option pour définir des frais de livraison personnalisés pour ce département",
+    "refCounter": "Utilisé pour générer des références uniques incrémentés pour les commandes de ce département.",
+    "refSyntax": "Utilisée pour identifier les factures, commandes, etc.",
+    "defaultStockAlertThreshold": "Seuil d'alerte de stock par défaut pour les articles de ce département",
+    "baseDeliveryFee": "Frais de livraison de base pour ce département",
+    "deliveryZones": "Sélectionnez les zones de livraison applicables pour ce département",
+    "zonePattern": "Motif de la zone, utilisé pour la correspondance",
+    "zoneFee": "Frais supplémentaires à appliquer pour cette zone"
+  },
+  "deliveryMethods": {
+    "free": "Gratuit",
+    "flatRate": "Tarif fixe",
+    "weightBased": "Basé sur le poids",
+    "distanceBased": "Basé sur la distance",
+    "timeBased": "Basé sur le temps"
+  },
+  "deliverySettings": {
+    "notBookable": "Ce département n'est pas réservable pour les livraisons. Activez l'option 'Réservable pour livraison' pour configurer les paramètres de livraison."
+  },
+  "actionTypes": {
+    "forward": "Transférer",
+    "updateStatus": "Mettre à jour le statut",
+    "notify": "Notifier",
+    "validate": "Valider",
+    "reject": "Rejeter"
+  },
+  "statuses": {
+    "pending": "En attente",
+    "processing": "En cours de traitement",
+    "completed": "Terminé",
+    "rejected": "Rejeté",
+    "cancelled": "Annulé"
+  },
+  "actions": {
+    "create": "Créer le département",
+    "update": "Mettre à jour",
+    "add": "Ajouter une action",
+    "addZone": "Ajouter une zone de livraison"
+  },
+  "notifications": {
+    "created": "Département créé avec succès",
+    "updated": "Département mis à jour avec succès"
+  },
+  "types": {
+    "STANDARD": "Département Standard",
+    "WAREHOUSE": "Entrepôt",
+    "SALES": "Ventes",
+    "ADMIN": "Administration",
+    "ACCOUNTING": "Comptabilité",
+    "HR": "Ressources Humaines",
+    "IT": "Informatique",
+    "LOGISTICS": "Logistique",
+    "PRODUCTION": "Production",
+    "QUALITY": "Qualité",
+    "RD": "Recherche et Développement",
+    "MARKETING": "Marketing",
+    "CUSTOMER_SERVICE": "Service Client"
+  },
+  "delete": {
+    "title": "Supprimer le département",
+    "message": "Êtes-vous sûr de vouloir supprimer ce département ? Toutes les données associées seront perdues."
+  },
+  "columns": {
+    "name": "Nom du département",
+    "type": "Type",
+    "description": "Description",
+    "status": "Statut",
+    "bookable": "Réservable",
+    "booked": "Réservé",
+    "actions": "Actions",
+    "created_at": "Créé le",
+    "updated_at": "Mis à jour le",
+    "departmentType": "Type de département"
+  },
+  "status": {
+    "active": "Actif",
+    "inactive": "Inactif"
+  },
+  "bookable": {
+    "yes": "Oui",
+    "no": "Non"
+  },
+  "booked": {
+    "yes": "Réservé",
+    "available": "Disponible"
+  }
+}

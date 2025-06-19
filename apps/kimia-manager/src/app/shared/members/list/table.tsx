@@ -8,10 +8,11 @@ import { columns } from './columns';
 import Filters from './filters';
 import { exportToCSV } from '@core/utils/export-to-csv';
 import { useDeleteMemberMutation, useGetMembersQuery } from "@core/services/memberQuery";
-import { Member } from "@core/types/member";
+import { Member, MemberStatus } from '@core/types/member'
 import toast from "react-hot-toast";
 import dayjs from 'dayjs';
 import type { ButtonProps } from 'rizzui';
+import { useTranslations } from 'next-intl';
 
 interface MemberTableProps {
     isWithFilter?: boolean;
@@ -42,30 +43,31 @@ export default function MemberTable({
     onExportSuccess,
     exportButtonProps = {},
 }: MemberTableProps) {
+    const t = useTranslations('member');
+    const tCommon = useTranslations('common');
+    
     const [deleteMember] = useDeleteMemberMutation();
     const { data = [], isLoading, error } = useGetMembersQuery({});
     const [tableData, setTableData] = useState<Member[]>([]);
 
     const {
-        label = 'Exporter',
-        showCount = true,
         hideWhenNoSelection = true
     } = exportButtonProps;
 
     const handleDeleteRow = async (row: any) => {
         try {
             await deleteMember(row.id).unwrap();
-            toast.success('Membre supprimé avec succès');
+            toast.success(t('notifications.deleted'));
             onDeleteSuccess?.();
         } catch (error) {
-            toast.error('Une erreur est survenue lors de la suppression');
+            toast.error(tCommon('errors.delete'));
             console.error(error);
         }
     };
 
     const { table, setData } = useTanStackTable({
         tableData,
-        columnConfig: columns,
+        columnConfig: columns(),
         options: {
             initialState: {
                 pagination: {
@@ -95,36 +97,36 @@ export default function MemberTable({
 
     function handleExportData() {
         if (selectedData.length === 0) {
-            toast.error('Veuillez sélectionner au moins une ligne');
+            toast.error(tCommon('errors.selectAtLeastOneRow'));
             return;
         }
 
         exportToCSV(
             selectedData,
-            'ID,Nom complet,Profil,Statut,Date création,Date modification',
+            'ID,' + tCommon('text-full-name') + ',' + tCommon('text-profile') + ',' + 
+            tCommon('text-status') + ',' + tCommon('text-created-at') + ',' + tCommon('text-updated-at'),
             `members_data_${selectedData.length}`,
             (item: Member): any => ({
                 id: item.id,
-                fullName: item.user.fullName,
-                profile: item.profile.label,
-                status: item.status === 'A' ? 'Actif' : 'Inactif',
+                fullName: item.fullName || item.firstname + ' ' + item.lastname || '-',
+                profile: item?.profile?.label || '-',
+                status: t('status.' + item.status.toLowerCase()),
                 createdAt: dayjs(item.createdAt).format('DD/MM/YYYY'),
                 updatedAt: dayjs(item.updatedAt).format('DD/MM/YYYY'),
             })
         );
         
-        toast.success(`${selectedData.length} membre(s) exporté(s) avec succès`);
+        toast.success(t('notifications.exported', { count: selectedData.length }));
         onExportSuccess?.();
     }
 
     const shouldShowExportButton = () => {
         if (!isWithExport) return false;
         return !(hideWhenNoSelection && selectedData.length === 0);
-
     };
 
     if (error) {
-        return <div className="p-4 text-center text-red-500">Une erreur est survenue lors du chargement des données</div>;
+        return <div className="p-4 text-center text-red-500">{tCommon('errors.loading')}</div>;
     }
 
     return (

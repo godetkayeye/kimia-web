@@ -12,9 +12,11 @@ import { useSelector } from "react-redux"
 import { Button, Input, Select, Text, Title } from "rizzui"
 import {ArticleDepartment} from "@core/types/article-department";
 import {RootState} from "@/store";
-import {useCart} from "@/hooks/use-cart";
+import { useCart } from '@/store/quick-cart/cart.context'
 import {useModal} from "@shared/modal-views/use-modal";
 import {mobileCashFormSchema, MobileCashFormSchema} from "@/validators/mobile-cash-form.schema";
+import useOrganization from "@/hooks/use-organization";
+import {useGetCurrenciesQuery} from "@core/services/currencyQuery";
 
 export const mobileCashOperators = [
   {
@@ -41,14 +43,16 @@ const initialState: MobileCashFormSchema = {
 }
 
 export default function MobileCashPaymentMethod() {
-  const t = useTranslations()
-  const { currencies }: { currencies: Currency[] } = useSelector((state: RootState) => state.currenciesReducer)
+  //const {currentCurrency} = useOrganization();
+  const {data: currencies = []} = useGetCurrenciesQuery();
+
   const [selectedOperator, setSelectedOperator] = useState<unknown>()
-  const cartState = useSelector((state: RootState) => state.cartReducer.cart);
+  const cartState = useSelector((state: RootState) => state.cart);
   const [createOrder, { isLoading }] = useCreateOrderMutation();
   const [currency, setCurrency] = useState<Currency>()
   const {resetCart} = useCart()
   const { closeModal } = useModal()
+  const t = useTranslations()
 
   const isDisabled = useMemo(() => {
     return isLoading || !currency || !selectedOperator

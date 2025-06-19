@@ -1,0 +1,10 @@
+{
+  "available_carts": "Available carts",
+  "add_cart": "Add a cart",
+  "add_new_cart": "Create a new cart",
+  "cart_name": "Cart name",
+  "remove_cart": "Remove this cart",
+  "default_cart": "Main cart",
+  "bookable_departments": "Bookable departments",
+  "carts": "Carts"
+}

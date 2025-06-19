@@ -115,7 +115,7 @@ function useAuth(): UseAuthReturn {
     // Si l'utilisateur est admin ou a un rôle de management, retourner true
     if (user?.roles?.includes('ROLE_ADMIN') || 
         user?.roles?.includes('ROLE_SUPER_ADMIN') || 
-        user?.roles?.some(role => role.startsWith('ROLE_') && role.endsWith('_MANAGEMENT'))) {
+        user?.roles?.some((role: any) => role.startsWith('ROLE_') && role.endsWith('_MANAGEMENT'))) {
       return true;
     }
     
@@ -172,7 +172,7 @@ function useAuth(): UseAuthReturn {
   const isPhoneVerified = user?.isPhoneVerified ?? false;
   const isFullyVerified = isEmailVerified && isPhoneVerified;
 
-  return {
+  return <UseAuthReturn>{
     user,
     member,
     signOut,

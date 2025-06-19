@@ -20,6 +20,8 @@ export const LOCALE_FLAGS: Record<Locale, string> = {
 export const tokenCookiesKey = PERSIST_STORE_NAME + 'TokenKey'
 export const organizationCookiesKey = PERSIST_STORE_NAME + 'OrganizationKey'
 export const userStorageKey = PERSIST_STORE_NAME + '-user'
+export const currentCurrencyKey = PERSIST_STORE_NAME + '-current-currency'
+export const currentDepartmentKey = PERSIST_STORE_NAME + '-current-department'
 
 
 

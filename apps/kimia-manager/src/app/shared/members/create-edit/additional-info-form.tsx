@@ -1,7 +1,8 @@
 import {Controller, useFormContext} from 'react-hook-form';
-import HorizontalFormBlockWrapper from "@shared/account-settings/horiozontal-block";
 import TagInput from "@core/components/atoms/tag-input";
 import dynamic from 'next/dynamic';
+import FormGroup from '@shared/form-group'
+import HorizontalFormBlockWrapper from '@shared/horiozontal-block'
 
 const QuillEditor = dynamic(() => import('@core/ui/quill-editor'), {
     ssr: false,

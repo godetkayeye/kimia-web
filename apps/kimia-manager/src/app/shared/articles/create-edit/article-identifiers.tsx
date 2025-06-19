@@ -54,7 +54,7 @@ export default function ArticleIdentifiers({className}: ArticleIdentifiersProps)
                 <Controller
                     name="generateBarcode"
                     control={control}
-                    render={({field: {value, onChange}}) => (
+                    render={({ field: { value, onChange } }) => (
                         <div className="col-span-full flex items-center">
                             <Switch
                                 label="Générer un code-barres automatiquement"
@@ -77,7 +77,7 @@ export default function ArticleIdentifiers({className}: ArticleIdentifiersProps)
                     <Controller
                         name="barcode"
                         control={control}
-                        render={({field: {value, onChange}}) => (
+                        render={({ field: { value, onChange } }) => (
                             <Input
                                 label="Code-barres"
                                 placeholder="Entrez le code-barres"
@@ -95,7 +95,7 @@ export default function ArticleIdentifiers({className}: ArticleIdentifiersProps)
                     <Controller
                         name="barcodeType"
                         control={control}
-                        render={({field}) => (
+                        render={({ field }) => (
                             <Select
                                 label="Type de code-barres"
                                 placeholder="Sélectionnez un type"
@@ -151,7 +151,7 @@ export default function ArticleIdentifiers({className}: ArticleIdentifiersProps)
                 <Controller
                     name="weight"
                     control={control}
-                    render={({field}) => (
+                    render={({ field }) => (
                         <Input
                             label="Poids (kg)"
                             type="number"

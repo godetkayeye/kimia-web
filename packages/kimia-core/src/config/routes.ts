@@ -34,21 +34,73 @@ export const routes = {
         index: "/self",
         profile: "/self/profile",
         settings: "/self/settings",
+        create: {
+            organization: "/self/create/organization",
+        },
     },
     project: {
         dashboard: "/app/dashboard",
         list: "/app/projects",
         create: "/app/project/create",
     },
-    organization: {
+    organizations: {
         dashboard: "/app",
-        create: "/app/organization/create",
+        create: "/app/organizations/create",
+        settings: {
+            general: `/app/settings`,
+            theme: `/app/settings/theme`,
+            schedules: `/app/settings/schedules`,
+            billing: `/app/settings/billing`,
+            notifications: `/app/settings/notifications`,
+            integrations: `/app/settings/integrations`,
+            devices: `/app/settings/devices`,
+            currencies: `/app/settings/currencies`,
+        },
     },
     departments: {
         list: "/app/departments/list",
         create: "/app/departments/create",
         view: (id: string) => `/app/departments/${id}`,
         edit: (id: string) => `/app/departments/${id}/edit`,
+
+        actions: {
+            list: "/app/departments/actions/list",
+            create: "/app/departments/actions/create",
+            view: (id: string) => `/app/departments/actions/${id}`,
+            edit: (id: string) => `/app/departments/actions/${id}/edit`,
+        },
+        workflows: {
+            list: "/app/departments/workflows/list",
+            create: "/app/departments/workflows/create",
+            view: (id: string) => `/app/departments/workflows/${id}`,
+            edit: (id: string) => `/app/departments/workflows/${id}/edit`,
+        },
+        types: {
+            list: "/app/departments/types/list",
+            create: "/app/departments/types/create",
+            view: (id: string) => `/app/departments/types/${id}`,
+            edit: (id: string) => `/app/departments/types/${id}/edit`,
+        },
+    },
+    zones: {
+        list: "/app/zones/list",
+        create: "/app/zones/create",
+        view: (id: string) => `/app/zones/${id}`,
+        edit: (id: string) => `/app/zones/${id}/edit`,
+        upload: "/app/zones/upload",
+
+        access: {
+            list: "/app/zones/access/list",
+            create: "/app/zones/access/create",
+            view: (id: string) => `/app/zones/access/${id}`,
+            edit: (id: string) => `/app/zones/access/${id}/edit`,
+        },
+        addresses: {
+            list: "/app/zones/addresses/list",
+            create: "/app/zones/addresses/create",
+            view: (id: string) => `/app/zones/addresses/${id}`,
+            edit: (id: string) => `/app/zones/addresses/${id}/edit`,
+        },
     },
     tasks: {
         overview: "/app/tasks",
@@ -153,6 +205,30 @@ export const routes = {
             edit: (id: string | number, locale?: string) => withLocale(`/app/members/profiles/${id}/edit`, locale),
             permissions: "/app/members/profiles/permissions"
         }
+    },
+    cards: {
+        root: '/app/cards/list',
+        list: '/app/cards/list',
+        create: '/app/cards/create',
+        view: (id: string) => `/app/cards/${id}`,
+        edit: (id: string) => `/app/cards/${id}/edit`,
+        generate: (id: string) => `/app/cards/${id}/generate`,
+        designs: {
+            root: '/app/cards/designs',
+            create: '/app/cards/designs/create',
+            edit: (id: string) => `/app/cards/designs/${id}/edit`,
+        },
+        types: {
+            root: '/app/cards/types',
+            create: '/app/cards/types/create',
+            edit: (id: string) => `/app/cards/types/${id}/edit`,
+        },
+    },
+    tickets: {
+        list: "/app/tickets/list",
+        create: "/app/tickets/create",
+        view: (id: string) => `/app/tickets/${id}`,
+        edit: (id: string) => `/app/tickets/${id}/edit`,
     },
     eCommerce: {
         dashboard: "/ecommerce",

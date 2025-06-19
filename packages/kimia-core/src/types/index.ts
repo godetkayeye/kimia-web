@@ -392,3 +392,7 @@ export type PaymentCard = {
     wallets: CardWallet[]
     passwordRequired?: boolean
 }
+export type ProductColor = {
+    name?: string;
+    code?: string;
+};

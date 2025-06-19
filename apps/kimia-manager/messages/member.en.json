@@ -1,0 +1,78 @@
+{
+  "sections": {
+    "contractualInfo": "Contractual Information",
+    "contractualInfoDesc": "Contract details and working conditions"
+  },
+  "contracts": {
+    "contract_type": {
+      "CDI": "Permanent contract",
+      "CDD": "Fixed-term contract",
+      "STAGE": "Internship",
+      "FREELANCE": "Freelance / Independent",
+      "INTERIM": "Temporary work",
+      "APPRENTISSAGE": "Apprenticeship",
+      "CONSULTANT": "Consultant"
+    },
+    "fields": {
+      "contract_type": "Contract type",
+      "start_date": "Start date",
+      "end_date": "End date",
+      "salary": "Salary",
+      "currency": "Currency",
+      "job_title": "Position / Role",
+      "work_schedule": "Work schedule",
+      "payment_details": "Payment details",
+      "payment_frequency": "Payment frequency",
+      "payment_day": "Payment day",
+      "payment_weekday": "Payment weekday"
+    },
+    "placeholders": {
+      "contract_type": "Select a contract type",
+      "start_date": "Select a date",
+      "end_date": "Select a date",
+      "salary": "Ex: 45000",
+      "currency": "Select a currency",
+      "job_title": "Ex: Full Stack Developer",
+      "work_schedule": "Select a schedule",
+      "payment_frequency": "Select a frequency",
+      "payment_day": "Select a day",
+      "payment_weekday": "Select a day"
+    },
+    "payment_frequency": {
+      "monthly": "Monthly",
+      "biweekly": "Biweekly",
+      "weekly": "Weekly",
+      "quarterly": "Quarterly",
+      "annually": "Annually",
+      "last_day": "Last day of month"
+    },
+    "work_schedule": {
+      "full_time": "Full time",
+      "part_time": "Part time",
+      "flexible": "Flexible hours",
+      "remote": "Remote work",
+      "full_time_note": "Standard organization hours will be applied",
+      "fields": {
+        "work_days": "Working days",
+        "start_time": "Start time",
+        "end_time": "End time",
+        "remote_location": "Remote location"
+      },
+      "placeholders": {
+        "work_days": "Select days",
+        "start_time": "09:00",
+        "end_time": "18:00",
+        "remote_location": "Ex: Home, Coworking space..."
+      },
+      "days": {
+        "monday": "Monday",
+        "tuesday": "Tuesday",
+        "wednesday": "Wednesday",
+        "thursday": "Thursday",
+        "friday": "Friday",
+        "saturday": "Saturday",
+        "sunday": "Sunday"
+      }
+    }
+  }
+}

@@ -1,7 +1,7 @@
 "use client";
 
 import { Link } from "@/i18n/routing";
-import { routes } from "@/config/routes";
+import { routes } from "@core/config/routes";
 import cn from "@core/utils/class-names";
 import Image from "next/image";
 import { usePathname } from "next/navigation";

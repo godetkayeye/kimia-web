@@ -21,6 +21,30 @@ export enum DepartmentTypeCode {
     CUSTOMER_SERVICE = 'CUSTOMER_SERVICE',
 }
 
+export enum DepartmentStatusEnum {
+    PENDING = 'PENDING',
+    PROCESSING = 'PROCESSING',
+    COMPLETED = 'COMPLETED',
+    REJECTED = 'REJECTED',
+    CANCELLED = 'CANCELLED'
+}
+
+export enum DepartmentActionTypeEnum {
+    FORWARD = 'FORWARD',
+    UPDATE_STATUS = 'UPDATE_STATUS',
+    NOTIFY = 'NOTIFY',
+    VALIDATE = 'VALIDATE',
+    REJECT = 'REJECT'
+}
+
+export enum ShippingFeeMethodEnum {
+    FREE = 'FREE',
+    FLAT_RATE = 'FLAT_RATE',
+    WEIGHT_BASED = 'WEIGHT_BASED',
+    DISTANCE_BASED = 'DISTANCE_BASED',
+    TIME_BASED = 'TIME_BASED',
+}
+
 export interface DepartmentType {
     id: string;
     name: string;
@@ -34,6 +58,37 @@ export interface DepartmentType {
     deletedBy?: Member;
     deletedAt?: string;
     isDeleted?: boolean;
+}
+
+// Interface pour les zones de livraison personnalisées
+interface DeliveryZone {
+    pattern: string;
+    fee: number;
+}
+
+// Interface pour la configuration de livraison
+interface DeliveryConfig {
+    flatRate?: number;
+    baseRate?: number;
+    ratePerKg?: number;
+    ratePerKm?: number;
+    timeBased?: number;
+    freeDeliveryThreshold?: number;
+    baseFee?: number;
+    feePerKg?: number;
+    zones: DeliveryZone[];
+}
+
+// Interface pour les actions spécifiques
+interface SpecificAction {
+    id?: string;
+    label: string;
+    type: string;
+    requirement?: string;
+    departmentToSendId?: string | null;
+    officeToSendId?: string | null;
+    statusToUpdate?: string | null;
+    notificationMessage?: string;
 }
 
 export interface Department {
@@ -62,6 +117,14 @@ export interface Department {
     deletedAt?: string;
     isDeleted?: boolean;
     defaultStockAlertThreshold?: number;
+    hasCustomDeliveryFees: boolean;
+    baseDeliveryFee?: number;
+    deliveryFeeMethod?: ShippingFeeMethodEnum;
+    deliveryConfig?: DeliveryConfig;
+    deliveryZones: string[];
+    specificActions: SpecificAction[];
+    refSyntax?: string;
+    refCounter?: number;
 }
 
 export interface CreateDepartmentDto {
@@ -71,16 +134,17 @@ export interface CreateDepartmentDto {
     departmentType?: string; // ID du type de département
     isActive?: boolean;
     defaultStockAlertThreshold?: number;
+    hasCustomDeliveryFees?: boolean;
+    baseDeliveryFee?: number;
+    deliveryFeeMethod?: ShippingFeeMethodEnum;
+    deliveryConfig?: DeliveryConfig;
+    deliveryZones?: string[];
+    specificActions?: SpecificAction[];
 }
 
 export interface UpdateDepartmentDto {
     id: string;
-    name?: string;
-    description?: string;
-    parent?: string;
-    departmentType?: string;
-    isActive?: boolean;
-    defaultStockAlertThreshold?: number;
+    data: Partial<CreateDepartmentDto>;
 }
 
 // Interface pour les actions de département

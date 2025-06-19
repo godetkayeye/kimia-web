@@ -8,7 +8,7 @@ const phoneRegex = /^[+]?[(]?[0-9]{3}[)]?[-\s.]?[0-9]{3}[-\s.]?[0-9]{4,6}$/;
 export const updateMemberSchema = z.object({
     firstname: z.string().min(1, { message: messages.firstNameRequired }),
     lastname: z.string().min(1, { message: messages.lastNameRequired }),
-    surname: z.string().optional(),
+    postname: z.string().optional(),
     
     // Contact personnel
     phone: z.string()
@@ -42,9 +42,12 @@ export const updateMemberSchema = z.object({
     }).optional(),
 
     // Affectation
-    profile: z.string().min(1, { message: messages.profileRequired }).optional(),
-    department: z.string().min(1, { message: messages.departmentRequired }).optional(),
     permissions: z.array(z.string()).min(1, { message: messages.permissionsRequired }),
+    country: z.string().optional(),
+
+    profile: z.string(),
+    department: z.string().optional(),
+    manager: z.string().optional(),
 
     // Compétences et tags
     skills: z.array(z.string()).optional(),

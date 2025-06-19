@@ -1,13 +1,13 @@
 'use client';
 
-import DateFiled from '@/components/controlled-table/date-field';
-import StatusField from '@/components/controlled-table/status-field';
-import { FilterDrawerView } from '@/components/controlled-table/table-filter';
-import { getStatusColors } from '@/components/table-utils/get-status-color';
-import ToggleColumns from '@/components/table-utils/toggle-columns';
+import DateFiled from '@core/components/controlled-table/date-field';
+import StatusField from '@core/components/controlled-table/status-field';
+import { FilterDrawerView } from '@core/components/controlled-table/table-filter';
+import { getStatusColors } from '@core/components/table-utils/get-status-color';
+import ToggleColumns from '@core/components/table-utils/toggle-columns';
 import { paymentMethods, shippingStatuses } from '@/data/shipment-data';
 import cn from '@core/utils/class-names';
-import { getDateRangeStateValues } from '@/utils/get-formatted-date';
+import { getDateRangeStateValues } from '@core/utils/get-formatted-date';
 import { type Table as ReactTableType } from '@tanstack/react-table';
 import { useState } from 'react';
 import {

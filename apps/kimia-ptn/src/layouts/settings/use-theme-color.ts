@@ -88,13 +88,7 @@ export function useApplyColorPreset<T extends Record<string, any>>(
       colorForeground = colorPresets.foreground;
     }
 
-    updateThemeColor(
-      colorLighter,
-      colorLight,
-      colorDefault,
-      colorDark,
-      colorForeground
-    );
+    updateThemeColor(colorLighter, colorLight, colorDefault, colorDark, colorForeground);
 
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [colorPresets]);

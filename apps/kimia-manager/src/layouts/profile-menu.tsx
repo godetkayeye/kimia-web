@@ -91,7 +91,7 @@ function DropdownMenu({ user, photoDefault }: { user?: User | null, photoDefault
     },
     {
       name: "text-account-settings",
-      href: routes.self.settings,
+      href: routes.organizations.settings.general,
     },
     {
       name: "text-activity-log",

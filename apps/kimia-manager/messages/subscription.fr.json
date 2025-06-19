@@ -1,0 +1,11 @@
+{
+  "subscription": {
+    "title": "Abonnements",
+    "billingPeriod": {
+      "monthly": "Mensuel",
+      "quarterly": "Trimestriel",
+      "biannual": "Semestriel",
+      "annual": "Annuel"
+    }
+  }
+}

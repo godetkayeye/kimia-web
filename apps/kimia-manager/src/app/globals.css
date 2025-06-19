@@ -1,0 +1,26 @@
+/* Styles pour l'éditeur de syntaxe de référence */
+.ref-syntax-editor .ref-syntax-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  border-bottom: none;
+}
+
+.ref-syntax-editor textarea {
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+}
+
+.ref-syntax-editor .preview-container {
+  margin-top: 0.75rem;
+  border: 1px solid #e5e7eb;
+  border-radius: 0.375rem;
+  padding: 0.5rem;
+  background-color: #f9fafb;
+}
+
+.dark .ref-syntax-editor .preview-container {
+  border-color: #374151;
+  background-color: #1f2937;
+}

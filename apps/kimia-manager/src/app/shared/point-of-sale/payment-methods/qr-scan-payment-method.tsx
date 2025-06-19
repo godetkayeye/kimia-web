@@ -12,17 +12,15 @@ import { useGetCardQuery } from "@core/services/cardQuery";
 import { PaymentGateway } from "@core/config/enums";
 import toast from "react-hot-toast";
 import { useTranslations } from "next-intl";
-import { generateReference } from "@core/utils/generate-unique-string";
 import { skipToken } from "@reduxjs/toolkit/query";
 import useOrganization from "@/hooks/use-organization";
-import {CreateOrderDto, OrderStatusEnum} from "@core/types/order";
+import {CreateOrderDto} from "@core/types/order";
 import {current} from "@reduxjs/toolkit";
-import { useCurrency } from "@core/hooks/use-currency";
 import {ArticleDepartment} from "@core/types/article-department";
 import {RootState} from "@/store";
 import {LoadingSpinner} from "@/layouts/loading-spinner";
 import { useModal } from "@/app/shared/modal-views/use-modal";
-import {useCart} from "@/hooks/use-cart";
+import { useCart } from '@/store/quick-cart/cart.context'
 import PhysicalCard from "@/components/cards/physical-card";
 
 interface QrScanPaymentMethodProps {
@@ -36,13 +34,12 @@ export default function QrScanPaymentMethod({ total }: QrScanPaymentMethodProps)
   const [showSolde, setShowSolde] = useState<boolean>(false);
   const [retryCount, setRetryCount] = useState(0);
   const MAX_RETRIES = 3;
-  const { organization } = useOrganization();
-  const { currentCurrency } = useCurrency();
+  const { organization, currentCurrency } = useOrganization();
   const { resetCart } = useCart();
   const { closeModal } = useModal();
 
   // Hooks
-  const cartState = useSelector((state: RootState) => state.cartReducer.cart);
+  const cartState = useSelector((state: RootState) => state.cart);
   const [createOrder, { isLoading: isCreatingOrder }] = useCreateOrderMutation();
   const processedToken = token ? exportCardToken(token) : undefined;
   const { 
@@ -89,7 +86,7 @@ export default function QrScanPaymentMethod({ total }: QrScanPaymentMethodProps)
 
     const orderDto: CreateOrderDto = {
       items: cartState.items.map((article: ArticleDepartment) => ({
-        article: article.id.toString(),
+        article: `/api/article_departments/${article.id.toString()}`,
         quantity: article.quantity ?? 1,
         amount: article.price ?? 0
       })),
@@ -97,12 +94,10 @@ export default function QrScanPaymentMethod({ total }: QrScanPaymentMethodProps)
       name: "", 
       phone: "",
       method: PaymentGateway.SCAN_QR,
-      currency: currentCurrency?.code,
+      currency: `api/currencies/${cartState.currency.id}`,
       sourceAccount: processedToken,
-      department: cartState?.table,
-      reference: generateReference('QR'),
+      department: ` api/departments/${cartState?.table}`,
       isDeliverable: false,
-      status: OrderStatusEnum.WAITING
     };
 
     try {

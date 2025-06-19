@@ -13,6 +13,7 @@ import {
     addCombination as addCombinationUtil,
     removeCombination as removeCombinationUtil,
     calculateCombinationsTotal,
+    calculateGrandTotal,
 } from '@core/utils/cart-utils';
 import { LOCALE_DEFAULT } from "@core/config/constants";
 
@@ -51,14 +52,8 @@ const updateCartState = (state: CartState, items: ArticleDepartment[], combinati
     state.totalItems = calculateTotalItems(items) + combinations.length;
     state.totalUniqueItems = calculateUniqueItems(items) + combinations.length;
     
-    // Calculer le total des articles individuels
-    const itemsTotal = calculateTotal(items);
-    
-    // Calculer le total des combinaisons
-    const combinationsTotal = calculateCombinationsTotal(combinations);
-    
-    // Total global
-    state.total = itemsTotal + combinationsTotal;
+    // Utiliser la fonction calculateGrandTotal avec la devise actuelle
+    state.total = calculateGrandTotal(items, combinations, state.currency.code);
     state.subTotal = state.total; // Peut être modifié si besoin de calculs différents
 };
 
@@ -80,11 +75,11 @@ const cart = createSlice({
             updateCartState(state, items, state.combinations);
         },
 
-        addItemByScan: (state, action: PayloadAction<{ shortcode?: string; articles: ArticleDepartment[] }>) => {
+        addItemByScan: (state, action: PayloadAction<{ barcode?: string; articles: ArticleDepartment[] }>) => {
             const items = addItemByScanUtil(
                 action.payload.articles,
                 state.items,
-                action.payload.shortcode
+                action.payload.barcode
             );
             updateCartState(state, items, state.combinations);
         },
@@ -122,7 +117,8 @@ const cart = createSlice({
         updateCartCurrency: (state, action: PayloadAction<Currency>) => {
             state.currency = action.payload;
             // Recalculer les totaux avec le nouveau taux de change
-            updateCartState(state, state.items, state.combinations);
+            state.total = calculateGrandTotal(state.items, state.combinations, action.payload.code);
+            state.subTotal = state.total;
         },
 
         updateCartLanguage: (state, action: PayloadAction<string>) => {
@@ -145,6 +141,11 @@ const cart = createSlice({
         },
 
         resetCart: () => initialState,
+
+        updateCartTotal: (state, action: PayloadAction<number>) => {
+            state.total = action.payload;
+            state.subTotal = action.payload; // Mettre à jour également le sous-total si nécessaire
+        },
     },
 });
 
@@ -173,6 +174,7 @@ export const {
     selectTable,
     loadSavedCart,
     resetCart,
+    updateCartTotal,
 } = cart.actions;
 
 export default cart.reducer;

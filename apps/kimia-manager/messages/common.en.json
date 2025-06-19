@@ -1,0 +1,31 @@
+{
+  "chat": {
+    "title": "Chat",
+    "search-placeholder": "Search...",
+    "loading-contacts": "Loading contacts...",
+    "no-results": "No results found",
+    "welcome-bot": "Hello! How can I help you today?",
+    "welcome-member": "Starting your conversation with {name}.",
+    "welcome-channel": "Welcome to the {name} channel.",
+    "contact-types": {
+      "bot": "AI Assistant",
+      "member": "Member",
+      "team": "Team",
+      "department": "Department",
+      "channel": "Channel"
+    },
+    "quick-suggestions": {
+      "title": "Quick suggestions:",
+      "help-order": "Do you need help placing an order?",
+      "product-info": "Would you like information about our products?",
+      "delivery-questions": "Do you have questions about delivery?"
+    },
+    "options": {
+      "search-contact": "Search contact",
+      "chat-options": "Chat options",
+      "clear-history": "Clear history",
+      "export-conversation": "Export conversation",
+      "settings": "Settings"
+    }
+  }
+}

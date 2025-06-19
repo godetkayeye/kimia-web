@@ -1,4 +1,6 @@
 import { useTheme } from 'next-themes';
+import { generateColorVariants } from '@core/utils/theme-utils'
+import { useColorPresetName } from '@/layouts/settings/use-theme-color'
 
 export const presetLight = {
   lighter: '#f1f1f1',
@@ -16,25 +18,44 @@ export const presetDark = {
   foreground: '#111111',
 };
 
-// defaults from global css line 38
-export const DEFAULT_PRESET_COLORS = {
-  lighter: '#F5B0A1',   // Un orange très clair
-  light: '#F28E61',     // Un orange clair
-  default: '#EC5B2F',   // Couleur orange par défaut
-  dark: '#B74B1D',      // Un orange foncé
-  foreground: '#FFFFFF',
-};
+const colors = [
+  {
+    name: 'Blue',
+    colors: generateColorVariants('#0064e0'),
+  },
+  {
+    name: 'Orange',
+    colors: generateColorVariants('#EC5B2F')
+  },
+  {
+    name: 'Teal',
+    colors: generateColorVariants('#0d9488')
+  },
+  {
+    name: 'Violet',
+    colors: generateColorVariants('#7c3aed')
+  },
+  {
+    name: 'Rose',
+    colors: generateColorVariants('#e11d48')
+  },
+  {
+    name: 'Yellow',
+    colors: generateColorVariants('#ca8a04')
+  },
+]
 
-export const DEFAULT_PRESET_COLOR_NAME = 'Orange';
+export const DEFAULT_PRESET_COLOR_NAME = 'Blue';
+
+// defaults from global css line 38
+export const DEFAULT_PRESET_COLORS = colors.find(c => c.name === DEFAULT_PRESET_COLOR_NAME)?.colors || generateColorVariants('#0064e0');
+
 
 export const usePresets = () => {
   const { theme } = useTheme();
 
   return [
-    {
-      name: DEFAULT_PRESET_COLOR_NAME,
-      colors: DEFAULT_PRESET_COLORS,
-    },
+    ...colors,
     {
       name: 'Black',
       colors: {
@@ -43,58 +64,8 @@ export const usePresets = () => {
         default: theme === 'light' ? presetLight.default : presetDark.default,
         dark: theme === 'light' ? presetLight.dark : presetDark.dark,
         foreground:
-          theme === 'light' ? presetLight.foreground : presetDark.foreground,
-      },
-    },
-    {
-      name: 'Blue',
-      colors: {
-      lighter: '#d7e3fe',
-      light: '#608efb',
-      default: '#3872fa',
-      dark: '#1d58d8',
-      foreground: '#ffffff',
+            theme === 'light' ? presetLight.foreground : presetDark.foreground,
+      }
     }
-    },
-    {
-      name: 'Teal',
-      colors: {
-        lighter: '#ccfbf1', // Teal 100
-        light: '#5eead4', // Teal 300
-        default: '#0d9488', // Teal 600
-        dark: '#115e59', // Teal 800
-        foreground: '#ffffff',
-      },
-    },
-    {
-      name: 'Violet',
-      colors: {
-        lighter: '#ede9fe', // Violet 100
-        light: '#a5b4fc', // Violet 300
-        default: '#7c3aed', // Violet 600
-        dark: '#4c1d95', // Violet 900
-        foreground: '#ffffff',
-      },
-    },
-    {
-      name: 'Rose',
-      colors: {
-        lighter: '#ffe4e6', // Rose 100
-        light: '#fda4af', // Rose 300
-        default: '#e11d48', // Rose 600
-        dark: '#be123c', // Rose 700
-        foreground: '#ffffff',
-      },
-    },
-    {
-      name: 'Yellow',
-      colors: {
-        lighter: '#fef9c3', // Yellow 100
-        light: '#fde047', // Yellow 300
-        default: '#ca8a04', // Yellow 600
-        dark: '#a16207', // Yellow 800
-        foreground: '#ffffff',
-      },
-    },
   ];
 };

@@ -2,14 +2,14 @@
 
 import {routes} from '@core/config/routes';
 import PageHeader from '@shared/page-header';
-import CreateDepartment from "@shared/departments/create/create-department";
 import {useGetDepartmentQuery} from "@core/services/departmentQuery";
+import CreateEditDepartment from '@shared/departments/create-edit'
 
 const pageHeader = {
     title: 'Modifier un département',
     breadcrumb: [
         {
-            href: routes.organization.dashboard,
+            href: routes.organizations.dashboard,
             name: 'Tableau de bord',
         },
         {
@@ -28,7 +28,7 @@ export default function Page({params}: any) {
     return (
         <>
             <PageHeader title={pageHeader.title} breadcrumb={pageHeader.breadcrumb}/>
-            {!isLoading && <CreateDepartment id={params.id} item={data}/>}
+            {!isLoading && <CreateEditDepartment id={params.id} item={data}/>}
         </>
     );
 }

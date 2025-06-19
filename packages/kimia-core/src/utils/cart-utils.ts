@@ -1,5 +1,7 @@
 import { ArticleDepartment } from '@core/types/article-department';
 import { ArticleCombination } from '@core/types/article';
+import { Currency } from '@core/types/currency';
+import { convertAmount } from './currency-converter';
 
 export interface UpdateItemInput {
     quantity?: number;
@@ -33,9 +35,9 @@ export function addItemByScan(
     shortcode?: string
 ) {
     if (!shortcode) return items;
-    const article = articles.find(a => a?.shortcode === shortcode);
+    const article = articles.find(a => a?.barcode === shortcode);
     if (!article) return items;
-    
+
     return addItemWithQuantity(items, article, 1);
 }
 
@@ -84,15 +86,32 @@ export function inStock(items: ArticleDepartment[], id: string|number) {
 export function calculateItemTotals(items: ArticleDepartment[]) {
     return items.map((item) => ({
         ...item,
-        itemTotal: item.price * (item.quantity || 0),
+        itemTotal: item.salePrice * (item.quantity || 0),
     }));
 }
 
-export function calculateTotal(items: ArticleDepartment[]) {
+
+/**
+ * Calcule le total des articles en tenant compte des conversions de devise
+ * @param items Articles du panier
+ * @param targetCurrency Devise cible pour le total
+ * @returns Total converti dans la devise cible
+ */
+export function calculateTotal(
+    items: ArticleDepartment[],
+    targetCurrency?: string
+) {
     return items.reduce((total, item) => {
-        const itemAmount = item.price || 0;
+        const itemAmount = item.salePrice || 0;
         const itemQuantity = item.quantity || 0;
-        return total + (itemAmount * itemQuantity);
+        const itemCurrency = item.currency?.code || 'USD';
+        
+        // Convertir le montant si une devise cible est spécifiée
+        const convertedAmount = targetCurrency 
+            ? convertAmount(itemAmount, itemCurrency, targetCurrency)
+            : itemAmount;
+            
+        return total + (convertedAmount * itemQuantity);
     }, 0);
 }
 
@@ -134,11 +153,11 @@ export function addCombination(
     if (existingCombinationIndex > -1) {
         // Si la combinaison existe, incrémenter sa quantité
         const newCombinations = [...combinations];
-        newCombinations[existingCombinationIndex].quantity = 
+        newCombinations[existingCombinationIndex].quantity =
             (newCombinations[existingCombinationIndex].quantity || 0) + 1;
         return newCombinations;
     }
-    
+
     // Sinon, ajouter la nouvelle combinaison avec une quantité de 1
     return [...combinations, { ...combination, quantity: 1 }];
 }
@@ -157,10 +176,44 @@ export function getCombination(
     return combinations.find((combination) => combination.id === id);
 }
 
-export function calculateCombinationsTotal(combinations: ArticleCombination[]) {
+/**
+ * Calcule le total des combinaisons en tenant compte des conversions de devise
+ * @param combinations Combinaisons du panier
+ * @param targetCurrency Devise cible pour le total
+ * @returns Total converti dans la devise cible
+ */
+export function calculateCombinationsTotal(
+    combinations: ArticleCombination[],
+    targetCurrency?: string
+) {
     return combinations.reduce((total, combination) => {
         const price = combination.category.combinationAmount || 0;
         const quantity = combination.quantity || 1;
-        return total + (price * quantity);
+        const combinationCurrency = combination.category.combinationCurrency?.code || 'USD';
+        
+        // Convertir le montant si une devise cible est spécifiée
+        const convertedPrice = targetCurrency 
+            ? convertAmount(price, combinationCurrency, targetCurrency)
+            : price;
+            
+        return total + (convertedPrice * quantity);
     }, 0);
+}
+
+/**
+ * Calcule le total global (articles + combinaisons) en tenant compte des conversions de devise
+ * @param items Articles du panier
+ * @param combinations Combinaisons du panier
+ * @param targetCurrency Devise cible pour le total
+ * @returns Total global converti dans la devise cible
+ */
+export function calculateGrandTotal(
+    items: ArticleDepartment[],
+    combinations: ArticleCombination[],
+    targetCurrency?: string
+) {
+    const itemsTotal = calculateTotal(items, targetCurrency);
+    const combinationsTotal = calculateCombinationsTotal(combinations, targetCurrency);
+    
+    return itemsTotal + combinationsTotal;
 }

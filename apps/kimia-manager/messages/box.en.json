@@ -1,0 +1,46 @@
+{
+  "title": "Boxes",
+  "form": {
+    "sections": {
+      "generalInfo": "General Information",
+      "generalInfoDesc": "Please provide general information about the box.",
+      "initialBalances": "Initial Balances",
+      "initialBalancesDesc": "Define initial balances for each allowed currency."
+    },
+    "fields": {
+      "name": "Name",
+      "namePlaceholder": "Box name",
+      "description": "Description",
+      "descriptionPlaceholder": "Box description...",
+      "type": "Type",
+      "isActive": "Status",
+      "allowedCurrencies": "Allowed Currencies",
+      "refSyntax": "Reference Syntax",
+      "refSyntaxPlaceholder": "Ex: BOX-#year-%counter(box, 4)%",
+      "refSyntaxHelper": "Format to generate unique references. Use #year, #month, %counter(name, digits)%",
+      "refCounter": "Reference Counter",
+      "refCounterPlaceholder": "0",
+      "refCounterHelper": "Initial value for the reference counter",
+      "logo": "Logo",
+      "logoHelper": "Recommended format: PNG, JPG. Max size: 2MB",
+      "initialBalance": "Initial Balance",
+      "noAllowedCurrencies": "Please first select allowed currencies in the general information section.",
+      "noCurrenciesSelected": "No currency has been selected. Please select at least one allowed currency."
+    },
+    "types": {
+      "mobile": "Mobile Money",
+      "bank": "Bank",
+      "cashier": "Cash Register"
+    }
+  },
+  "notifications": {
+    "created": "Box created successfully",
+    "updated": "Box updated successfully",
+    "deleted": "Box deleted successfully"
+  },
+  "errors": {
+    "create": "Error creating box",
+    "update": "Error updating box",
+    "delete": "Error deleting box"
+  }
+}

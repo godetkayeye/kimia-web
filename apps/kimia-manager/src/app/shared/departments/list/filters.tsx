@@ -69,15 +69,12 @@ export default function Filters<TData extends Record<string, any>>({table}: Tabl
                         </div>
                     </FilterDrawerView>
                 )}
-
-                <ToggleColumns table={table}/>
             </Flex>
         </Flex>
     );
 }
 
 function FilterElements<T extends Record<string, any>>({table}: TableToolbarProps<T>) {
-    const priceFieldValue = (table.getColumn('amount')?.getFilterValue() ?? ['', '']) as string[];
     const createdDate = table.getColumn('createdAt')?.getFilterValue() ?? ([null, null] as any);
     const dueDate = table.getColumn('dueDate')?.getFilterValue() ?? ([null, null] as any);
     const isFiltered = table.getState().globalFilter || table.getState().columnFilters.length > 0;

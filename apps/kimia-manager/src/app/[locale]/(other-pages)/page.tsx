@@ -7,7 +7,7 @@ import MobileImg from '@public/img/welcome-mobile.png';
 import Link from "next/link";
 import {routes} from "@core/config/routes";
 import {useLocalePath} from "@/hooks/use-locale-path";
-import useOrganization from "@core/hooks/use-organization";
+import useOrganization from "@/hooks/use-organization";
 import useAuth from "@/hooks/use-auth";
 
 export default function WelcomePage() {

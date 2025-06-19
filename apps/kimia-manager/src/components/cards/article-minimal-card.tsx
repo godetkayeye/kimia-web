@@ -1,6 +1,6 @@
 import Image from 'next/image';
 import { Title, Text } from 'rizzui';
-import { useAmountResolver } from "@core/hooks/use-amount-resolver";
+import { useAmountResolver } from "@/hooks/use-amount-resolver";
 import {ArticleDepartment} from "@core/types/article-department";
 import WishlistButton from "@core/components/wishlist-button";
 

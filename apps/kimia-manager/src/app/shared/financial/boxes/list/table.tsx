@@ -1,15 +1,14 @@
 'use client';
 
 import { columns } from './columns';
-import Table from '@/components/table';
-import TableFooter from '@/components/table/footer';
-import TablePagination from '@/components/table/pagination';
-import { useTanStackTable } from '@/components/table/custom/use-TanStack-Table';
+import Table from '@core/components/table';
+import TableFooter from '@core/components/table/footer';
+import TablePagination from '@core/components/table/pagination';
+import { useTanStackTable } from '@core/components/table/custom/use-TanStack-Table';
 import Filters from './filters';
 import { useEffect } from 'react';
-import { useGetBoxesQuery, useDeleteBoxMutation } from '@/services/boxQuery';
+import { useGetBoxesQuery, useDeleteBoxMutation } from '@core/services/boxQuery';
 import toast from 'react-hot-toast';
-import {Box} from "@/types/box";
 
 export default function BoxesListTable() {
   const [deleteBox] = useDeleteBoxMutation();

@@ -11,7 +11,7 @@ import {PiPlusBold} from "react-icons/pi";
 import HelloUser from "@shared/hello-user";
 import useAuth from "@/hooks/use-auth";
 import ProblemTypes from "@shared/members/dashboard/problem-types";
-import {PromoBanner} from "@shared/account-settings/integration-settings";
+import {PromoBanner} from "@shared/organization/settings/integrations-settings";
 import {useState} from "react";
 
 

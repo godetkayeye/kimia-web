@@ -1,7 +1,7 @@
 'use client';
 
 import { RadioGroup } from 'rizzui';
-import { LAYOUT_OPTIONS } from '@/config/enums';
+import { LAYOUT_OPTIONS } from '@core/config/enums';
 import HydrogenIcon from './hydrogen-icon';
 import HeliumIcon from './helium-icon';
 import LithiumIcon from './lithium-icon';

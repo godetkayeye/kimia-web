@@ -1,0 +1,210 @@
+{
+  "permissions": {
+    "title": "Permissions",
+    "description": "Gérez les permissions accordées à ce membre",
+    "edit_only_message": "Les permissions pourront être configurées après la création du membre",
+    "available": "Permissions disponibles",
+    "selected": "Permissions accordées",
+    "search_placeholder": "Rechercher une permission...",
+    "no_permissions": "Aucune permission disponible",
+    "no_selected_permissions": "Aucune permission sélectionnée",
+    "no_search_results": "Aucun résultat trouvé",
+    "select_all": "Tout sélectionner",
+    "unselect_all": "Tout désélectionner",
+    "loading": "Chargement des permissions...",
+    "permission": "permission",
+    "permissions": "permissions"
+  },
+  "tabs": {
+    "general": "Informations générales",
+    "activities": "Activités",
+    "documents": "Documents",
+    "attendance": "Présences",
+    "contracts": "Contrats"
+  },
+  "sections": {
+    "generalInfo": "Informations générales",
+    "generalInfoDesc": "Informations de base du membre",
+    "professionalInfo": "Informations professionnelles",
+    "professionalInfoDesc": "Informations professionnelles du membre",
+    "contractualInfo": "Informations contractuelles",
+    "contractualInfoDesc": "Détails du contrat et conditions de travail",
+    "permissions": "Permissions",
+    "permissionsDesc": "Permissions accordées à ce membre",
+    "additionalInfo": "Informations additionnelles",
+    "additionalInfoDesc": "Informations additionnelles du membre"
+  },
+  "contracts": {
+    "fields": {
+      "contract_type": "Type de contrat",
+      "start_date": "Date de début",
+      "end_date": "Date de fin",
+      "salary": "Salaire",
+      "currency": "Devise",
+      "job_title": "Poste / Fonction",
+      "work_schedule": "Horaire de travail",
+      "payment_details": "Détails de paiement",
+      "payment_frequency": "Fréquence de paiement",
+      "payment_day": "Jour de paiement",
+      "payment_weekday": "Jour de la semaine pour le paiement"
+    },
+    "placeholders": {
+      "contract_type": "Sélectionner un type de contrat",
+      "start_date": "Sélectionner une date",
+      "end_date": "Sélectionner une date",
+      "salary": "Ex: 45000",
+      "currency": "Sélectionner une devise",
+      "job_title": "Ex: Développeur Full Stack",
+      "work_schedule": "Sélectionner un horaire",
+      "payment_frequency": "Sélectionner une fréquence",
+      "payment_day": "Sélectionner un jour",
+      "payment_weekday": "Sélectionner un jour"
+    },
+    "contract_type": {
+      "cdi": "Contrat à durée indéterminée",
+      "cdd": "Contrat à durée déterminée",
+      "stage": "Stage",
+      "freelance": "Freelance / Indépendant",
+      "interim": "Intérim",
+      "apprenticeship": "Apprentissage / Alternance",
+      "contractor": "Consultant"
+    },
+    "status": {
+      "active": "Actif",
+      "inactive": "Inactif",
+      "pending": "En attente",
+      "suspended": "Suspendu",
+      "terminated": "Terminé"
+    },
+    "payment_frequency": {
+      "monthly": "Mensuel",
+      "biweekly": "Bimensuel",
+      "weekly": "Hebdomadaire",
+      "quarterly": "Trimestriel",
+      "annually": "Annuel",
+      "last_day": "Dernier jour du mois"
+    },
+    "work_schedule": {
+      "full_time": "Temps plein",
+      "part_time": "Temps partiel",
+      "flexible": "Horaires flexibles",
+      "remote": "Télétravail",
+      "full_time_note": "Les horaires standards de l'organisation seront appliqués",
+      "fields": {
+        "work_days": "Jours de travail",
+        "start_time": "Heure d'arrivée",
+        "end_time": "Heure de départ",
+        "remote_location": "Lieu de télétravail"
+      },
+      "placeholders": {
+        "work_days": "Sélectionner les jours",
+        "start_time": "09:00",
+        "end_time": "18:00",
+        "remote_location": "Ex: Domicile, Espace de coworking..."
+      },
+      "days": {
+        "monday": "Lundi",
+        "tuesday": "Mardi",
+        "wednesday": "Mercredi",
+        "thursday": "Jeudi",
+        "friday": "Vendredi",
+        "saturday": "Samedi",
+        "sunday": "Dimanche"
+      }
+    }
+  },
+  "profile": {
+    "title": "Profil du membre",
+    "edit_profile": "Modifier le profil",
+    "view_profile": "Voir le profil",
+    "empty": "Pas de profil"
+  },
+  "columns": {
+    "fullName": "Nom complet",
+    "name": "Nom",
+    "email": "Email",
+    "phone": "Téléphone",
+    "role": "Rôle",
+    "profile": "Profil",
+    "status": "Statut",
+    "createdAt": "Créé le",
+    "updatedAt": "Mis à jour le"
+  },
+  "status": {
+    "active": "Actif",
+    "inactive": "Inactif",
+    "pending": "En attente",
+    "suspended": "Suspendu",
+    "terminated": "Terminé"
+  },
+  "notifications": {
+    "created": "Membre créé avec succès",
+    "updated": "Membre modifié avec succès",
+    "deleted": "Membre supprimé avec succès",
+    "exported": "{count} membre(s) exporté(s) avec succès"
+  },
+  "errors": {
+    "create": "Erreur lors de la création du membre",
+    "update": "Erreur lors de la modification du membre",
+    "delete": "Erreur lors de la suppression du membre"
+  },
+  "buttons": {
+    "create": "Créer le membre",
+    "update": "Modifier le membre"
+  },
+  "fields": {
+    "firstname": "Prénom",
+    "lastname": "Nom de famille",
+    "postname": "Post-nom",
+    "email": "E-mail",
+    "phone": "Téléphone",
+    "role": "Rôle",
+    "profile": "Profil",
+    "status": "Statut",
+    "createdAt": "Créé le",
+    "updatedAt": "Mis à jour le",
+    "note": "Note interne",
+    "biography": "Biographie",
+    "photo": "Photo",
+    "country": "Pays",
+    "password": "Mot de passe",
+    "create_account": "Créer un compte",
+    "work_email": "E-mail de travail",
+    "work_phone": "Téléphone de travail",
+    "employee_id": "ID employé",
+    "job_title": "Poste / Fonction",
+    "department": "Département",
+    "office": "Bureau"
+  },
+  "placeholders": {
+    "firstname": "Prénom",
+    "lastname": "Nom de famille",
+    "postname": "Post-nom",
+    "email": "E-mail",
+    "phone": "Téléphone",
+    "role": "Rôle",
+    "profile": "Profil",
+    "status": "Statut",
+    "createdAt": "Créé le",
+    "updatedAt": "Mis à jour le",
+    "note": "Note interne",
+    "biography": "Biographie",
+    "photo": "Photo",
+    "country": "Pays du membre",
+    "password": "Mot de passe du membre",
+    "create_account": "Créer un compte",
+    "work_email": "E-mail de travail",
+    "work_phone": "Téléphone de travail",
+    "employee_id": "ID employé",
+    "job_title": "Poste / Fonction",
+    "department": "Département",
+    "office": "Bureau"
+  },
+  "helpers": {
+    "create_account": "Créer un compte pour ce membre"
+  },
+  "delete": {
+    "title": "Supprimer le membre",
+    "confirmation": "Êtes-vous sûr de vouloir supprimer {name} des membres ?"
+  }
+}

@@ -1,11 +1,12 @@
 import { z } from 'zod';
 import { messages } from '@/config/messages';
 import { fileSchema } from './common-rules';
-import { BoxType } from '@/config/enums';
+import { BoxType } from '@core/types/box'
 
 // Schema pour les soldes initiaux
 const initialBalanceSchema = z.object({
   currency: z.string().min(1, { message: messages.currencyIsRequired }),
+  currencyCode: z.string().optional(),
   amount: z.coerce.number().min(0, { message: messages.amountMustBePositive }),
 });
 
@@ -32,11 +33,18 @@ export const boxFormSchema = z.object({
     .optional()
     .default([]),
   
-  invoiceRefSyntax: z
+  refSyntax: z
     .string()
     .max(255, { message: messages.maxLength(255) })
     .optional(),
   
+  refCounter: z
+    .number()
+    .int()
+    .min(0, { message: messages.counterMustBePositive })
+    .optional()
+    .default(0),
+
   allowedCurrencies: z
     .array(z.string())
     .min(1, { message: messages.atLeastOneCurrency })

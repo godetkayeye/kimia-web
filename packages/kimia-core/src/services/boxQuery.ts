@@ -1,11 +1,11 @@
 import { createApi } from '@reduxjs/toolkit/query/react';
 import { baseQuery } from './baseQuery';
-import { Box, BoxOperation, CreateBoxDto, UpdateBoxDto } from '@core/types/box';
+import { Box, BoxOperation } from '@core/types/box';
 
 export const boxQuery = createApi({
     reducerPath: 'boxesQuery',
     baseQuery,
-    tagTypes: ['Boxes', 'BoxOperations'],
+    tagTypes: ['Boxes', 'BoxOperations', 'Box'],
     endpoints: (builder) => ({
         getBoxes: builder.query<Box[], void>({
             query: () => '/boxes',
@@ -17,46 +17,30 @@ export const boxQuery = createApi({
             providesTags: (result, error, id) => [{ type: 'Boxes', id }]
         }),
 
-        createBox: builder.mutation<Box, CreateBoxDto>({
-            query: (data) => {
-                const formData = new FormData();
-                Object.entries(data).forEach(([key, value]) => {
-                    if (key === 'logo' && value instanceof File) {
-                        formData.append('logo', value);
-                    } else if (key === 'initialBalances' || key === 'allowedCurrencies') {
-                        formData.append(key, JSON.stringify(value));
-                    } else {
-                        formData.append(key, value as string);
-                    }
-                });
-
-                return {
-                    url: '/boxes',
-                    method: 'POST',
-                    body: formData,
-                };
-            },
+        createBox: builder.mutation({
+            query: (formData) => ({
+                url: '/boxes',
+                method: 'POST',
+                body: formData,
+                headers: {
+                    'x-is-formdata': '1',
+                    'Content-Type': 'multipart/form-data'
+                },
+                formData: true,
+            }),
             invalidatesTags: ['Boxes']
         }),
 
-        updateBox: builder.mutation<Box, UpdateBoxDto>({
-            query: ({ id, ...data }) => {
-                const formData = new FormData();
-                Object.entries(data).forEach(([key, value]) => {
-                    if (key === 'logo' && value instanceof File) {
-                        formData.append('logo', value);
-                    } else {
-                        formData.append(key, value as string);
-                    }
-                });
-
-                return {
-                    url: `/boxes/${id}`,
-                    method: 'PATCH',
-                    body: formData,
-                };
-            },
-            invalidatesTags: (result, error, { id }) => [{ type: 'Boxes', id }]
+        updateBox: builder.mutation({
+            query: ({id, data}) => ({
+                url: `/boxes/${id}`,
+                method: 'PATCH',
+                headers: {
+                    'Content-Type': 'application/merge-patch+json'
+                },
+                body: JSON.stringify(data),
+            }),
+            invalidatesTags: ['Boxes', 'Box']
         }),
 
         deleteBox: builder.mutation<void, string>({

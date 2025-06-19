@@ -1,4 +1,4 @@
-import { routes } from "@/config/routes";
+import { routes } from "@core/config/routes";
 import PageHeader from "@/app/shared/page-header";
 import Link from "next/link";
 import { Button } from "rizzui";

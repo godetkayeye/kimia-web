@@ -1,0 +1,9 @@
+{
+  "title": "Subscription",
+  "billingPeriod": {
+    "monthly": "Monthly",
+    "quarterly": "Quarterly",
+    "biannual": "Biannual",
+    "annual": "Annual"
+  }
+}

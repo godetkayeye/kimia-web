@@ -7,7 +7,7 @@ import { PiShoppingCartBold } from 'react-icons/pi';
 import { routes } from '@core/config/routes';
 import cn from '@core/utils/class-names';
 import { DUMMY_ID } from '@/config/constants';
-import {useCart} from "@/hooks/use-cart";
+import { useCart } from '@/store/quick-cart/cart.context'
 // import CartDrawerView from '@/app/shared/point-of-sale/pos-drawer-view';
 
 const Drawer = dynamic(() => import('rizzui').then((module) => module.Drawer), {

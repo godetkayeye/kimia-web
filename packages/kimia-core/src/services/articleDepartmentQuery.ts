@@ -9,7 +9,7 @@ export const articleDepartmentQuery = createApi({
     endpoints: (builder) => ({
         getArticleDepartments: builder.query<ArticleDepartment[], { filters?: Record<string, any> }>({
             query: ({ filters }) => {
-                const defaultFilters = { 'order[createdAt]': 'desc' };
+                const defaultFilters = { 'order[name]': 'asc' };
                 const queryParams = buildQueryParams(defaultFilters, filters);
                 return `/article_departments?${queryParams}`;
             },
