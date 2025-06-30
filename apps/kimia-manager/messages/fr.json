@@ -124,7 +124,7 @@
     "sidebar-menu-logistics-description": "Simplifiez vos expéditions : découvrez l'efficacité avec notre logistique!",
     "sidebar-menu-file-manager-description": "Organisez, accédez et partagez : simplifiez votre monde numérique avec nous!"
   },
-  "wellcome": {
+  "welcome": {
     "greeting": {
       "morning": "Bonjour{name}",
       "evening": "Bonsoir{name}",
@@ -137,6 +137,62 @@
     "modules": {
       "title": "Plus de fonctionnalités",
       "description": "Vous pouvez sélectionner un ou plusieurs modules"
+    }
+  },
+  "menu": {
+    "departments": {
+      "title": "Départements",
+      "create": "Créer un département",
+      "types": "Types de département",
+      "actions": "Actions",
+      "workflows": "Workflows",
+      "create_workflow": "Créer un workflow"
+    },
+    "articles": {
+      "title": "Articles",
+      "categories": "Catégories"
+    },
+    "orders": {
+      "title": "Commandes"
+    },
+    "hr": {
+      "title": "Ressources humaines",
+      "members": "Membres",
+      "invitations": "Invitations",
+      "profiles": "Profiles et permissions"
+    },
+    "planning": {
+      "title": "Planning"
+    },
+    "finance": {
+      "title": "Finance",
+      "reports": "Rapports financiers",
+      "boxes": "Gestions des caisses",
+      "operations": "Opérations des caisses",
+      "invoices": "Factures"
+    },
+    "analytics": {
+      "title": "Analyse de données"
+    },
+    "tickets": {
+      "title": "Billeterie",
+      "list": "Liste de billets",
+      "cards": "Liste de carte"
+    },
+    "subscriptions": {
+      "title": "Abonnements",
+      "plans": "Plans"
+    },
+    "users": {
+      "title": "Utilisateurs"
+    },
+    "locations": {
+      "title": "Lieux et Accès",
+      "zones": "Liste des zones",
+      "access": "Accès aux zones",
+      "add_access": "Ajouter un accès",
+      "addresses": "Liste des adresses",
+      "create_address": "Créer une adresse"
     }
   },
   "pos": {

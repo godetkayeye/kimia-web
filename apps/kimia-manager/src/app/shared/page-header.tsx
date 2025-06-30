@@ -34,7 +34,7 @@ export default function PageHeader(
     }
 
     return (
-        <header className={cn('mb-6 @container xs:-mt-2 lg:mb-7', className)}>
+        <header className={cn('@container xs:-mt-2 md:mt-0 lg:mb-2', className)}>
             <div className="flex flex-col @lg:flex-row @lg:items-center @lg:justify-between">
                 <div className={'flex gap-4'}>
                     <Button

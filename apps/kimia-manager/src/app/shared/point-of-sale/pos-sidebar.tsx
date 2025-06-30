@@ -20,12 +20,14 @@ import { useGetDepartmentsQuery } from '@core/services/departmentQuery'
 type PosSidebarProps = {
     simpleBarClassName?: string;
     orderedItems: ArticleDepartment[];
+    isStuck?: boolean;
 };
 
 function PostSidebar(
     {
         simpleBarClassName,
-        orderedItems
+        orderedItems,
+        isStuck = false,
     }: PosSidebarProps
 ) {
     const t = useTranslations('')
@@ -77,48 +79,56 @@ function PostSidebar(
     }
 
     return (
-        <>
-            <div className="flex items-center justify-between gap-3 px-5 py-3 lg:px-7">
-                <Title as="h5" className="font-semibold">
-                    {activeDepartmentId
-                        ? bookableDepartments.find(dept => dept.id === activeDepartmentId)?.name || activeDepartmentId
-                        : activeCartId === 'default'
-                            ? t('pos.order.custom')
-                            : activeCartId
-                    }
-                </Title>
+        <div className="flex flex-col h-full">
+            <div className="flex-shrink-0">
+                <div className="flex items-center justify-between gap-3 px-2 py-2 lg:px-3">
+                    <Title as="h5" className="font-semibold">
+                        {activeDepartmentId
+                            ? bookableDepartments.find(dept => dept.id === activeDepartmentId)?.name || activeDepartmentId
+                            : activeCartId === 'default'
+                                ? t('pos.order.custom')
+                                : activeCartId
+                        }
+                    </Title>
 
-                {orderedItems?.length > 0 && (
-                    <Tooltip content={t('pos.order.clear')} placement="top-end">
-                        <Button variant="outline" size="sm" onClick={() => resetCart()}>
-                            <TrashIcon className="h-4 w-4" />
-                        </Button>
-                    </Tooltip>
-                )}
-            </div>
-            <div className="ps-5 lg:ps-7">
-                {!!orderedItems?.length && (
-                    <POSOrderProductsTwo
-                        orderedItems={orderedItems}
-                        simpleBarClassName={simpleBarClassName}
-                        showControls
-                    />
-                )}
-            </div>
-            {!orderedItems?.length && (
-                <div className="flex h-full flex-col justify-center">
-                    <span />
-                    <div>
-                        <EmptyProductBoxIcon className="mx-auto h-auto w-52 text-gray-400" />
-                        <Title as="h5" className="mt-6 text-center">
-                            {t('pos.order.emptry')}
-                        </Title>
-                        <Text className="mt-1 text-center">{t('pos.order.start')}</Text>
-                    </div>
+                    {orderedItems?.length > 0 && (
+                        <Tooltip content={t('pos.order.clear')} placement="top-end">
+                            <Button variant="outline" size="sm" onClick={() => resetCart()}>
+                                <TrashIcon className="h-4 w-4" />
+                            </Button>
+                        </Tooltip>
+                    )}
                 </div>
-            )}
+            </div>
+
+            <div className="flex-grow overflow-auto">
+                <div className="ps-5 lg:ps-7">
+                    {!!orderedItems?.length && (
+                        <POSOrderProductsTwo
+                            orderedItems={orderedItems}
+                            simpleBarClassName={simpleBarClassName}
+                            showControls
+                        />
+                    )}
+                </div>
+                {!orderedItems?.length && (
+                    <div className="flex h-full flex-col justify-center">
+                        <span />
+                        <div>
+                            <EmptyProductBoxIcon className="mx-auto h-auto w-52 text-gray-400" />
+                            <Title as="h5" className="mt-6 text-center">
+                                {t('pos.order.emptry')}
+                            </Title>
+                            <Text className="mt-1 text-center">{t('pos.order.start')}</Text>
+                        </div>
+                    </div>
+                )}
+            </div>
+
             {!!orderedItems?.length && (
-                <div className="border-t border-gray-300 p-5 pb-0 lg:p-7">
+                <div 
+                    className={`flex-shrink-0 sticky bottom-0 bg-white dark:bg-gray-50 ${isStuck ? 'border-t-0' : 'border-t border-gray-300'} p-2 pt-2 lg:p-5 lg:pt-3`}
+                >
                     <PriceCalculation />
                     <div className="flex gap-4">
                         <Button
@@ -149,7 +159,7 @@ function PostSidebar(
                     </div>
                 </div>
             )}
-        </>
+        </div>
     )
 }
 

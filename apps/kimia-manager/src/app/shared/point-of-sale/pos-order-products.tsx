@@ -28,14 +28,14 @@ export default function POSOrderProducts({
   orderedItems: ArticleDepartment[];
 }) {
   const { convertAmountCurrency } = useAmountResolver();
-  const { removeItemFromCart, clearItemFromCart } = useCart();
+  const { clearItemFromCart } = useCart();
 
   return (
     <div className={className}>
       <SimpleBar
         className={cn('h-[calc(100vh_-_630px)] pb-3', simpleBarClassName)}
       >
-        <div className="space-y-7">
+        <div className="space-y-4">
           {orderedItems.map((item: ArticleDepartment) => {
             const image = item.article?.image || undefined
             return (
@@ -51,7 +51,7 @@ export default function POSOrderProducts({
                     {
                       image &&
                         <Image
-                          src={image.contentUrl || ""}
+                          src={image?.contentUrl || ""}
                           alt={item.name || ""}
                           priority
                           sizes="(max-width: 768px) 100vw"
@@ -93,7 +93,7 @@ export default function POSOrderProducts({
                   </div>
                 </div>
                 <div className="flex items-center gap-3 whitespace-nowrap font-medium text-gray-700">
-                  {convertAmountCurrency(item.amount * (item.quantity ?? 1), item.currency.code)}
+                  {convertAmountCurrency(item.price * (item.quantity ?? 1), item.currency.code)}
                 </div>
               </div>
             )

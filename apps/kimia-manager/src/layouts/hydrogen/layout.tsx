@@ -24,7 +24,7 @@ function HydrogenLayoutContent({ children }: { children: React.ReactNode }) {
                     }}
                 >
                     <div
-                        className="flex flex-grow flex-col px-4 pb-6 pt-2 md:px-5 lg:px-6 lg:pb-8 3xl:px-8 3xl:pt-4 4xl:px-10 4xl:pb-9">
+                        className="flex flex-grow flex-col px-2 md:px-3 lg:px-4 3xl:px-5 4xl:px-6">
                         {children}
                     </div>
                 </div>

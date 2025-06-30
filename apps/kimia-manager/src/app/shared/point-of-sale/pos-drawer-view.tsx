@@ -78,7 +78,7 @@ export default function POSDrawerView(
         heading={t("pos.order.title")}
         onClose={() => (onOrderSuccess ? onOrderSuccess() : () => null)}
       />
-      <div className="px-5 pb-0 pe-3 lg:px-7 lg:pb-0">
+      <div className="px-2 pb-0 pe-3 lg:px-3 lg:pb-0">
         {!!orderedItems?.length && (
           <POSOrderProducts
             orderedItems={orderedItems}
@@ -110,7 +110,7 @@ export default function POSDrawerView(
         </div>
       )}
       {!!orderedItems?.length && (
-        <div className="border-t border-gray-300 p-5 pb-0 lg:p-7">
+        <div className="border-t border-gray-300 p-2 pb-0 lg:p-3">
           <PriceCalculation />
           <div className="flex gap-2">
             <Button

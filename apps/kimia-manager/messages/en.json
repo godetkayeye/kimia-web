@@ -124,7 +124,7 @@
     "sidebar-menu-logistics-description": "Streamline Shipments: Discover Efficiency with our Logistics!",
     "sidebar-menu-file-manager-description": "Organize, Access, and Share: Simplify your Digital World with us!"
   },
-  "wellcome": {
+  "welcome": {
     "greeting": {
       "morning": "Good morning{name}",
       "evening": "Good evening{name}",
@@ -137,6 +137,62 @@
     "modules": {
       "title": "Plus de fonctionnalités",
       "description": "Vous pouvez sélectionner un ou plusieurs modules"
+    }
+  },
+  "menu": {
+    "departments": {
+      "title": "Departments",
+      "create": "Create a department",
+      "types": "Department types",
+      "actions": "Actions",
+      "workflows": "Workflows",
+      "create_workflow": "Create a workflow"
+    },
+    "articles": {
+      "title": "Articles",
+      "categories": "Categories"
+    },
+    "orders": {
+      "title": "Orders"
+    },
+    "hr": {
+      "title": "Human Resources",
+      "members": "Members",
+      "invitations": "Invitations",
+      "profiles": "Profiles and permissions"
+    },
+    "planning": {
+      "title": "Planning"
+    },
+    "finance": {
+      "title": "Finance",
+      "reports": "Financial reports",
+      "boxes": "Box management",
+      "operations": "Box operations",
+      "invoices": "Invoices"
+    },
+    "analytics": {
+      "title": "Data Analysis"
+    },
+    "tickets": {
+      "title": "Ticketing",
+      "list": "Ticket list",
+      "cards": "Card list"
+    },
+    "subscriptions": {
+      "title": "Subscriptions",
+      "plans": "Plans"
+    },
+    "users": {
+      "title": "Users"
+    },
+    "locations": {
+      "title": "Locations and Access",
+      "zones": "Zone list",
+      "access": "Zone access",
+      "add_access": "Add access",
+      "addresses": "Address list",
+      "create_address": "Create an address"
     }
   },
   "pos": {

@@ -31,7 +31,6 @@ export default function PointOfSalePage() {
         <PageHeader
           title={pageHeader.title}
           breadcrumb={pageHeader.breadcrumb}
-          className="[&_h2]:font-lexend [&_h2]:font-bold"
         >
           <PosStats />
         </PageHeader>

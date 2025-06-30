@@ -30,7 +30,7 @@ export default function PosStats({ className }: FileStatsType) {
     return (
         <div
             className={cn(
-                'relative flex w-auto items-center overflow-hidden mt-5',
+                'relative flex w-auto items-center overflow-hidden',
                 className
             )}
         >
@@ -46,7 +46,7 @@ export default function PosStats({ className }: FileStatsType) {
             <div className="w-full overflow-hidden">
                 <div
                     ref={sliderEl}
-                    className="custom-scrollbar-x grid grid-flow-col gap-2 overflow-x-auto scroll-smooth 2xl:gap-6 3xl:gap-8 [&::-webkit-scrollbar]:h-0"
+                    className="custom-scrollbar-x grid grid-flow-col overflow-x-auto scroll-smooth gap-2 2xl:gap-4 [&::-webkit-scrollbar]:h-0"
                 >
                     <RatesPreviewCard />
                     <CartSwitcher />
