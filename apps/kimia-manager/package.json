@@ -5,12 +5,12 @@
   "scripts": {
     "dev": "DEBUG=* pnpm run clean:pwa && next dev -p 3001",
     "lint": "next lint",
-    "build": "pnpm run clean:pwa && npx ts-node scripts/generate-manifest.ts && next build",
+    "build": "pnpm run clean:pwa && pnpm run generate-manifest && next build",
     "start": "next start -p 3001",
     "clean": "rm -rf node_modules .next .cache .turbo public/sw.js public/workbox-*.js",
     "clean:pwa": "rm -rf public/sw.js public/workbox-*.js public/worker-*.js public/fallback-*.js",
     "cache:clean": "rm -rf .next .cache .turbo public/sw.js public/workbox-*.js",
-    "generate-manifest": "npx ts-node scripts/generate-manifest.ts"
+    "generate-manifest": "node -r ts-node/register scripts/generate-manifest.ts"
   },
   "dependencies": {
     "@dnd-kit/core": "^6.1.0",
@@ -166,7 +166,8 @@
     "tailwindcss": "^3.4.13",
     "ts-node": "^10.9.2",
     "turbo": "2.1.3",
-    "typescript-config": "workspace:*"
+    "typescript-config": "workspace:*",
+    "tsx": "^4.7.0"
   },
   "packageManager": "pnpm@9.1.4",
   "engines": {
